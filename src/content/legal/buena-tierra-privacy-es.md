@@ -13,7 +13,7 @@ updatedAt: "2026-12-08"
 
 ## 1. Qué funciona sin conexión
 
-Grabar, tus notas y la Biblia funcionan sin conexión. Solo necesitamos internet cuando pides un resumen, compras Premium, ves anuncios o envías un reporte.
+Grabar, tus notas y la Biblia funcionan sin conexión. Solo necesitamos internet cuando pides un resumen, compras Premium, ves anuncios o envías un reporte. Si la app falla, también envía un informe de errores (sección 6).
 
 ---
 

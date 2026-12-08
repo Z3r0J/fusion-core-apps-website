@@ -13,7 +13,7 @@ updatedAt: "2026-12-08"
 
 ## 1. What Works Offline
 
-Recording, your notes and the Bible work offline. We only need the internet when you request a summary, buy Premium, see ads or send a report.
+Recording, your notes and the Bible work offline. We only need the internet when you request a summary, buy Premium, see ads or send a report. If the app crashes, it also sends a crash report (section 6).
 
 ---
 
