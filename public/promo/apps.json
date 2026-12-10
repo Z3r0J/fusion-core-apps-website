@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "apps": {
+    "buena_tierra": {
+      "enabled": false,
+      "package": "com.fusioncoreapps.buenatierra",
+      "locales": ["es"]
+    }
+  }
+}
