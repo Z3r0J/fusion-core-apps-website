@@ -16,9 +16,9 @@ ogImage: "/images/blog/es/apps-para-tomar-notas-de-sermones.png"
 featured: false
 faq:
   - question: "¿Cuál es la mejor app para tomar notas de sermones en español?"
-    answer: "Depende de cómo tomes notas. Si escribes a mano en el culto, Notas de Sermón - Diario es la más instalada de esta lista y Selah es la más sencilla. Si quieres grabar la prédica y recibir un resumen con IA, Weeklight, Bible Note y Buena Tierra (nuestra, en prueba cerrada) están pensadas para eso."
+    answer: "Depende de cómo tomes notas. Si escribes a mano en el culto, Notas de Sermón - Diario es la más instalada de esta lista y Selah es la más sencilla. Si quieres grabar la prédica y recibir un resumen con IA, Weeklight, Bible Note y Buena Tierra (nuestra) están pensadas para eso."
   - question: "¿Hay una app que grabe la prédica y la resuma?"
-    answer: "Sí. Según sus fichas de Google Play, Weeklight, Bible Note y Edena graban o importan el audio y generan un resumen con IA. Buena Tierra, nuestra app en prueba cerrada, también graba con la pantalla bloqueada y resume el sermón con pasajes bíblicos y puntos clave."
+    answer: "Sí. Según sus fichas de Google Play, Weeklight, Bible Note y Edena graban o importan el audio y generan un resumen con IA. Buena Tierra, nuestra app, también graba con la pantalla bloqueada y resume el sermón con pasajes bíblicos y puntos clave."
   - question: "¿Qué app de notas de sermón trae la Reina-Valera?"
     answer: "Bible Note, Selah y Buena Tierra mencionan la Reina-Valera 1909. Edena lista versiones en inglés (KJV, ASV y Bishops)."
   - question: "¿Estas apps son gratis?"
@@ -27,7 +27,7 @@ faq:
 
 Las **apps para tomar notas de sermones** se dividen en dos grupos: las que te ayudan a **escribir** tus notas en el culto, con versículos y una forma de ordenarlas, y las que **graban la prédica** y te devuelven un **resumen con IA**. Abajo comparamos 7 apps de Android con ficha en español en Google Play, para que elijas según cómo tomas notas.
 
-**Aclaración:** Buena Tierra es nuestra y está en prueba cerrada. La marcamos como nuestra y la medimos con los mismos criterios. Los datos de las demás salen de sus fichas de Google Play (tienda de México), revisadas el 4 de noviembre de 2026.
+**Aclaración:** Buena Tierra es nuestra. La marcamos como nuestra y la medimos con los mismos criterios. Los datos de las demás salen de sus fichas de Google Play (tienda de México), revisadas el 4 de noviembre de 2026.
 
 **En esta guía:**
 
@@ -49,7 +49,7 @@ Las **apps para tomar notas de sermones** se dividen en dos grupos: las que te a
 | Edena - Notas de Sermón             | 100+              | Sí, o sube un audio                      | Sí             | No (KJV, ASV, Bishops)          | Gratis, compras en la app            |
 | Notas de Sermones: Weeklight        | 50+               | Sí, hasta 60 min                         | Sí, 2 gratis   | No indicado                     | Gratis; suscripción Plus             |
 | Bible Note: notas de sermones       | 10+               | Sí                                       | Sí             | Reina-Valera 1909               | Gratis; Premium con prueba de 3 días |
-| Buena Tierra _(nuestra)_            | En prueba cerrada | Sí, con pantalla bloqueada, hasta 90 min | Sí, 2 gratis   | Reina-Valera 1909, sin conexión | Gratis con banners; Premium          |
+| Buena Tierra _(nuestra)_            | 10+               | Sí, con pantalla bloqueada, hasta 90 min | Sí, 2 gratis   | Reina-Valera 1909, sin conexión | Gratis con banners; Premium          |
 
 ## Qué buscar en una app de notas de sermón
 
@@ -112,11 +112,11 @@ Premium incluye grabaciones ilimitadas y las herramientas de IA, con una prueba 
 
 ### 7. Buena Tierra: graba con la pantalla bloqueada y te acompaña la semana _(nuestra)_
 
-**En prueba cerrada en Google Play · FusionCore Apps**
+**10+ instalaciones · FusionCore Apps · Pública desde el 14 de diciembre de 2026**
 
 [Buena Tierra](/es/apps/buena-tierra) es nuestra app. Graba la prédica aunque bloquees el teléfono, sin conexión y hasta 90 minutos, con marcas en los momentos importantes; también puedes subir un audio. El resumen con IA trae el tema principal, los pasajes bíblicos con el texto de la Reina-Valera 1909, los puntos clave con el minuto en que se dijeron, la aplicación con una oración y la transcripción con búsqueda. Puedes editar el resumen y corregir un versículo, porque la IA puede equivocarse.
 
-De lunes a viernes te manda un punto por día con una pregunta de reflexión, a la hora que elijas. No pide cuenta, y el audio se borra de nuestro servidor cuando termina la transcripción. Grabar, notas, Biblia y compartir son gratis; tienes 2 resúmenes gratis y luego Premium (semanal, mensual o anual). La versión gratuita muestra banners. Como está en prueba cerrada, para instalarla tienes que unirte como tester: [así se hace](/es/blog/buena-tierra-app-notas-de-predica).
+De lunes a viernes te manda un punto por día con una pregunta de reflexión, a la hora que elijas. No pide cuenta, y el audio se borra de nuestro servidor cuando termina la transcripción. Grabar, notas, Biblia y compartir son gratis; tienes 2 resúmenes gratis y luego Premium (semanal, mensual o anual). La versión gratuita muestra banners. Desde el 14 de diciembre de 2026 es pública en Google Play: [lo que trae la versión pública](/es/blog/buena-tierra-ya-disponible-google-play).
 
 ### También existe
 
@@ -142,11 +142,11 @@ Tengas la app que tengas, el método importa más que la herramienta. Si quieres
 
 ### ¿Cuál es la mejor app para tomar notas de sermones en español?
 
-Depende de cómo tomes notas. Si escribes a mano en el culto, Notas de Sermón - Diario es la más instalada de esta lista y Selah es la más sencilla. Si quieres grabar la prédica y recibir un resumen con IA, Weeklight, Bible Note y Buena Tierra (nuestra, en prueba cerrada) están pensadas para eso.
+Depende de cómo tomes notas. Si escribes a mano en el culto, Notas de Sermón - Diario es la más instalada de esta lista y Selah es la más sencilla. Si quieres grabar la prédica y recibir un resumen con IA, Weeklight, Bible Note y Buena Tierra (nuestra) están pensadas para eso.
 
 ### ¿Hay una app que grabe la prédica y la resuma?
 
-Sí. Según sus fichas de Google Play, Weeklight, Bible Note y Edena graban o importan el audio y generan un resumen con IA. Buena Tierra, nuestra app en prueba cerrada, también graba con la pantalla bloqueada y resume el sermón con pasajes bíblicos y puntos clave.
+Sí. Según sus fichas de Google Play, Weeklight, Bible Note y Edena graban o importan el audio y generan un resumen con IA. Buena Tierra, nuestra app, también graba con la pantalla bloqueada y resume el sermón con pasajes bíblicos y puntos clave.
 
 ### ¿Qué app de notas de sermón trae la Reina-Valera?
 

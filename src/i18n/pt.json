@@ -92,7 +92,7 @@
   "apps": {
     "overline": "Google Play · Desenvolvedor Verificado",
     "title": "Todos os Aplicativos",
-    "metaDescription": "Apps Android da FusionCore: Bible TPT, Biblia TLA, CartWise, o scanner de garantias Claimly, Expiroo e Buena Tierra (beta). Grátis no Google Play.",
+    "metaDescription": "Apps Android da FusionCore: Bible TPT, Biblia TLA, CartWise, o scanner de garantias Claimly, Expiroo e Buena Tierra. Grátis no Google Play.",
     "apps": "Apps",
     "downloads": "Downloads",
     "free": "Grátis",
@@ -476,7 +476,7 @@
     },
     "eyebrow": "Sobre nós",
     "title": "Sobre a FusionCore Apps",
-    "lead": "A FusionCore Apps é um estúdio independente de apps para Android. Criamos apps grátis para ler a Bíblia, fazer as compras do mercado, controlar garantias, acompanhar a validade dos alimentos e tomar notas de sermões, todos no Google Play (o Buena Tierra está em teste fechado).",
+    "lead": "A FusionCore Apps é um estúdio independente de apps para Android. Criamos apps grátis para ler a Bíblia, fazer as compras do mercado, controlar garantias, acompanhar a validade dos alimentos e tomar notas de sermões, todos no Google Play.",
     "stats": {
       "downloads": "Downloads",
       "apps": "Apps",
@@ -485,7 +485,7 @@
     },
     "apps": {
       "title": "Nossos apps",
-      "subtitle": "Cinco apps no Google Play e um em teste fechado.",
+      "subtitle": "Seis apps, todos no Google Play.",
       "bibleTpt": "Leia The Passion Translation (TPT) offline e ouça a Bíblia em áudio, com devocionais diários e planos de leitura.",
       "bibliaTla": "A Bíblia em espanhol claro e atual (Traducción en Lenguaje Actual), com áudio, planos de leitura e acesso offline.",
       "cartwise": "Uma lista de compras que soma o carrinho enquanto você compra, com entrada por voz e compartilhamento pelo WhatsApp. Sem conta.",
