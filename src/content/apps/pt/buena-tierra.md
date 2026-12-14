@@ -2,14 +2,15 @@
 title: "Buena Tierra: Notas de Prédica"
 seoTitle: "Buena Tierra: app de notas de sermão em espanhol"
 tagline: "Grave a pregação e receba um resumo com IA, com passagens bíblicas e pontos principais. O app é em espanhol."
-description: "Grave uma pregação em espanhol, mesmo com a tela bloqueada, e receba um resumo com IA: passagens bíblicas e pontos principais. Sem conta. Em teste fechado."
+description: "Grave uma pregação em espanhol, mesmo com a tela bloqueada, e receba um resumo com IA: passagens bíblicas e pontos principais. Sem conta. Grátis no Google Play."
 icon: "/images/apps/buena-tierra/icon.png"
-playUrl: "https://play.google.com/apps/testing/com.fusioncoreapps.buenatierra"
+playUrl: "https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra"
 category: "Books & Reference"
 tags: ["notas de sermão", "gravar pregação", "resumo de sermão", "espanhol", "android"]
 locale: "pt"
 price: "Free"
-lastUpdated: "2026-11-02"
+version: "1.0.3"
+lastUpdated: "2026-12-14"
 screenshots:
   [
     "/images/screenshots/buena-tierra-resumen.webp",
@@ -20,23 +21,22 @@ screenshots:
     "/images/screenshots/buena-tierra-compartir.webp",
     "/images/screenshots/buena-tierra-biblia.webp",
   ]
-downloads: ""
-beta: true
-betaGroupUrl: "https://groups.google.com/g/buenatierra-testers"
+downloads: "10+"
+beta: false
 faq:
   - question: "O Buena Tierra está em português?"
     answer: "Não. A interface do app é só em espanhol, e ele foi feito para pregações em espanhol. A Bíblia dentro do app é a Reina-Valera 1909, em espanhol."
   - question: "O Buena Tierra é grátis?"
     answer: "Gravar, escrever notas, ler a Bíblia e compartilhar são sempre grátis. Você tem 2 resumos com IA grátis para testar; depois, o Premium (semanal, mensal ou anual) permite continuar resumindo. A versão grátis mostra banners em Biblioteca, Biblia e Nota manual, e o Premium os remove."
-  - question: "Como entro no teste fechado?"
-    answer: "Primeiro entre no grupo de testadores em groups.google.com/g/buenatierra-testers com a conta Google do seu celular. Depois aceite o convite em play.google.com/apps/testing/com.fusioncoreapps.buenatierra e instale o Buena Tierra pelo Google Play. Siga os passos nessa ordem."
+  - question: "Onde baixo o Buena Tierra?"
+    answer: "No Google Play, para Android. Ele é público desde 14 de dezembro de 2026: procure Buena Tierra: Notas de Prédica e instale, sem grupo de testadores nem convite."
 ---
 
 ## Visão geral
 
 **Buena Tierra: Notas de Prédica** grava o sermão na igreja e o transforma em notas claras com IA: o tema, as passagens bíblicas com o texto, os pontos principais e como aplicar na semana. Sem conta e sem cadastro: você abre o app e grava.
 
-**O app é só em espanhol.** Ele foi feito para igrejas de língua espanhola na América Latina e nos Estados Unidos e está em **teste fechado no Google Play**. Esta página é um resumo em português; a página completa está [em espanhol](/es/apps/buena-tierra).
+**O app é só em espanhol.** Ele foi feito para igrejas de língua espanhola na América Latina e nos Estados Unidos e é **grátis no Google Play**. Esta página é um resumo em português; a página completa está [em espanhol](/es/apps/buena-tierra).
 
 ## Recursos
 
@@ -55,8 +55,6 @@ Gravar, escrever notas, ler a Bíblia e compartilhar são sempre grátis. Você 
 
 Não precisa de conta. O áudio é apagado do nosso servidor quando a transcrição termina. Leia a [política de privacidade do Buena Tierra](/buena-tierra/privacy) (em inglês).
 
-## Como entrar no teste fechado
+## Como baixar
 
-1. **Entre no grupo de testadores** em [groups.google.com/g/buenatierra-testers](https://groups.google.com/g/buenatierra-testers) com a conta Google do seu celular.
-2. **Aceite o convite** na [página de testes do Google Play](https://play.google.com/apps/testing/com.fusioncoreapps.buenatierra).
-3. **Instale pelo Google Play** com essa mesma conta.
+O Buena Tierra é grátis no Google Play para Android: [baixe o Buena Tierra no Google Play](https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra). Não é mais preciso entrar no grupo de testadores.

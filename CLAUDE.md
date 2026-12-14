@@ -1,6 +1,6 @@
 # FusionCore Apps Website
 
-Web presence / Google Play landing site for the FusionApps family (Biblia TLA, Bible TPT, CartWise, Claimly, Expiroo — public on Google Play since 2026-11-18, Buena Tierra — closed testing) — marketing pages, SEO blog, app comparisons, and a PIN-gated admin panel. Astro-rendered static site with React islands, trilingual (en/es/pt).
+Web presence / Google Play landing site for the FusionApps family (Biblia TLA, Bible TPT, CartWise, Claimly, Expiroo — public on Google Play since 2026-11-18, Buena Tierra — public on Google Play since 2026-12-14) — marketing pages, SEO blog, app comparisons, and a PIN-gated admin panel. Astro-rendered static site with React islands, trilingual (en/es/pt).
 
 ## Stack
 

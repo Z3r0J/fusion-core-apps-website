@@ -2,9 +2,9 @@
 title: "Buena Tierra: Notas de Prédica"
 seoTitle: "Buena Tierra: notas de prédica con resumen de IA"
 tagline: "Graba el sermón y recibe un resumen con IA: pasajes bíblicos, puntos clave y la semana con la prédica. Sin cuenta."
-description: "Graba la prédica, aunque bloquees el teléfono, y recibe un resumen con IA: tema, pasajes bíblicos y puntos clave. Sin cuenta. En prueba cerrada en Android."
+description: "Graba la prédica, aunque bloquees el teléfono, y recibe un resumen con IA: tema, pasajes bíblicos y puntos clave. Sin cuenta. Gratis en Google Play."
 icon: "/images/apps/buena-tierra/icon.png"
-playUrl: "https://play.google.com/apps/testing/com.fusioncoreapps.buenatierra"
+playUrl: "https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra"
 category: "Books & Reference"
 tags:
   [
@@ -18,7 +18,8 @@ tags:
   ]
 locale: "es"
 price: "Free"
-lastUpdated: "2026-11-02"
+version: "1.0.3"
+lastUpdated: "2026-12-14"
 screenshots:
   [
     "/images/screenshots/buena-tierra-resumen.webp",
@@ -29,14 +30,13 @@ screenshots:
     "/images/screenshots/buena-tierra-compartir.webp",
     "/images/screenshots/buena-tierra-biblia.webp",
   ]
-downloads: ""
-beta: true
-betaGroupUrl: "https://groups.google.com/g/buenatierra-testers"
+downloads: "10+"
+beta: false
 faq:
   - question: "¿Buena Tierra es gratis?"
     answer: "Grabar, escribir notas, leer la Biblia y compartir son siempre gratis. Tienes 2 resúmenes con IA gratis para probar; después, Premium (semanal, mensual o anual) te deja seguir resumiendo. La versión gratuita muestra banners en Biblioteca, Biblia y Nota manual, y Premium los quita."
-  - question: "¿Cómo me uno a la prueba cerrada?"
-    answer: "Primero únete al grupo de testers en groups.google.com/g/buenatierra-testers con la cuenta de Google de tu teléfono. Después acepta la invitación en play.google.com/apps/testing/com.fusioncoreapps.buenatierra e instala Buena Tierra desde Google Play. Haz los pasos en ese orden."
+  - question: "¿Dónde descargo Buena Tierra?"
+    answer: "En Google Play, para Android. Desde el 14 de diciembre de 2026 es pública: búscala como Buena Tierra: Notas de Prédica e instálala, sin grupo de testers ni invitación."
   - question: "¿Puedo grabar con el teléfono bloqueado?"
     answer: "Sí. Tocas grabar y puedes guardar el teléfono en el bolsillo: la grabación sigue con la pantalla apagada y funciona sin conexión, hasta 90 minutos. Mientras el pastor habla puedes marcar los momentos importantes. Si ya tienes la grabación, puedes subir el archivo de audio."
   - question: "¿Qué incluye el resumen con IA?"
@@ -51,7 +51,7 @@ faq:
 
 **Buena Tierra: Notas de Prédica** graba el sermón en la iglesia y lo convierte en notas claras con IA: el tema, los pasajes bíblicos con su texto, los puntos clave y cómo aplicarlo esta semana. No necesitas cuenta ni registro: abres la app y grabas.
 
-La app está **en prueba cerrada en Google Play** y la interfaz está en español. Buscamos testers que la usen en su iglesia y nos cuenten qué funciona y qué no. Los pasos para entrar están [más abajo](#cómo-unirte-a-la-prueba-cerrada).
+La app es **gratis en Google Play** y la interfaz está en español: [descarga Buena Tierra en Google Play](https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra).
 
 ## Funciones
 
@@ -75,12 +75,8 @@ No necesitas cuenta. El audio se borra de nuestro servidor cuando termina la tra
 
 Cristianos que quieren recordar la prédica del domingo durante la semana, tomar **notas de la iglesia** sin perderse el mensaje por escribir, y volver a un pasaje o a un punto exacto del sermón días después.
 
-## Cómo unirte a la prueba cerrada
+## Cómo conseguirla
 
-Buena Tierra todavía no es pública en Google Play. Para instalarla, sigue estos pasos **en orden**:
+Buena Tierra es gratis en Google Play para Android: [descarga Buena Tierra en Google Play](https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra). Ya no hace falta unirse al grupo de testers.
 
-1. **Únete al grupo de testers:** entra a [groups.google.com/g/buenatierra-testers](https://groups.google.com/g/buenatierra-testers) con la cuenta de Google que usas en tu teléfono.
-2. **Acepta la invitación:** abre la [página de pruebas de Google Play](https://play.google.com/apps/testing/com.fusioncoreapps.buenatierra) y toca para convertirte en tester.
-3. **Instala desde Google Play:** después de aceptar, descarga Buena Tierra desde Google Play con esa misma cuenta.
-
-¿Quieres saber qué tipo de comentarios nos ayudan más? Lo explicamos en [la presentación de Buena Tierra](/es/blog/buena-tierra-app-notas-de-predica).
+Qué trae la versión pública y cómo empezar: [Buena Tierra ya está en Google Play](/es/blog/buena-tierra-ya-disponible-google-play).

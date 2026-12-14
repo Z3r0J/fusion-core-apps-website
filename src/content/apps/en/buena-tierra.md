@@ -2,14 +2,15 @@
 title: "Buena Tierra: Notas de Prédica"
 seoTitle: "Buena Tierra: Sermon Notes App for Spanish Sermons"
 tagline: "Record the sermon and get an AI summary with Bible passages and key points. The app is in Spanish."
-description: "Record a sermon in Spanish, even with the screen locked, and get an AI summary with Bible passages and key points. No account. Closed testing on Android."
+description: "Record a sermon in Spanish, even with the screen locked, and get an AI summary with Bible passages and key points. No account. Free on Google Play."
 icon: "/images/apps/buena-tierra/icon.png"
-playUrl: "https://play.google.com/apps/testing/com.fusioncoreapps.buenatierra"
+playUrl: "https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra"
 category: "Books & Reference"
 tags: ["sermon notes", "sermon recorder", "sermon summary", "church notes", "spanish", "android"]
 locale: "en"
 price: "Free"
-lastUpdated: "2026-11-02"
+version: "1.0.3"
+lastUpdated: "2026-12-14"
 screenshots:
   [
     "/images/screenshots/buena-tierra-resumen.webp",
@@ -20,23 +21,22 @@ screenshots:
     "/images/screenshots/buena-tierra-compartir.webp",
     "/images/screenshots/buena-tierra-biblia.webp",
   ]
-downloads: ""
-beta: true
-betaGroupUrl: "https://groups.google.com/g/buenatierra-testers"
+downloads: "10+"
+beta: false
 faq:
   - question: "Is Buena Tierra available in English?"
     answer: "No. The app's interface is in Spanish only, and it is built for sermons preached in Spanish. The Bible inside the app is the Spanish Reina-Valera 1909."
   - question: "Is Buena Tierra free?"
     answer: "Recording, writing notes, reading the Bible and sharing are always free. You get 2 free AI summaries to try it; after that, Premium (weekly, monthly or yearly) lets you keep summarizing. The free version shows banner ads in Biblioteca, Biblia and Nota manual, and Premium removes them."
-  - question: "How do I join the closed test?"
-    answer: "First join the testers group at groups.google.com/g/buenatierra-testers with the Google account on your phone. Then accept the invite at play.google.com/apps/testing/com.fusioncoreapps.buenatierra and install Buena Tierra from Google Play. Do the steps in that order."
+  - question: "Where do I download Buena Tierra?"
+    answer: "On Google Play, for Android. It has been public since December 14, 2026: search for Buena Tierra: Notas de Prédica and install it, with no testers group or invite."
 ---
 
 ## Overview
 
 **Buena Tierra: Notas de Prédica** records the sermon at church and turns it into clear notes with AI: the main theme, the Bible passages with their text, the key points and how to apply it this week. No account or sign-up: you open the app and record.
 
-**The app is in Spanish only.** It's built for Spanish-speaking churches in Latin America and the US, and it is currently in **closed testing on Google Play**. This page is a short English summary; the full page is [in Spanish](/es/apps/buena-tierra).
+**The app is in Spanish only.** It's built for Spanish-speaking churches in Latin America and the US, and it is **free on Google Play**. This page is a short English summary; the full page is [in Spanish](/es/apps/buena-tierra).
 
 ## Features
 
@@ -55,8 +55,6 @@ Recording, notes, the Bible and sharing are always free. You get 2 free AI summa
 
 No account needed. The audio is deleted from our server once transcription finishes. Read the [Buena Tierra privacy policy](/buena-tierra/privacy).
 
-## How to join the closed test
+## How to get it
 
-1. **Join the testers group** at [groups.google.com/g/buenatierra-testers](https://groups.google.com/g/buenatierra-testers) with the Google account on your phone.
-2. **Accept the invite** on the [Google Play testing page](https://play.google.com/apps/testing/com.fusioncoreapps.buenatierra).
-3. **Install from Google Play** with that same account.
+Buena Tierra is free on Google Play for Android: [download Buena Tierra on Google Play](https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra). You no longer need to join a testers group.
