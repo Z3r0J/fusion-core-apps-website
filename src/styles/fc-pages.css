@@ -535,17 +535,66 @@ textarea.fcx-field {
 .fcx-prose li::marker {
 	color: var(--fcx-mute);
 }
+/* Callout (markdown blockquote): a soft blue note with a round info mark,
+   used for update notes on posts and key lines on the legal pages. */
 .fcx-prose blockquote {
+	--fcx-note: #0077b6;
+	position: relative;
 	margin: 28px 0 0;
-	padding: 20px 24px;
-	border-radius: 18px;
-	background: var(--fcx-card);
-	border: 1px solid var(--fcx-line);
-	border-left: 4px solid var(--fcx-ink);
+	padding: 18px 22px 18px 66px;
+	border-radius: 20px;
+	background: color-mix(in srgb, var(--fcx-note) 7%, var(--fcx-card));
+	border: 1px solid color-mix(in srgb, var(--fcx-note) 22%, transparent);
 	color: var(--fcx-ink);
+	font-size: 17px;
+	line-height: 1.6;
+}
+.fcx-prose blockquote::before {
+	content: "";
+	position: absolute;
+	top: 18px;
+	left: 20px;
+	width: 30px;
+	height: 30px;
+	border-radius: 999px;
+	background: var(--fcx-note);
+	box-shadow: 0 6px 14px -8px var(--fcx-note);
+}
+.fcx-prose blockquote::after {
+	content: "";
+	position: absolute;
+	top: 18px;
+	left: 20px;
+	width: 30px;
+	height: 30px;
+	background: #fff;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 11v6M12 7.2v.1'/%3E%3C/svg%3E")
+		center / 18px 18px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 11v6M12 7.2v.1'/%3E%3C/svg%3E")
+		center / 18px 18px no-repeat;
+}
+.dark .fcx-prose blockquote {
+	--fcx-note: #38bdf8;
+	background: color-mix(in srgb, var(--fcx-note) 9%, var(--fcx-card));
+}
+.dark .fcx-prose blockquote::after {
+	background: #0b1c2d;
 }
 .fcx-prose blockquote p:first-child {
 	margin-top: 0;
+}
+.fcx-prose blockquote strong {
+	color: var(--fcx-ink);
+}
+@media (max-width: 640px) {
+	.fcx-prose blockquote {
+		padding: 56px 18px 16px;
+	}
+	.fcx-prose blockquote::before,
+	.fcx-prose blockquote::after {
+		top: 16px;
+		left: 18px;
+	}
 }
 .fcx-prose img {
 	display: block;
