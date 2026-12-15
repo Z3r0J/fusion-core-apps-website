@@ -1,0 +1,198 @@
+---
+import "@/styles/fc-pages.css";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import ContactForm from "@/components/ContactForm.tsx";
+import type { Locale } from "@/i18n/utils";
+
+// Body of /contact from the redesign canvas, shared by both route trees. Each
+// page passes its own copy (en keeps its original wording; es/pt use i18n).
+interface Props {
+	locale: Locale;
+	crumbs: Array<{ label: string; href: string }>;
+	privacyHref: string;
+	faqs: Array<{ question: string; answer: string }>;
+	text: {
+		title: string;
+		subtitle: string;
+		info: string;
+		emailUs: string;
+		writeNow: string;
+		support: string;
+		supportBody: string;
+		getHelp: string;
+		business: string;
+		businessBody: string;
+		letsTalk: string;
+		responseStrong?: string;
+		responseBody: string;
+		faq: string;
+		faqTitle: string;
+		faqSubtitle: string;
+	};
+}
+
+const { locale, crumbs, privacyHref, faqs, text } = Astro.props;
+const EMAIL = "jeanrey.ese@gmail.com";
+---
+
+<div class="fcx-page">
+	<Breadcrumbs items={crumbs} />
+
+	<header class="fcx-rise">
+		<p class="fcx-eyebrow">FusionCore Apps</p>
+		<h1 class="fcx-h1">{text.title}</h1>
+		<p class="fcx-lead ct-lead">{text.subtitle}</p>
+	</header>
+
+	<div class="ct-layout">
+		<div class="fcx-rise fcx-d1 ct-form">
+			<ContactForm client:load locale={locale} privacyHref={privacyHref} />
+		</div>
+
+		<aside aria-label={text.info} class="fcx-rise fcx-d2 ct-side">
+			<p class="fcx-eyebrow">{text.info}</p>
+
+			<a class="fcx-panel fcx-card ct-method" href={`mailto:${EMAIL}?subject=App Support Request`}>
+				<span class="ct-method__title">{text.support}</span>
+				<span class="ct-method__body">{text.supportBody}</span>
+				<span class="ct-method__link">
+					{text.getHelp}
+					<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" width="14">
+						<path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+				</span>
+			</a>
+
+			<a class="fcx-panel fcx-card ct-method" href={`mailto:${EMAIL}?subject=Business Inquiry`}>
+				<span class="ct-method__title">{text.business}</span>
+				<span class="ct-method__body">{text.businessBody}</span>
+				<span class="ct-method__link">
+					{text.letsTalk}
+					<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" width="14">
+						<path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+				</span>
+			</a>
+
+			<div class="fcx-solid ct-email">
+				<span class="ct-method__title">{text.emailUs}</span>
+				<p class="ct-email__address">{EMAIL}</p>
+				<a class="fcx-btn fcx-btn--light ct-email__cta" href={`mailto:${EMAIL}`}>
+					{text.writeNow}
+				</a>
+			</div>
+
+			<p class="ct-note">
+				{text.responseStrong && <strong>{text.responseStrong}</strong>}
+				{text.responseStrong && " "}
+				{text.responseBody}
+			</p>
+		</aside>
+	</div>
+
+	<section aria-labelledby="contact-faq" class="fcx-narrow ct-faq">
+		<p class="fcx-eyebrow">{text.faq}</p>
+		<h2 class="fcx-h2 ct-faq__title" id="contact-faq">{text.faqTitle}</h2>
+		<p class="fcx-sub">{text.faqSubtitle}</p>
+		<div class="ct-faq__list">
+			{
+				faqs.map((faq) => (
+					<details class="fcx-faq">
+						<summary>
+							{faq.question}
+							<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20">
+								<path d="M12 5v14M5 12h14" stroke-linecap="round"></path>
+							</svg>
+						</summary>
+						<p>{faq.answer}</p>
+					</details>
+				))
+			}
+			<div class="fcx-faq-end"></div>
+		</div>
+	</section>
+</div>
+
+<style>
+	.ct-lead {
+		max-width: 620px;
+	}
+	.ct-layout {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 24px;
+		margin-top: 48px;
+	}
+	.ct-form {
+		flex: 999 1 560px;
+		min-width: 0;
+	}
+	.ct-side {
+		display: flex;
+		flex: 1 1 300px;
+		flex-direction: column;
+		gap: 14px;
+	}
+	.fcx-card.ct-method {
+		gap: 0;
+	}
+	.ct-method__title {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 20px;
+		line-height: 1.2;
+		letter-spacing: -0.012em;
+	}
+	.ct-method__body {
+		margin-top: 8px;
+		font-size: 15px;
+		line-height: 1.55;
+		color: var(--fcx-ink2);
+	}
+	.ct-method__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: 14px;
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--fcx-link);
+	}
+	.ct-email__address {
+		margin: 8px 0 0;
+		font-size: 15px;
+		word-break: break-all;
+	}
+	.ct-email__cta {
+		margin-top: 18px;
+	}
+	.ct-note {
+		margin: 4px 0 0;
+		padding: 0 4px;
+		font-size: 14px;
+		line-height: 1.6;
+		color: var(--fcx-mute);
+	}
+	.ct-note strong {
+		color: var(--fcx-ink);
+		font-weight: 600;
+	}
+	.ct-faq {
+		margin-top: 96px;
+	}
+	.ct-faq__title {
+		margin-top: 12px;
+	}
+	.ct-faq__list {
+		margin-top: 28px;
+	}
+	@media (max-width: 760px) {
+		.ct-layout {
+			margin-top: 32px;
+		}
+		.ct-faq {
+			margin-top: 64px;
+		}
+	}
+</style>
