@@ -1,0 +1,89 @@
+---
+import "@/styles/fc-pages.css";
+import BlogPostCard from "@/components/BlogPostCard.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+	locale: Locale;
+	posts: CollectionEntry<"blog">[];
+}
+
+const { locale, posts } = Astro.props;
+const t = useTranslations(locale);
+
+// Most recent featured post becomes the hero; rest go in the grid
+const heroPost = posts.find((p) => p.data.featured) ?? posts[0];
+const gridPosts = heroPost ? posts.filter((p) => p.slug !== heroPost.slug) : posts;
+---
+
+<div class="fcx-page">
+	<header class="fcx-rise bix-header">
+		<p class="fcx-eyebrow">{t("blog.journal")}</p>
+		<h1 class="fcx-h1 fcx-h1--xl">{t("blog.title")}</h1>
+		<p class="fcx-lead">{t("blog.subtitle")}</p>
+	</header>
+
+	{
+		posts.length > 0 ? (
+			<>
+				{heroPost && (
+					<section class="bix-hero">
+						<BlogPostCard featured={true} index={0} post={heroPost} />
+					</section>
+				)}
+
+				{gridPosts.length > 0 && (
+					<section class="bix-all">
+						<h2 class="fcx-h2 fcx-h2--sm">{t("blog.latestPosts")}</h2>
+						<div class="bix-grid">
+							{gridPosts.map((post, i) => (
+								<BlogPostCard index={i + 1} post={post} />
+							))}
+						</div>
+					</section>
+				)}
+			</>
+		) : (
+			<div class="fcx-panel bix-empty">
+				<h2 class="fcx-h2 fcx-h2--sm">{t("blog.noPosts")}</h2>
+				<p class="fcx-sub">{t("blog.noPostsBody")}</p>
+			</div>
+		)
+	}
+</div>
+
+<style>
+	.bix-header {
+		padding: 8px 0 0;
+	}
+	.bix-hero {
+		margin-top: 48px;
+	}
+	.bix-all {
+		margin-top: 72px;
+	}
+	.bix-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 22px;
+		margin-top: 24px;
+	}
+	.bix-empty {
+		margin-top: 48px;
+		padding: 48px 28px;
+		text-align: center;
+	}
+	@media (max-width: 760px) {
+		.bix-hero {
+			margin-top: 32px;
+		}
+		.bix-all {
+			margin-top: 52px;
+		}
+		.bix-grid {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+	}
+</style>

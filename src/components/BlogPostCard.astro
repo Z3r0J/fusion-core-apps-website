@@ -1,4 +1,6 @@
 ---
+import "@/styles/fc-pages.css";
+import { useTranslations, type Locale } from "@/i18n/utils";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -10,144 +12,175 @@ interface Props {
 
 const { post, featured = false, index = 0, href: hrefProp } = Astro.props;
 const postSlug = post.slug.replace(/^(en|es|pt)\//, "");
-const postLocale = post.slug.match(/^(es|pt)\//)?.[1];
+const postLocale = post.slug.match(/^(es|pt)\//)?.[1] as Locale | undefined;
 const href = hrefProp ?? (postLocale ? `/${postLocale}/blog/${postSlug}` : `/blog/${postSlug}`);
+const t = useTranslations(postLocale ?? "en");
 
 // Branded OG card (1200x630) reads better in the list than the in-page hero shot
 const cardImage = post.data.ogImage ?? post.data.image;
 
-const formattedDate = post.data.publishedAt.toLocaleDateString("en-US", {
+const dateLocale = postLocale === "es" ? "es-419" : postLocale === "pt" ? "pt-BR" : "en-US";
+const formattedDate = post.data.publishedAt.toLocaleDateString(dateLocale, {
 	year: "numeric",
 	month: "long",
 	day: "numeric",
+	timeZone: "UTC",
 });
 
-const delay = `${index * 75}ms`;
+const topic = post.data.tags[0];
+const riseClass = index <= 0 ? "" : index === 1 ? "fcx-d1" : index === 2 ? "fcx-d2" : "fcx-d3";
 ---
 
 {
 	featured ? (
-		<article class="blog-card blog-card--featured" style={`animation-delay:${delay}`}>
-			<a class="contents" href={href}>
-				{/* ── Image side ── */}
-				<div class="blog-card__image" style="min-height:260px;">
-					{cardImage ? (
-						<img alt={post.data.title} loading="eager" src={cardImage} style={post.data.ogImage ? "object-fit:contain" : undefined} />
-					) : (
-						<div class="blog-card__image-placeholder">
-							<svg
-								aria-hidden="true"
-								fill="none"
-								height="88"
-								stroke="#2ECFFF"
-								stroke-width="1"
-								viewBox="0 0 24 24"
-								width="88"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-								/>
-							</svg>
-						</div>
-					)}
-				</div>
-
-				{/* ── Content side ── */}
-				<div class="blog-card__body justify-center py-10 px-8 md:px-10">
-					<div class="mb-5 flex flex-wrap items-center gap-2">
-						<span class="blog-featured-badge">Featured</span>
-						{post.data.tags.slice(0, 2).map((tag) => (
-							<span class="blog-tag">{tag}</span>
-						))}
-					</div>
-
-					<h2 class="blog-card__title blog-card__title--lg mb-4">{post.data.title}</h2>
-
-					<p class="blog-card__excerpt mb-6 text-[15px]" style="-webkit-line-clamp:4">
-						{post.data.description}
-					</p>
-
-					<div class="blog-card__meta mb-7">
-						<span class="author font-semibold" style="color:inherit">{post.data.author}</span>
-						<span class="sep" aria-hidden="true">·</span>
-						<time datetime={post.data.publishedAt.toISOString()}>{formattedDate}</time>
-					</div>
-
-					<span class="blog-card__cta">
-						Read article
-						<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="14">
-							<path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
-					</span>
-				</div>
-			</a>
-		</article>
+		<a class="fcx-card fcx-rise bpc-featured" href={href}>
+			<div class="bpc-featured__media">
+				{cardImage ? (
+					<img alt={post.data.title} decoding="async" loading="eager" src={cardImage} />
+				) : (
+					<div class="bpc-placeholder" aria-hidden="true" />
+				)}
+			</div>
+			<div class="bpc-featured__body">
+				<p class="bpc-kicker">
+					{t("blog.featured")}
+					{topic && <span> · {topic}</span>}
+				</p>
+				<h2 class="bpc-featured__title">{post.data.title}</h2>
+				<p class="bpc-featured__desc">{post.data.description}</p>
+				<p class="bpc-date">
+					<time datetime={post.data.publishedAt.toISOString()}>{formattedDate}</time>
+				</p>
+			</div>
+		</a>
 	) : (
-		<article class="blog-card flex flex-col" style={`animation-delay:${delay}`}>
-			<a class="flex flex-col flex-1" href={href}>
-				{/* ── Image stage ── */}
-				<div class="blog-card__image" style="aspect-ratio:1200/630;flex-shrink:0;">
-					{cardImage ? (
-						<img alt={post.data.title} loading="lazy" src={cardImage} />
-					) : (
-						<div class="blog-card__image-placeholder">
-							<svg
-								aria-hidden="true"
-								fill="none"
-								height="56"
-								stroke="#2ECFFF"
-								stroke-width="1"
-								viewBox="0 0 24 24"
-								width="56"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
-								/>
-							</svg>
-						</div>
-					)}
-					{post.data.featured && (
-						<span class="blog-featured-badge absolute top-3 right-3">Featured</span>
-					)}
-				</div>
-
-				{/* ── Card body ── */}
-				<div class="blog-card__body flex-1">
-					{post.data.tags.length > 0 && (
-						<div class="mb-3 flex flex-wrap gap-1.5">
-							{post.data.tags.slice(0, 3).map((tag) => (
-								<span class="blog-tag">{tag}</span>
-							))}
-						</div>
-					)}
-
-					<h3
-						class="blog-card__title mb-2"
-						style="font-size:clamp(1rem, 2.2vw, 1.15rem);"
-					>
-						{post.data.title}
-					</h3>
-
-					<p class="blog-card__excerpt mb-5 flex-1">{post.data.description}</p>
-
-					<div class="blog-card__meta mb-4">
-						<span>{post.data.author}</span>
-						<span class="sep" aria-hidden="true">·</span>
-						<time datetime={post.data.publishedAt.toISOString()}>{formattedDate}</time>
-					</div>
-
-					<span class="blog-card__cta">
-						Read more
-						<svg aria-hidden="true" fill="none" height="13" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="13">
-							<path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
-					</span>
-				</div>
-			</a>
-		</article>
+		<a class:list={["fcx-card fcx-rise bpc-card", riseClass]} href={href}>
+			<div class="bpc-card__media">
+				{cardImage ? (
+					<img alt={post.data.title} decoding="async" loading="lazy" src={cardImage} />
+				) : (
+					<div class="bpc-placeholder" aria-hidden="true" />
+				)}
+			</div>
+			<div class="bpc-card__body">
+				{post.data.featured && <p class="bpc-kicker">{t("blog.featured")}</p>}
+				<h3 class="bpc-card__title">{post.data.title}</h3>
+				<p class="bpc-card__desc">{post.data.description}</p>
+				<p class="bpc-date">
+					<time datetime={post.data.publishedAt.toISOString()}>{formattedDate}</time>
+				</p>
+			</div>
+		</a>
 	)
 }
+
+<style>
+	.fcx-card.bpc-featured {
+		flex-direction: row;
+		flex-wrap: wrap;
+		border-radius: 30px;
+	}
+	.bpc-featured__media {
+		flex: 1 1 480px;
+		aspect-ratio: 1200 / 630;
+		background: var(--fcx-soft);
+	}
+	.bpc-featured__media img,
+	.bpc-card__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.bpc-featured__body {
+		flex: 1 1 340px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 40px;
+	}
+	.bpc-kicker {
+		margin: 0;
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--fcx-green);
+	}
+	.bpc-featured__title {
+		margin: 12px 0 0;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 34px;
+		line-height: 1.08;
+		letter-spacing: -0.02em;
+		color: var(--fcx-ink);
+	}
+	.bpc-featured__desc {
+		margin: 14px 0 0;
+		font-size: 17px;
+		line-height: 1.55;
+		color: var(--fcx-ink2);
+	}
+	.bpc-date {
+		margin: 16px 0 0;
+		font-size: 14px;
+		color: var(--fcx-mute);
+	}
+	.bpc-card__media {
+		aspect-ratio: 1200 / 630;
+		flex: none;
+		background: var(--fcx-soft);
+		border-bottom: 1px solid var(--fcx-line);
+	}
+	.bpc-card__body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		padding: 22px;
+	}
+	.bpc-card__body .bpc-kicker {
+		margin-bottom: 8px;
+	}
+	.bpc-card__title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 20px;
+		line-height: 1.25;
+		letter-spacing: -0.012em;
+		color: var(--fcx-ink);
+	}
+	.bpc-card__desc {
+		flex: 1;
+		margin: 10px 0 0;
+		font-size: 15px;
+		line-height: 1.55;
+		color: var(--fcx-ink2);
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.bpc-card .bpc-date {
+		margin-top: 14px;
+		font-size: 13px;
+	}
+	.bpc-placeholder {
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(135deg, #0e2a42, #0077b6);
+	}
+	@media (max-width: 760px) {
+		.fcx-card.bpc-featured {
+			border-radius: 24px;
+		}
+		.bpc-featured__body {
+			padding: 22px;
+		}
+		.bpc-featured__title {
+			font-size: 26px;
+		}
+		.bpc-featured__desc {
+			font-size: 16px;
+		}
+	}
+</style>

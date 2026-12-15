@@ -1,4 +1,5 @@
 ---
+import "@/styles/fc-pages.css";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { getLocalePath, useTranslations, type Locale } from "@/i18n/utils";
 import { getCollection } from "astro:content";
@@ -85,300 +86,337 @@ const structuredData = {
 	type="application/ld+json"
 />
 
-<Breadcrumbs
-	items={[
-		{ label: t("breadcrumbs.home"), href: getLocalePath("/", locale) },
-		{ label: t("breadcrumbs.about"), href: pagePath },
-	]}
-/>
+<div class="fcx-page">
+	<Breadcrumbs
+		items={[
+			{ label: t("breadcrumbs.home"), href: getLocalePath("/", locale) },
+			{ label: t("breadcrumbs.about"), href: pagePath },
+		]}
+	/>
 
-<!-- Hero -->
-<header class="about-hero">
-	<div class="section-label mb-3">
-		<span class="section-label__dot"></span>
-		<span>{t("about.eyebrow")}</span>
-	</div>
-	<h1 class="page-title mb-5">{t("about.title")}</h1>
-	<p class="about-lead">{t("about.lead")}</p>
+	<!-- Hero -->
+	<header class="fcx-rise about-hero">
+		<div class="about-hero__text">
+			<p class="fcx-eyebrow">{t("about.eyebrow")}</p>
+			<h1 class="fcx-h1">{t("about.title")}</h1>
+			<p class="fcx-lead about-lead">{t("about.lead")}</p>
+		</div>
 
-	<dl class="about-stats">
-		{
-			stats.map((stat) => (
-				<div class="about-stat">
-					<dt class="about-stat__label">{stat.label}</dt>
-					<dd class="editorial-num text-gray-900 dark:text-white">{stat.value}</dd>
-				</div>
-			))
-		}
-	</dl>
-</header>
+		<dl class="about-stats">
+			{
+				stats.map((stat) => (
+					<div class="fcx-stat about-stat">
+						<dt class="fcx-stat__label">{stat.label}</dt>
+						<dd class="fcx-stat__value">{stat.value}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</header>
 
-<!-- Apps -->
-<section aria-labelledby="about-apps" class="mt-16 sm:mt-20">
-	<h2 class="section-title mb-2" id="about-apps">{t("about.apps.title")}</h2>
-	<p class="mb-8 text-[15px] text-gray-500 dark:text-white/55">{t("about.apps.subtitle")}</p>
-	<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-		{
-			apps.map((app) => (
-				<li>
-					<a class="about-app" href={app.href}>
-						{app.icon && (
-							<img
-								alt=""
-								class="h-14 w-14 flex-shrink-0 rounded-[14px] shadow-sm ring-1 ring-black/5 dark:ring-white/10"
-								decoding="async"
-								height="56"
-								loading="lazy"
-								src={app.icon}
-								width="56"
-							/>
-						)}
-						<span class="min-w-0">
-							<span class="flex flex-wrap items-center gap-2">
-								<span class="about-app__name">{app.name}</span>
-								{app.beta && (
-									<span class="about-chip about-chip--beta">{t("about.apps.beta")}</span>
-								)}
+	<!-- Apps -->
+	<section aria-labelledby="about-apps" class="about-section">
+		<h2 class="fcx-h2" id="about-apps">{t("about.apps.title")}</h2>
+		<p class="fcx-sub">{t("about.apps.subtitle")}</p>
+		<ul class="about-apps">
+			{
+				apps.map((app) => (
+					<li>
+						<a class="fcx-card about-app" href={app.href}>
+							{app.icon && (
+								<img
+									alt=""
+									class="about-app__icon"
+									decoding="async"
+									height="60"
+									loading="lazy"
+									src={app.icon}
+									width="60"
+								/>
+							)}
+							<span class="min-w-0">
+								<span class="about-app__head">
+									<span class="about-app__name">{app.name}</span>
+									{app.beta && <span class="about-chip">{t("about.apps.beta")}</span>}
+								</span>
+								<span class="about-app__line">{app.line}</span>
 							</span>
-							<span class="about-app__line">{app.line}</span>
-						</span>
-					</a>
-				</li>
-			))
-		}
-	</ul>
-</section>
-
-<!-- How we work -->
-<section aria-labelledby="about-how" class="mt-16 sm:mt-20">
-	<h2 class="section-title mb-8" id="about-how">{t("about.how.title")}</h2>
-	<div class="grid gap-x-10 gap-y-2 md:grid-cols-2">
-		{
-			principles.map((item) => (
-				<div class="about-principle">
-					<h3 class="subsection-title mb-2">{item.title}</h3>
-					<p class="about-principle__body">{item.body}</p>
-					{item.key === "privacy" && (
-						<a class="about-link mt-3" href={getLocalePath("/privacy", locale)}>
-							{t("about.how.privacy.link")}
 						</a>
-					)}
-				</div>
-			))
-		}
-	</div>
-</section>
+					</li>
+				))
+			}
+		</ul>
+	</section>
 
-<!-- Links -->
-<section aria-labelledby="about-links" class="mt-16 mb-4 sm:mt-20">
-	<h2 class="section-title mb-8" id="about-links">{t("about.links.title")}</h2>
-	<div class="grid gap-4 md:grid-cols-2">
-		<a class="contact-method" href={PLAY_DEV_URL} rel="noopener noreferrer" target="_blank">
-			<span
-				class="contact-method__icon"
-				style="background:rgba(46,207,255,0.09);border:1px solid rgba(46,207,255,0.16);"
-			>
-				<svg aria-hidden="true" fill="none" height="17" viewBox="0 0 24 24" width="17">
-					<path
-						d="M3 20.5V3.5C3 2.91 3.34 2.39 3.84 2.15L13.69 12L3.84 21.85C3.34 21.6 3 21.09 3 20.5Z"
-						fill="#2ecfff"
-						opacity="0.9"></path>
-					<path d="M16.81 15.12L6.05 21.34L14.54 12.85L16.81 15.12Z" fill="#ffc107" opacity="0.9"
-					></path>
-					<path
-						d="M20.16 10.81C20.5 11.08 20.75 11.5 20.75 12C20.75 12.5 20.53 12.9 20.18 13.18L17.89 14.5L15.39 12L17.89 9.5L20.16 10.81Z"
-						fill="#ff3e00"></path>
-					<path d="M6.05 2.66L16.81 8.88L14.54 11.15L6.05 2.66Z" fill="#00e081" opacity="0.9"
-					></path>
-				</svg>
-			</span>
-			<span class="contact-method__title min-w-0">
-				{t("about.links.play.title")}
-				<span
-					class="contact-method__body mt-0.5 block font-sans font-normal tracking-normal dark:text-white/60"
-				>
-					{t("about.links.play.body")}
+	<!-- How we work -->
+	<section aria-labelledby="about-how" class="about-section">
+		<h2 class="fcx-h2" id="about-how">{t("about.how.title")}</h2>
+		<div class="about-how">
+			{
+				principles.map((item) => (
+					<div class="fcx-panel about-principle">
+						<h3 class="fcx-h3">{item.title}</h3>
+						<p class="about-principle__body">{item.body}</p>
+						{item.key === "privacy" && (
+							<a class="about-link" href={getLocalePath("/privacy", locale)}>
+								{t("about.how.privacy.link")}
+							</a>
+						)}
+					</div>
+				))
+			}
+		</div>
+	</section>
+
+	<!-- Links -->
+	<section aria-labelledby="about-links" class="about-section">
+		<h2 class="fcx-h2" id="about-links">{t("about.links.title")}</h2>
+		<div class="about-links">
+			<a class="fcx-solid about-linkcard" href={PLAY_DEV_URL} rel="noopener noreferrer" target="_blank">
+				<span class="about-linkcard__icon about-linkcard__icon--play">
+					<svg aria-hidden="true" fill="none" height="22" viewBox="0 0 24 24" width="22">
+						<path
+							d="M3 20.5V3.5C3 2.91 3.34 2.39 3.84 2.15L13.69 12L3.84 21.85C3.34 21.6 3 21.09 3 20.5Z"
+							fill="#2ecfff"></path>
+						<path d="M16.81 15.12L6.05 21.34L14.54 12.85L16.81 15.12Z" fill="#ffc107"></path>
+						<path
+							d="M20.16 10.81C20.5 11.08 20.75 11.5 20.75 12C20.75 12.5 20.53 12.9 20.18 13.18L17.89 14.5L15.39 12L17.89 9.5L20.16 10.81Z"
+							fill="#ff3e00"></path>
+						<path d="M6.05 2.66L16.81 8.88L14.54 11.15L6.05 2.66Z" fill="#00e081"></path>
+					</svg>
 				</span>
-			</span>
-		</a>
-		<a class="contact-method" href={getLocalePath("/contact", locale)}>
-			<span
-				class="contact-method__icon"
-				style="background:rgba(255,138,42,0.09);border:1px solid rgba(255,138,42,0.16);"
-			>
-				<svg
-					aria-hidden="true"
-					fill="none"
-					height="17"
-					stroke="rgba(255,138,42,0.85)"
-					stroke-width="1.7"
-					viewBox="0 0 24 24"
-					width="17"
-				>
-					<path
-						d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-						stroke-linecap="round"
-						stroke-linejoin="round"></path>
-				</svg>
-			</span>
-			<span class="contact-method__title min-w-0">
-				{t("about.links.contact.title")}
-				<span
-					class="contact-method__body mt-0.5 block font-sans font-normal tracking-normal dark:text-white/60"
-				>
-					{t("about.links.contact.body")}
+				<span class="about-linkcard__title">{t("about.links.play.title")}</span>
+				<span class="about-linkcard__body">{t("about.links.play.body")}</span>
+			</a>
+			<a class="fcx-panel fcx-card about-linkcard" href={getLocalePath("/contact", locale)}>
+				<span class="about-linkcard__icon">
+					<svg
+						aria-hidden="true"
+						fill="none"
+						height="20"
+						stroke="currentColor"
+						stroke-width="1.8"
+						viewBox="0 0 24 24"
+						width="20"
+					>
+						<path
+							d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+							stroke-linecap="round"
+							stroke-linejoin="round"></path>
+					</svg>
 				</span>
-			</span>
-		</a>
-	</div>
-</section>
+				<span class="about-linkcard__title">{t("about.links.contact.title")}</span>
+				<span class="about-linkcard__body">{t("about.links.contact.body")}</span>
+			</a>
+		</div>
+	</section>
+</div>
 
 <style>
 	.about-hero {
-		padding: 1.5rem 0 2.5rem;
-		border-bottom: 1px solid var(--color-gray-200);
-	}
-	:global(.dark) .about-hero {
-		border-bottom-color: rgba(255, 255, 255, 0.08);
-	}
-
-	.about-lead {
-		max-width: 62ch;
-		font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-		line-height: 1.65;
-		color: var(--color-gray-600);
-	}
-	:global(.dark) .about-lead {
-		color: rgba(255, 255, 255, 0.65);
-	}
-
-	.about-stats {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1.25rem 2.5rem;
-		margin-top: 2rem;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 40px;
 	}
-
+	.about-hero__text {
+		flex: 1 1 520px;
+		min-width: 0;
+	}
+	.about-lead {
+		max-width: 640px;
+		font-size: 20px;
+		line-height: 1.6;
+	}
+	.about-stats {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(120px, 1fr));
+		gap: 12px;
+		flex: 0 1 460px;
+		margin: 0;
+	}
 	.about-stat {
 		display: flex;
 		flex-direction: column-reverse;
-		gap: 0.375rem;
+		margin: 0;
 	}
-
-	.about-stat__label {
-		font-size: 12px;
-		font-weight: 500;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--color-gray-500);
+	.about-stat dd {
+		margin: 0;
 	}
-	:global(.dark) .about-stat__label {
-		color: rgba(255, 255, 255, 0.45);
+	.about-section {
+		margin-top: 88px;
 	}
-
-	.about-app {
+	.about-apps {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+		gap: 14px;
+		margin: 28px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.about-apps li {
 		display: flex;
-		align-items: flex-start;
-		gap: 1rem;
-		height: 100%;
-		padding: 1.125rem;
-		border-radius: 18px;
-		border: 1px solid rgba(226, 232, 240, 0.95);
-		background: #fff;
-		transition:
-			border-color 0.2s ease,
-			transform 0.2s ease;
 	}
-	.about-app:hover {
-		border-color: rgba(46, 207, 255, 0.45);
-		transform: translateY(-2px);
+	.fcx-card.about-app {
+		flex: 1;
+		flex-direction: row;
+		align-items: center;
+		gap: 16px;
+		padding: 18px;
+		border-radius: 20px;
 	}
-	.about-app:focus-visible {
-		outline: 2px solid var(--color-brand-500);
-		outline-offset: 2px;
+	.about-app__icon {
+		flex: none;
+		width: 60px;
+		height: 60px;
+		border-radius: 16px;
+		box-shadow: 0 4px 12px -6px rgba(11, 28, 45, 0.35);
 	}
-	:global(.dark) .about-app {
-		background: rgba(255, 255, 255, 0.025);
-		border-color: rgba(255, 255, 255, 0.07);
+	.about-app__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
 	}
-	:global(.dark) .about-app:hover {
-		border-color: rgba(46, 207, 255, 0.35);
-	}
-
 	.about-app__name {
 		font-family: var(--font-display);
-		font-size: 1.0625rem;
 		font-weight: 700;
-		letter-spacing: -0.02em;
-		color: var(--color-gray-900);
+		font-size: 19px;
+		letter-spacing: -0.012em;
+		color: var(--fcx-ink);
 	}
-	:global(.dark) .about-app__name {
-		color: #fff;
-	}
-
 	.about-app__line {
 		display: block;
-		margin-top: 0.3rem;
+		margin-top: 4px;
 		font-size: 14px;
-		line-height: 1.6;
-		color: var(--color-gray-600);
+		line-height: 1.5;
+		color: var(--fcx-ink2);
 	}
-	:global(.dark) .about-app__line {
-		color: rgba(255, 255, 255, 0.6);
-	}
-
 	.about-chip {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.125rem 0.5rem;
-		border-radius: 9999px;
+		min-height: 22px;
+		padding: 0 9px;
+		border-radius: 999px;
+		background: #fdebd8;
+		color: #9a3d06;
 		font-size: 11px;
 		font-weight: 700;
-		background: var(--color-gray-100);
-		color: var(--color-gray-600);
 	}
 	:global(.dark) .about-chip {
-		background: rgba(255, 255, 255, 0.08);
-		color: rgba(255, 255, 255, 0.65);
+		background: rgba(255, 138, 42, 0.16);
+		color: #ffb27a;
 	}
-	.about-chip--beta {
-		background: rgba(234, 88, 12, 0.1);
-		color: #c2410c;
+	.about-how {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+		gap: 14px;
+		margin-top: 28px;
 	}
-	:global(.dark) .about-chip--beta {
-		background: rgba(255, 138, 42, 0.15);
-		color: var(--color-accent-400);
-	}
-
 	.about-principle {
-		padding: 1.25rem 0;
-		border-top: 1px solid var(--color-gray-200);
+		display: flex;
+		flex-direction: column;
 	}
-	:global(.dark) .about-principle {
-		border-top-color: rgba(255, 255, 255, 0.08);
-	}
-
 	.about-principle__body {
-		max-width: 52ch;
+		margin: 10px 0 0;
 		font-size: 15px;
-		line-height: 1.7;
-		color: var(--color-gray-600);
+		line-height: 1.6;
+		color: var(--fcx-ink2);
 	}
-	:global(.dark) .about-principle__body {
-		color: rgba(255, 255, 255, 0.62);
-	}
-
 	.about-link {
-		display: inline-flex;
+		margin-top: 14px;
 		font-size: 14px;
 		font-weight: 600;
-		color: var(--color-brand-700);
+		color: var(--fcx-link);
 		text-underline-offset: 3px;
 	}
 	.about-link:hover {
 		text-decoration: underline;
 	}
-	:global(.dark) .about-link {
-		color: var(--color-brand-400);
+	.about-links {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 14px;
+		margin-top: 28px;
+	}
+	.about-linkcard {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+		text-decoration: none;
+		transition:
+			transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+			box-shadow 0.35s;
+	}
+	.about-linkcard:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 30px 60px -30px var(--fcx-shadow);
+	}
+	.fcx-solid.about-linkcard,
+	.fcx-solid.about-linkcard:hover {
+		color: #ffffff;
+	}
+	.about-linkcard__icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		background: var(--fcx-soft);
+		color: var(--fcx-ink);
+	}
+	.about-linkcard__icon--play {
+		background: #ffffff;
+	}
+	.about-linkcard__title {
+		margin-top: 20px;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 26px;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+	}
+	.about-linkcard__body {
+		margin-top: 8px;
+		font-size: 15px;
+		line-height: 1.55;
+		color: var(--fcx-ink2);
+	}
+	.fcx-solid .about-linkcard__body {
+		color: var(--fcx-solid-mute);
+	}
+	@media (max-width: 760px) {
+		.about-lead {
+			font-size: 17px;
+		}
+		.about-stats {
+			flex-basis: 100%;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 8px;
+		}
+		.about-stats .fcx-stat {
+			padding: 14px;
+		}
+		.about-stats .fcx-stat__value {
+			font-size: 24px;
+		}
+		.about-section {
+			margin-top: 60px;
+		}
+		.about-apps {
+			grid-template-columns: 1fr;
+		}
+		.about-linkcard__title {
+			font-size: 22px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.about-linkcard,
+		.about-linkcard:hover {
+			transform: none;
+			transition: none;
+		}
 	}
 </style>
