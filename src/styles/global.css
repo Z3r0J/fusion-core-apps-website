@@ -722,6 +722,92 @@ html.dark select option {
 		color: var(--color-brand-400);
 	}
 
+	/* ── Desktop nav track: links sit in a soft capsule and a white pill
+	   slides under the hovered link, resting on the current page ── */
+	.nav-track {
+		position: relative;
+		padding: 4px;
+		border-radius: 9999px;
+		background: rgba(11, 28, 45, 0.04);
+		border: 1px solid rgba(11, 28, 45, 0.07);
+	}
+
+	.dark .nav-track {
+		background: rgba(255, 255, 255, 0.04);
+		border-color: rgba(255, 255, 255, 0.08);
+	}
+
+	.nav-track__ink {
+		position: absolute;
+		top: 4px;
+		bottom: 4px;
+		left: 0;
+		width: 0;
+		border-radius: 9999px;
+		background: #fff;
+		box-shadow:
+			0 1px 2px rgba(11, 28, 45, 0.08),
+			0 6px 14px -8px rgba(11, 28, 45, 0.35);
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+			width 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+			opacity 0.2s ease;
+	}
+
+	.dark .nav-track__ink {
+		background: rgba(255, 255, 255, 0.1);
+		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+	}
+
+	.nav-track .nav-pill-link {
+		position: relative;
+		z-index: 1;
+		padding: 7px 16px;
+		background: transparent;
+		color: var(--color-gray-600);
+	}
+
+	.nav-track .nav-pill-link:hover,
+	.nav-track .nav-pill-link:focus-visible {
+		background: transparent;
+		color: #0b1c2d;
+	}
+
+	.nav-track .nav-pill-link--active {
+		background: transparent;
+		color: #0b1c2d;
+		font-weight: 600;
+	}
+
+	/* Before the script runs, the current page still gets its pill */
+	.nav-track:not([data-ink]) .nav-pill-link--active {
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(11, 28, 45, 0.08);
+	}
+
+	.dark .nav-track .nav-pill-link {
+		color: var(--color-gray-400);
+	}
+
+	.dark .nav-track .nav-pill-link:hover,
+	.dark .nav-track .nav-pill-link:focus-visible,
+	.dark .nav-track .nav-pill-link--active {
+		background: transparent;
+		color: #fff;
+	}
+
+	.dark .nav-track:not([data-ink]) .nav-pill-link--active {
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.nav-track__ink {
+			transition: opacity 0.2s ease;
+		}
+	}
+
 	/* ── Header CTA button (solid cyan — orange is reserved for download) ── */
 	.nav-cta {
 		padding: 7px 16px;
@@ -813,11 +899,65 @@ html.dark select option {
 		color: var(--color-brand-400);
 	}
 
+	/* Language choice inside the mobile menu */
+	.mobile-lang {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		color: var(--color-gray-500);
+	}
+
+	.mobile-lang__opt {
+		display: inline-flex;
+		min-height: 40px;
+		align-items: center;
+		border-radius: 9999px;
+		border: 1px solid var(--color-gray-200);
+		padding: 0 14px;
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--color-gray-700);
+		transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+	}
+
+	.mobile-lang__opt:hover {
+		border-color: var(--color-gray-400);
+		color: var(--color-gray-900);
+	}
+
+	.mobile-lang__opt.is-on {
+		border-color: transparent;
+		background: var(--color-brand-700);
+		color: #fff;
+	}
+
+	.dark .mobile-lang {
+		color: var(--color-gray-400);
+	}
+
+	.dark .mobile-lang__opt {
+		border-color: rgba(255, 255, 255, 0.14);
+		color: var(--color-gray-300);
+	}
+
+	.dark .mobile-lang__opt:hover {
+		border-color: rgba(255, 255, 255, 0.3);
+		color: #fff;
+	}
+
+	.dark .mobile-lang__opt.is-on {
+		border-color: transparent;
+		background: rgba(46, 207, 255, 0.16);
+		color: var(--color-brand-400);
+	}
+
 	/* Stagger entrance for mobile links when overlay opens */
 	.mobile-overlay.is-open .mobile-link-item:nth-child(1) { animation: mobileSlideIn 0.45s cubic-bezier(0.25,0.46,0.45,0.94) 0.08s both; }
 	.mobile-overlay.is-open .mobile-link-item:nth-child(2) { animation: mobileSlideIn 0.45s cubic-bezier(0.25,0.46,0.45,0.94) 0.13s both; }
 	.mobile-overlay.is-open .mobile-link-item:nth-child(3) { animation: mobileSlideIn 0.45s cubic-bezier(0.25,0.46,0.45,0.94) 0.18s both; }
 	.mobile-overlay.is-open .mobile-link-item:nth-child(4) { animation: mobileSlideIn 0.45s cubic-bezier(0.25,0.46,0.45,0.94) 0.23s both; }
+	.mobile-overlay.is-open .mobile-lang { animation: mobileSlideIn 0.45s cubic-bezier(0.25,0.46,0.45,0.94) 0.27s both; }
 	.mobile-overlay.is-open .mobile-overlay__footer { animation: mobileSlideIn 0.45s cubic-bezier(0.25,0.46,0.45,0.94) 0.30s both; }
 
 	/* Legacy nav-link (kept for any existing usage outside the header) */

@@ -4,6 +4,7 @@ import "@/styles/global.css";
 import FirebaseAnalytics from "@/components/FirebaseAnalytics.astro";
 import { LanguagePicker } from "@/components/LanguagePicker.tsx";
 import ThemeToggle from "@/components/ThemeToggle.tsx";
+import { getCollection } from "astro:content";
 import {
 	getLocaleFromPath,
 	getLocalePath,
@@ -76,6 +77,14 @@ const localeNames = { en: "English", es: "Español", pt: "Português" } as const
 const footerLocales = (["en", "es", "pt"] as const).filter(
 	(l) => l !== currentLocale && availableLocales.includes(l),
 );
+// Mobile menu: every locale this page exists in, current one included.
+const menuLocales = (["en", "es", "pt"] as const).filter((l) => availableLocales.includes(l));
+const langLabel = { en: "Language", es: "Idioma", pt: "Idioma" }[currentLocale as Locale] ?? "Language";
+// Live app count for the mobile menu line, so it never goes stale.
+const liveAppCount = new Set(
+	(await getCollection("apps", (a) => !a.data.beta)).map((a) => a.slug.replace(/^(en|es|pt)\//, "")),
+).size;
+const mobileStats = t("footer.mobileStats").replace(/\d+ apps/, `${liveAppCount} apps`);
 // IMPORTANT: Use Astro.url.pathname (not Astro.url) — pathname strips query params.
 // Using Astro.url.href would bake ?utm_source=... or ?from=AppAgg.com into the canonical,
 // creating duplicate-content variants that confuse Googlebot. Never change this to Astro.url.
@@ -254,6 +263,8 @@ const resolvedOgImage =
 
 					<!-- Desktop links -->
 					<nav aria-label="Main navigation" class="hidden min-[900px]:block">
+						<div class="nav-track" data-nav-track>
+						<span aria-hidden="true" class="nav-track__ink"></span>
 						<ul class="flex items-center gap-0.5" role="menubar">
 						<li role="none">
 							<a
@@ -284,6 +295,7 @@ const resolvedOgImage =
 							>
 						</li>
 						</ul>
+						</div>
 					</nav>
 
 					<!-- Actions -->
@@ -326,41 +338,203 @@ const resolvedOgImage =
 					</div>
 				</div>
 			</div>
-
-			<!-- ── Mobile menu sheet ── -->
-			<nav aria-hidden="true" aria-label="Navigation menu" class="shell-sheet" id="mobile-overlay">
-				<button aria-label={t("nav.closeMenu")} class="sr-only focus:not-sr-only" id="close-overlay" type="button">
-					{t("nav.closeMenu")}
-				</button>
-				<a
-					class:list={["shell-sheet__link", { "is-on": basePath.startsWith("/apps") }]}
-					href={navApps}
-					id="mobile-link-apps">{t("nav.apps")}</a
-				>
-				<a
-					class:list={["shell-sheet__link", { "is-on": basePath.startsWith("/blog") }]}
-					href={navBlog}
-					id="mobile-link-blog">{t("nav.blog")}</a
-				>
-				<a
-					class:list={["shell-sheet__link", { "is-on": basePath.startsWith("/compare-apps") }]}
-					href={navCompare}>{t("footer.compareApps")}</a
-				>
-				<a class:list={["shell-sheet__link", { "is-on": basePath === "/about" }]} href={navAbout}
-					>{t("footer.about")}</a
-				>
-				<a
-					class:list={["shell-sheet__link", { "is-on": basePath === "/privacy" }]}
-					href={navPrivacy}
-					id="mobile-link-privacy">{t("nav.privacy")}</a
-				>
-				<a
-					class:list={["shell-sheet__link", { "is-on": basePath === "/contact" }]}
-					href={navContact}
-					id="mobile-link-contact">{t("nav.contact")}</a
-				>
-			</nav>
 		</header>
+
+		<!-- ── Mobile Fullscreen Overlay ── -->
+		<div
+			aria-hidden="true"
+			aria-label="Navigation menu"
+			aria-modal="true"
+			class="mobile-overlay fixed inset-0 z-50 flex flex-col min-[900px]:hidden"
+			id="mobile-overlay"
+			role="dialog"
+		>
+			<!-- Top bar -->
+			<div class="flex flex-shrink-0 items-center justify-between px-6 py-4">
+				<a class="flex items-center gap-2.5" href={navHome} id="overlay-logo">
+					<img
+						alt="FusionCore Apps"
+						class="h-8 w-8 flex-shrink-0 rounded-lg object-contain"
+						src="/logo.png"
+					/>
+					<span
+						class="font-bold text-gray-900 dark:text-white"
+						style="font-family: var(--font-display); font-size: 15px; letter-spacing: -0.02em;"
+					>
+						FusionCore<span class="text-brand-700 dark:text-brand-400"> Apps</span>
+					</span>
+				</a>
+				<button
+					aria-label={t("nav.closeMenu")}
+					class="flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition-colors duration-150 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
+					id="close-overlay"
+				>
+					<svg
+						class="h-5 w-5"
+						fill="none"
+						stroke="currentColor"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						viewBox="0 0 24 24"
+					>
+						<path d="M18 6L6 18M6 6l12 12"></path>
+					</svg>
+				</button>
+			</div>
+
+			<!-- Nav links — large editorial type -->
+			<div class="-mt-6 flex flex-1 flex-col justify-center px-8">
+				<nav aria-label="Mobile navigation links">
+					<ul class="divide-y divide-gray-200/70 dark:divide-white/5">
+						<li class="mobile-link-item">
+							<a
+								class:list={[
+									"mobile-nav-link",
+									{ "mobile-nav-link--active": basePath.startsWith("/apps") },
+								]}
+								href={navApps}
+								id="mobile-link-apps"
+							>
+								<span>{t("nav.apps")}</span>
+								<svg
+									class="h-6 w-6 flex-shrink-0 opacity-30 transition-opacity duration-200"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg
+								>
+							</a>
+						</li>
+						<li class="mobile-link-item">
+							<a
+								class:list={[
+									"mobile-nav-link",
+									{ "mobile-nav-link--active": basePath.startsWith("/blog") },
+								]}
+								href={navBlog}
+								id="mobile-link-blog"
+							>
+								<span>{t("nav.blog")}</span>
+								<svg
+									class="h-6 w-6 flex-shrink-0 opacity-30 transition-opacity duration-200"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg
+								>
+							</a>
+						</li>
+						<li class="mobile-link-item">
+							<a
+								class:list={[
+									"mobile-nav-link",
+									{ "mobile-nav-link--active": basePath === "/privacy" },
+								]}
+								href={navPrivacy}
+								id="mobile-link-privacy"
+							>
+								<span>{t("nav.privacy")}</span>
+								<svg
+									class="h-6 w-6 flex-shrink-0 opacity-30 transition-opacity duration-200"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg
+								>
+							</a>
+						</li>
+						<li class="mobile-link-item">
+							<a
+								class:list={[
+									"mobile-nav-link",
+									{ "mobile-nav-link--active": basePath === "/contact" },
+								]}
+								href={navContact}
+								id="mobile-link-contact"
+							>
+								<span>{t("nav.contact")}</span>
+								<svg
+									class="h-6 w-6 flex-shrink-0 opacity-30 transition-opacity duration-200"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2"
+									viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg
+								>
+							</a>
+						</li>
+					</ul>
+				</nav>
+
+				<!-- Subtle stat row -->
+				<p
+					class="mt-8 text-xs font-medium tracking-widest text-gray-400 uppercase dark:text-gray-500"
+				>
+					{mobileStats}
+				</p>
+
+				<!-- Language: plain links, so it works before any script loads -->
+				<div aria-label={langLabel} class="mobile-lang mt-6" role="group">
+					<svg
+						aria-hidden="true"
+						class="h-4 w-4 flex-shrink-0 opacity-60"
+						fill="none"
+						stroke="currentColor"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="1.75"
+						viewBox="0 0 24 24"
+						><circle cx="12" cy="12" r="10"></circle><path
+							d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+						></path></svg
+					>
+					{
+						menuLocales.map((l) => (
+							<a
+								aria-current={l === currentLocale ? "true" : undefined}
+								class:list={["mobile-lang__opt", { "is-on": l === currentLocale }]}
+								href={localeLinks[l]}
+								hreflang={l}
+								lang={l}
+							>
+								{localeNames[l]}
+							</a>
+						))
+					}
+				</div>
+			</div>
+
+			<!-- Bottom CTA -->
+			<div class="mobile-overlay__footer flex-shrink-0 px-8 pt-6 pb-12">
+				<a
+					class="flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-base font-bold text-white shadow-sm"
+					href={navApps}
+					id="mobile-cta"
+					style="background: var(--color-brand-700);"
+				>
+					{t("footer.browseAllApps")}
+					<svg
+						class="h-4 w-4"
+						fill="none"
+						stroke="currentColor"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2.5"
+						viewBox="0 0 24 24"
+					>
+						<path d="M9 18l6-6-6-6"></path>
+					</svg>
+				</a>
+			</div>
+		</div>
 
 		<!-- Main Content -->
 		<main class="main flex-1" id="main" role="main">
@@ -525,7 +699,57 @@ const resolvedOgImage =
 
 		<!-- Navigation scripts -->
 		<script is:inline>
+			// Desktop nav: a soft pill that slides to the hovered link and
+			// rests on the current page.
+			function setupNavInk() {
+				const track = document.querySelector("[data-nav-track]");
+				if (!track || track.dataset.ink !== undefined) return;
+				const ink = track.querySelector(".nav-track__ink");
+				const links = Array.from(track.querySelectorAll(".nav-pill-link"));
+				const active = track.querySelector(".nav-pill-link--active");
+				if (!ink) return;
+				function place(el, instant) {
+					if (!el || !el.offsetWidth) {
+						ink.style.opacity = "0";
+						return;
+					}
+					if (instant) ink.style.transition = "none";
+					ink.style.width = el.offsetWidth + "px";
+					ink.style.transform = "translateX(" + el.offsetLeft + "px)";
+					ink.style.opacity = "1";
+					if (instant) {
+						void ink.offsetWidth;
+						ink.style.transition = "";
+					}
+				}
+				track.dataset.ink = "";
+				place(active, true);
+				links.forEach(function (link) {
+					link.addEventListener("mouseenter", function () {
+						place(link);
+					});
+					link.addEventListener("focus", function () {
+						place(link);
+					});
+				});
+				track.addEventListener("mouseleave", function () {
+					place(active);
+				});
+				track.addEventListener("focusout", function (e) {
+					if (!track.contains(e.relatedTarget)) place(active);
+				});
+				window.addEventListener("resize", function () {
+					place(active, true);
+				});
+				if (document.fonts && document.fonts.ready) {
+					document.fonts.ready.then(function () {
+						place(active, true);
+					});
+				}
+			}
+
 			function setupNav() {
+				setupNavInk();
 				const header = document.getElementById("site-header");
 				const menuBtn = document.getElementById("menu-btn");
 				const overlay = document.getElementById("mobile-overlay");
