@@ -1,0 +1,64 @@
+---
+/**
+ * Fades a block up as it scrolls into view. Unlike the old React island,
+ * the content is never hidden in the HTML: it only starts hidden once the
+ * small script below has run, it starts the fade a little before the block
+ * reaches the screen, and anything already scrolled past shows at once.
+ * With reduced motion, or if the script never runs, it is simply visible.
+ */
+interface Props {
+	class?: string;
+	delay?: number;
+}
+const { class: className, delay = 0 } = Astro.props;
+---
+
+<div class:list={["reveal", className]} data-reveal style={delay ? `--reveal-delay:${delay}s` : undefined}>
+	<slot />
+</div>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.reveal-on) .reveal:not(.is-in) {
+			opacity: 0;
+			transform: translateY(18px);
+		}
+		:global(html.reveal-on) .reveal {
+			transition:
+				opacity 0.45s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s),
+				transform 0.45s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s);
+		}
+	}
+</style>
+
+<script>
+	const setupReveal = () => {
+		const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)"));
+		if (!items.length) return;
+		if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			for (const el of items) el.classList.add("is-in");
+			return;
+		}
+		// Anything on screen (or near it) right now stays visible, no fade
+		const near = innerHeight * 1.2;
+		for (const el of items) {
+			if (el.getBoundingClientRect().top < near) el.classList.add("is-in");
+		}
+		const io = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					// Show it as it comes near the screen, or right away if it is already above it
+					if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
+						entry.target.classList.add("is-in");
+						io.unobserve(entry.target);
+					}
+				}
+			},
+			{ rootMargin: "0px 0px 20% 0px", threshold: 0 },
+		);
+		for (const el of items) if (!el.classList.contains("is-in")) io.observe(el);
+		document.documentElement.classList.add("reveal-on");
+	};
+	setupReveal();
+	document.addEventListener("astro:page-load", setupReveal);
+</script>

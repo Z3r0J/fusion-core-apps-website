@@ -5,7 +5,7 @@
  * "why" cards, testimonials, the blog teaser and the closing download band.
  * The chips filter with a few lines of inline script; no island.
  */
-import { AnimatedSection } from "@/components/AnimatedSection";
+import Reveal from "@/components/Reveal.astro";
 import AppCard from "@/components/AppCard.astro";
 import LogoDrawArt from "@/components/home/LogoDrawArt.astro";
 import { getLocalePath, type Locale } from "@/i18n/utils";
@@ -214,7 +214,7 @@ const stats = [
 </section>
 
 <!-- ─── WHY FUSIONCORE ───────────────────────────────────────────────────── -->
-<AnimatedSection client:visible delay={0.1}>
+<Reveal>
 	<section class="pt-14 pb-14 sm:pt-24 sm:pb-12" id="features">
 		<div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 			<div>
@@ -239,10 +239,10 @@ const stats = [
 			}
 		</div>
 	</section>
-</AnimatedSection>
+</Reveal>
 
 <!-- ─── WHAT USERS SAY ───────────────────────────────────────────────────── -->
-<AnimatedSection client:visible delay={0.1}>
+<Reveal>
 	<section class="pt-12 pb-14 sm:pb-24">
 		<div class="mb-10">
 			<div class="eyebrow mb-3">{copy.whatUsersSay}</div>
@@ -277,12 +277,12 @@ const stats = [
 			}
 		</div>
 	</section>
-</AnimatedSection>
+</Reveal>
 
 <!-- ─── FROM THE BLOG ────────────────────────────────────────────────────── -->
 {
 	posts.length > 0 && (
-		<AnimatedSection client:visible delay={0.1}>
+		<Reveal>
 			<section class="pb-14 sm:pb-[104px]">
 				<div class="mb-7 flex flex-wrap items-end justify-between gap-3">
 					<div>
@@ -336,12 +336,12 @@ const stats = [
 					})}
 				</div>
 			</section>
-		</AnimatedSection>
+		</Reveal>
 	)
 }
 
 <!-- ─── CLOSING DOWNLOAD BAND ────────────────────────────────────────────── -->
-<AnimatedSection client:visible delay={0.1}>
+<Reveal>
 	<section
 		class="relative overflow-hidden rounded-[28px] bg-[#0B1C2D] px-6 py-14 text-white sm:rounded-[36px] sm:px-12 sm:py-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:items-center lg:gap-12 dark:bg-[#102539]"
 	>
@@ -371,7 +371,7 @@ const stats = [
 			<LogoDrawArt />
 		</div>
 	</section>
-</AnimatedSection>
+</Reveal>
 
 <script>
 	// Category chips: show only the cards of the picked group. Without JS every
