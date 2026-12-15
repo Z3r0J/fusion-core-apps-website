@@ -3,7 +3,7 @@
  * Fades a block up as it scrolls into view. Unlike the old React island,
  * the content is never hidden in the HTML: it only starts hidden once the
  * small script below has run, it starts the fade a little before the block
- * reaches the screen, and anything already scrolled past shows at once.
+ * reaches the screen, and anything you scroll past, even fast, shows at once.
  * With reduced motion, or if the script never runs, it is simply visible.
  */
 interface Props {
@@ -32,32 +32,44 @@ const { class: className, delay = 0 } = Astro.props;
 </style>
 
 <script>
+	// Show each block once its top is within 20% below the screen. A scroll
+	// check (not only an observer) so blocks you jump past still show.
+	let pending: HTMLElement[] = [];
+	let ticking = false;
+	const check = () => {
+		ticking = false;
+		const near = innerHeight * 1.2;
+		pending = pending.filter((el) => {
+			if (el.getBoundingClientRect().top < near) {
+				el.classList.add("is-in");
+				return false;
+			}
+			return true;
+		});
+		if (!pending.length) {
+			removeEventListener("scroll", onScroll);
+			removeEventListener("resize", onScroll);
+		}
+	};
+	const onScroll = () => {
+		if (!ticking) {
+			ticking = true;
+			requestAnimationFrame(check);
+		}
+	};
 	const setupReveal = () => {
-		const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)"));
-		if (!items.length) return;
-		if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-			for (const el of items) el.classList.add("is-in");
+		pending = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)"));
+		if (!pending.length) return;
+		if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			for (const el of pending) el.classList.add("is-in");
+			pending = [];
 			return;
 		}
-		// Anything on screen (or near it) right now stays visible, no fade
-		const near = innerHeight * 1.2;
-		for (const el of items) {
-			if (el.getBoundingClientRect().top < near) el.classList.add("is-in");
-		}
-		const io = new IntersectionObserver(
-			(entries) => {
-				for (const entry of entries) {
-					// Show it as it comes near the screen, or right away if it is already above it
-					if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
-						entry.target.classList.add("is-in");
-						io.unobserve(entry.target);
-					}
-				}
-			},
-			{ rootMargin: "0px 0px 20% 0px", threshold: 0 },
-		);
-		for (const el of items) if (!el.classList.contains("is-in")) io.observe(el);
+		check();
+		if (!pending.length) return;
 		document.documentElement.classList.add("reveal-on");
+		addEventListener("scroll", onScroll, { passive: true });
+		addEventListener("resize", onScroll, { passive: true });
 	};
 	setupReveal();
 	document.addEventListener("astro:page-load", setupReveal);
