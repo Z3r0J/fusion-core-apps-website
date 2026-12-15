@@ -1,4 +1,5 @@
 ---
+import "@/styles/fc-pages.css";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { getCollection, type CollectionEntry } from "astro:content";
 
@@ -41,29 +42,40 @@ const hrefFor = (entry: CollectionEntry<"blog">) => {
 	const slug = entry.slug.replace(/^(en|es|pt)\//, "");
 	return locale === "en" ? `/blog/${slug}` : `/${locale}/blog/${slug}`;
 };
+
+const dateLocale = locale === "es" ? "es-419" : locale === "pt" ? "pt-BR" : "en-US";
+const formatDate = (date: Date) =>
+	date.toLocaleDateString(dateLocale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 ---
 
 {
 	related.length > 0 && (
-		<aside aria-labelledby="related-posts-title" class="mt-16">
-			<h2
-				class="mb-5 text-sm font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400"     id="related-posts-title"
-			>
+		<aside aria-labelledby="related-posts-title" class="fcx-band rp">
+			<h2 class="fcx-h2 fcx-h2--sm" id="related-posts-title">
 				{t("blog.relatedPosts")}
 			</h2>
-			<ul class="grid gap-4 sm:grid-cols-3">
+			<ul class="rp-grid">
 				{related.map((entry) => (
 					<li>
-						<a
-							class="block h-full rounded-2xl border border-gray-200 p-5 transition-colors hover:border-gray-400 dark:border-white/10 dark:hover:border-white/30"
-							href={hrefFor(entry)}
-						>
-							<span class="block text-base leading-snug font-semibold text-gray-900 dark:text-white">
-								{entry.data.title}
-							</span>
-							<span class="mt-2 line-clamp-3 block text-sm text-gray-500 dark:text-gray-400">
-								{entry.data.description}
-							</span>
+						<a class="fcx-card rp-card" href={hrefFor(entry)}>
+							<div class="rp-card__media">
+								{(entry.data.ogImage ?? entry.data.image) && (
+									<img alt="" decoding="async" loading="lazy" src={entry.data.ogImage ?? entry.data.image} />
+								)}
+							</div>
+							<div class="rp-card__body">
+								<p class="rp-card__meta">
+									{entry.data.tags[0] && (
+										<>
+											<span>{entry.data.tags[0]}</span>
+											<span aria-hidden="true"> · </span>
+										</>
+									)}
+									<time datetime={entry.data.publishedAt.toISOString()}>{formatDate(entry.data.publishedAt)}</time>
+								</p>
+								<span class="rp-card__title">{entry.data.title}</span>
+								<span class="rp-card__desc">{entry.data.description}</span>
+							</div>
 						</a>
 					</li>
 				))}
@@ -71,3 +83,76 @@ const hrefFor = (entry: CollectionEntry<"blog">) => {
 		</aside>
 	)
 }
+
+<style>
+	.rp {
+		margin-top: 80px;
+		padding: 72px 0 88px;
+	}
+	.rp-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 22px;
+		margin: 28px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.rp-grid li {
+		display: flex;
+	}
+	.rp-card {
+		flex: 1;
+	}
+	.rp-card__media {
+		aspect-ratio: 1200 / 630;
+		background: linear-gradient(135deg, #0e2a42, #0077b6);
+		border-bottom: 1px solid var(--fcx-line);
+	}
+	.rp-card__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.rp-card__body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		padding: 20px 22px 22px;
+	}
+	.rp-card__meta {
+		margin: 0;
+		font-size: 13px;
+		color: var(--fcx-mute);
+	}
+	.rp-card__title {
+		display: block;
+		margin-top: 10px;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 20px;
+		line-height: 1.25;
+		letter-spacing: -0.012em;
+		color: var(--fcx-ink);
+	}
+	.rp-card__desc {
+		display: -webkit-box;
+		margin-top: 8px;
+		overflow: hidden;
+		font-size: 15px;
+		line-height: 1.55;
+		color: var(--fcx-ink2);
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+	@media (max-width: 760px) {
+		.rp {
+			margin-top: 56px;
+			padding: 48px 0 56px;
+		}
+		.rp-grid {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+	}
+</style>

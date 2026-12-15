@@ -1,0 +1,362 @@
+---
+import "@/styles/fc-pages.css";
+import RelatedPosts from "@/components/RelatedPosts.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import { getAppTheme } from "@/lib/appTheme";
+import { getCollection, type CollectionEntry } from "astro:content";
+import type { MarkdownHeading } from "astro";
+
+// Article shell from the redesign: header, rounded cover, prose column with a
+// sticky "In this post" + app card aside, then "Keep reading". The page files
+// keep all SEO/JSON-LD logic and pass the rendered <Content /> as the slot.
+interface Props {
+	post: CollectionEntry<"blog">;
+	locale: Locale;
+	headings: MarkdownHeading[];
+	heroImage?: string;
+	formattedDate: string;
+	updatedAt?: Date;
+	formattedUpdated?: string;
+}
+
+const { post, locale, headings, heroImage, formattedDate, updatedAt, formattedUpdated } = Astro.props;
+const t = useTranslations(locale);
+
+const homeHref = locale === "en" ? "/" : `/${locale}`;
+const blogHref = locale === "en" ? "/blog" : `/${locale}/blog`;
+
+const toc = headings.filter((heading) => heading.depth === 2);
+const showToc = toc.length >= 2;
+
+// Pick the app the article is about (by slug and tags) for the aside card.
+const haystack = `${post.slug} ${post.data.tags.join(" ")}`.toLowerCase();
+const appMatchers: [string, RegExp][] = [
+	["expiroo", /expiroo|food expiry|caducidad|validade/],
+	["claimly", /claimly|warranty|receipt|garant[ií]a|recibo/],
+	["cartwise", /cartwise|grocery|compras|mercado|supermercado/],
+	["bible-tpt", /\btpt\b|passion/],
+	["biblia-tla", /\btla\b|lenguaje actual/],
+	["buena-tierra", /buena tierra|buena-tierra/],
+];
+const appPrefix = appMatchers.find(([, pattern]) => pattern.test(haystack))?.[0];
+const app = appPrefix
+	? (await getCollection("apps", ({ slug }) => slug.startsWith(`${locale}/`))).find((entry) =>
+			entry.slug.replace(/^(en|es|pt)\//, "").startsWith(appPrefix),
+		)
+	: undefined;
+const appName = app ? app.data.title.split(/:| — | - /)[0].trim() : "";
+const appTheme = app ? getAppTheme(app.slug) : undefined;
+const primaryTag = post.data.tags[0];
+---
+
+<article class="fcx-page bar">
+	<nav aria-label="Breadcrumb" class="fcx-crumbs bar-crumbs">
+		<a href={homeHref}>{t("breadcrumbs.home")}</a>
+		<span aria-hidden="true"> / </span>
+		<a href={blogHref}>{t("breadcrumbs.blog")}</a>
+		<span aria-hidden="true"> / </span>
+		<span class="bar-crumbs__current">{post.data.title}</span>
+	</nav>
+
+	<header class="fcx-rise bar-header">
+		{primaryTag && <span class="fcx-chip fcx-chip--green">{primaryTag}</span>}
+		<h1 class="bar-title">{post.data.title}</h1>
+		<p class="bar-byline">
+			<span>{post.data.author}</span>
+			<span aria-hidden="true"> · </span>
+			<time datetime={post.data.publishedAt.toISOString()}>{formattedDate}</time>
+			{
+				updatedAt && (
+					<>
+						<span aria-hidden="true"> · </span>
+						<span>
+							{t("blog.updated")} <time datetime={updatedAt.toISOString()}>{formattedUpdated}</time>
+						</span>
+					</>
+				)
+			}
+			{
+				post.data.featured && (
+					<>
+						<span aria-hidden="true"> · </span>
+						<span class="bar-featured">{t("blog.featured")}</span>
+					</>
+				)
+			}
+		</p>
+	</header>
+
+	{
+		heroImage && (
+			<div class:list={["fcx-rise fcx-d1 bar-cover", { "bar-cover--og": !post.data.image }]}>
+				<img alt={post.data.title} decoding="async" fetchpriority="high" loading="eager" src={heroImage} />
+			</div>
+		)
+	}
+
+	<div class="bar-layout">
+		<div class="fcx-prose bar-body">
+			<slot />
+		</div>
+
+		{
+			(showToc || app) && (
+				<aside class="bar-aside">
+					{showToc && (
+						<nav aria-labelledby="bar-toc-title" class="fcx-panel bar-toc">
+							<h2 class="bar-toc__title" id="bar-toc-title">
+								{t("blog.inThisPost")}
+							</h2>
+							<ol>
+								{toc.map((heading) => (
+									<li>
+										<a data-toc-link href={`#${heading.slug}`}>
+											{heading.text}
+										</a>
+									</li>
+								))}
+							</ol>
+						</nav>
+					)}
+					{app && appTheme && (
+						<div class="bar-app" style={`--app-tint:${appTheme.tint};--app-ink:${appTheme.ink}`}>
+							<div class="bar-app__head">
+								{app.data.icon && (
+									<img alt="" class="bar-app__icon" height="56" loading="lazy" src={app.data.icon} width="56" />
+								)}
+								<p class="bar-app__name">{appName}</p>
+							</div>
+							<p class="bar-app__tagline">{app.data.tagline}</p>
+							<a class="fcx-btn fcx-btn--light bar-app__cta" href={app.data.playUrl} rel="noopener" target="_blank">
+								{t("app.getItFree")}
+							</a>
+						</div>
+					)}
+				</aside>
+			)
+		}
+	</div>
+
+	<div class="bar-back">
+		<a class="fcx-btn fcx-btn--ghost" href={blogHref}>
+			<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" width="16">
+				<path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+			</svg>
+			{t("blog.backToBlog")}
+		</a>
+	</div>
+
+	<RelatedPosts locale={locale} post={post} />
+</article>
+
+<script>
+	// Highlight the TOC entry for the section in view.
+	const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"));
+	const targets = links
+		.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+		.filter((el): el is HTMLElement => el !== null);
+	if (targets.length > 0 && "IntersectionObserver" in window) {
+		const setActive = (id: string) => {
+			for (const link of links) {
+				link.classList.toggle("is-active", decodeURIComponent(link.hash.slice(1)) === id);
+			}
+		};
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const visible = entries.filter((entry) => entry.isIntersecting);
+				if (visible.length > 0) setActive(visible[0].target.id);
+			},
+			{ rootMargin: "0px 0px -70% 0px" },
+		);
+		for (const target of targets) observer.observe(target);
+		setActive(targets[0].id);
+	}
+</script>
+
+<style>
+	.bar-crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 6px;
+		max-width: 860px;
+		margin: 0 auto;
+	}
+	.bar-crumbs__current {
+		max-width: 280px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--fcx-ink2);
+	}
+	.bar-header {
+		max-width: 860px;
+		margin: 28px auto 0;
+	}
+	.bar-title {
+		margin: 18px 0 0;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: clamp(38px, 5vw, 62px);
+		line-height: 1.02;
+		letter-spacing: -0.03em;
+		color: var(--fcx-ink);
+	}
+	.bar-byline {
+		margin: 20px 0 0;
+		font-size: 15px;
+		color: var(--fcx-mute);
+	}
+	.bar-featured {
+		color: var(--fcx-green);
+		font-weight: 600;
+	}
+	.bar-cover {
+		max-width: 1200px;
+		margin: 40px auto 0;
+		aspect-ratio: 1200 / 630;
+		overflow: hidden;
+		border-radius: 30px;
+		background: var(--fcx-soft);
+		border: 1px solid var(--fcx-line);
+	}
+	.bar-cover img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.bar-layout {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 64px;
+		max-width: 1080px;
+		margin: 56px auto 0;
+	}
+	.bar-body {
+		flex: 999 1 560px;
+		min-width: 0;
+		max-width: 720px;
+	}
+	.bar-body > :global(p:first-child) {
+		font-size: 21px;
+		line-height: 1.6;
+		color: var(--fcx-ink);
+	}
+	.bar-aside {
+		position: sticky;
+		top: 96px;
+		display: flex;
+		flex: 1 1 260px;
+		flex-direction: column;
+		gap: 18px;
+	}
+	.bar-toc {
+		padding: 20px;
+	}
+	.bar-toc__title {
+		margin: 0 0 10px;
+		padding: 0 12px;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--fcx-mute);
+	}
+	.bar-toc ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.bar-toc a {
+		display: block;
+		padding: 8px 12px;
+		border-radius: 10px;
+		font-size: 14px;
+		line-height: 1.4;
+		color: var(--fcx-ink2);
+		text-decoration: none;
+	}
+	.bar-toc a:hover {
+		color: var(--fcx-ink);
+		background: var(--fcx-bg);
+	}
+	.bar-toc a.is-active {
+		color: var(--fcx-ink);
+		background: var(--fcx-bg);
+		font-weight: 600;
+	}
+	.bar-app {
+		padding: 24px;
+		border-radius: 22px;
+		background: var(--app-tint);
+		color: #ffffff;
+	}
+	.bar-app__head {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+	}
+	.bar-app__icon {
+		flex: none;
+		width: 56px;
+		height: 56px;
+		border-radius: 15px;
+		box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.5);
+	}
+	.bar-app__name {
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 22px;
+		line-height: 1.1;
+		letter-spacing: -0.015em;
+	}
+	.bar-app__tagline {
+		margin: 14px 0 0;
+		font-size: 15px;
+		line-height: 1.5;
+		color: rgba(255, 255, 255, 0.82);
+	}
+	.bar-app .bar-app__cta {
+		width: 100%;
+		margin-top: 18px;
+		color: var(--app-ink);
+	}
+	.bar-app .bar-app__cta:hover {
+		color: var(--app-ink);
+	}
+	.bar-back {
+		max-width: 1080px;
+		margin: 56px auto 0;
+	}
+	@media (max-width: 960px) {
+		.bar-layout {
+			gap: 40px;
+		}
+		.bar-aside {
+			position: static;
+		}
+		.bar-toc {
+			display: none;
+		}
+	}
+	@media (max-width: 760px) {
+		.bar-header {
+			margin-top: 20px;
+		}
+		.bar-title {
+			font-size: 36px;
+		}
+		.bar-cover {
+			margin-top: 28px;
+			border-radius: 22px;
+		}
+		.bar-layout {
+			margin-top: 36px;
+		}
+		.bar-body > :global(p:first-child) {
+			font-size: 19px;
+		}
+	}
+</style>
