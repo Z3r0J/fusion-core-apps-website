@@ -1,12 +1,12 @@
 ---
 /**
- * Home sections below the hero, in the redesign canvas order: newest-app
- * spotlight band, the apps grid with category chips, a stats band, the
+ * Home sections below the hero, in the gallery order: the apps as large
+ * icon tiles with category chips, the newest-app spotlight band, a stats band, the
  * "why" cards, testimonials, the blog teaser and the closing download band.
  * The chips filter with a few lines of inline script; no island.
  */
 import { AnimatedSection } from "@/components/AnimatedSection";
-import AppCard from "@/components/AppCard.astro";
+import GalleryTile from "@/components/home/GalleryTile.astro";
 import { getLocalePath, type Locale } from "@/i18n/utils";
 import { appGroup, type HomeCopy } from "@/lib/homeCopy";
 import type { CollectionEntry } from "astro:content";
@@ -52,71 +52,8 @@ const stats = [
 ];
 ---
 
-<!-- ─── NEWEST APP SPOTLIGHT ─────────────────────────────────────────────── -->
-<section aria-labelledby="expiroo-heading" class="bleed spotlight -mt-16 sm:-mt-24" id="spotlight">
-	<div
-		class="mx-auto flex max-w-7xl flex-wrap items-center gap-14 px-5 py-14 sm:px-6 sm:py-[88px] md:grid md:grid-cols-2 md:gap-10 lg:gap-14 lg:px-8"
-	>
-		<div class="min-w-0 flex-[1_1_440px]">
-			<div class="flex items-center gap-3.5">
-				<img
-					alt=""
-					class="h-14 w-14 rounded-[15px] shadow-[0_0_0_1px_rgba(252,248,240,0.2)]"
-					decoding="async"
-					height="56"
-					loading="eager"
-					src="/images/apps/expiroo/icon.png"
-					width="56"
-				/>
-				<span class="text-[13px] font-semibold tracking-[.08em] text-[#D9CDB4] uppercase">
-					{copy.expirooBadge}
-				</span>
-			</div>
-			<h2 class="spotlight-title mt-6" id="expiroo-heading">{copy.expirooTitle}</h2>
-			<p class="mt-5 max-w-[480px] text-[17px] leading-[1.6] text-[#D9D3C6] sm:text-lg">
-				{copy.expirooDeck}
-			</p>
-			<div class="mt-8 flex flex-wrap gap-3">
-				<a
-					aria-label={copy.expirooCtaAria}
-					class="inline-flex min-h-[56px] flex-auto items-center justify-center gap-3 rounded-[14px] bg-[#FCF8F0] px-[22px] font-bold text-[#1F2A44] transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-105 sm:flex-none"
-					href="https://play.google.com/store/apps/details?id=com.fusioncoreapps.expiroo"
-					rel="noopener"
-					target="_blank"
-				>
-					<Fragment set:html={playLogo} />
-					<span>{copy.getOnPlay}</span>
-				</a>
-				<a
-					aria-label={copy.expirooSecondaryAria}
-					class="inline-flex min-h-[56px] flex-auto items-center justify-center rounded-[14px] border border-[rgba(252,248,240,0.35)] px-[22px] font-semibold text-[#FCF8F0] transition-colors hover:bg-white/10 sm:flex-none"
-					href={expirooPath}
-				>
-					{copy.expirooSecondary}
-				</a>
-			</div>
-		</div>
-		<div class="flex min-w-0 flex-[1_1_420px] justify-center py-3" aria-hidden="true">
-			<img
-				alt=""
-				class="spotlight-shot spotlight-shot--back"
-				decoding="async"
-				loading="lazy"
-				src="/images/screenshots/expiroo-home.jpg"
-			/>
-			<img
-				alt=""
-				class="spotlight-shot spotlight-shot--front"
-				decoding="async"
-				loading="lazy"
-				src="/images/screenshots/expiroo-notify.jpg"
-			/>
-		</div>
-	</div>
-</section>
-
 <!-- ─── APPS ─────────────────────────────────────────────────────────────── -->
-<section class="pt-14 pb-14 sm:pt-[104px] sm:pb-24" id="apps">
+<section class="pt-6 pb-16 sm:pt-10 sm:pb-24" id="apps">
 	<div class="mb-7 flex flex-wrap items-end justify-between gap-5">
 		<div>
 			<div class="eyebrow mb-3">{copy.appsOverline}</div>
@@ -166,18 +103,14 @@ const stats = [
 						))}
 					</div>
 				)}
-				<div class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-6">
+				<div class="grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
 					{gridApps.map((app, index) => (
-						<div
-							class="animate-slide-up"
-							data-home-app={appGroup(app.data.category)}
-							style={`animation-delay: ${index * 80}ms`}
-						>
-							<AppCard app={app} featured={true} locale={locale} />
+						<div class="flex" data-home-app={appGroup(app.data.category)}>
+							<GalleryTile app={app} index={index} locale={locale} />
 						</div>
 					))}
 				</div>
-				<div class="mt-10 flex justify-center">
+				<div class="mt-14 flex justify-center">
 					<a
 						class="inline-flex min-h-[52px] items-center gap-2.5 rounded-[14px] bg-[#0B1C2D] px-[26px] font-semibold text-white transition-[background-color,box-shadow] hover:bg-[#1F2A44] hover:shadow-[0_12px_26px_-12px_rgba(11,28,45,0.45)] dark:bg-[#EAF1F7] dark:text-[#0B1C2D] dark:hover:bg-white"
 						href={appsPath}
@@ -193,6 +126,69 @@ const stats = [
 			</div>
 		)
 	}
+</section>
+
+<!-- ─── NEWEST APP SPOTLIGHT ─────────────────────────────────────────────── -->
+<section aria-labelledby="expiroo-heading" class="bleed spotlight" id="spotlight">
+	<div
+		class="mx-auto flex max-w-7xl flex-wrap items-center gap-14 px-5 py-14 sm:px-6 sm:py-[88px] md:grid md:grid-cols-2 md:gap-10 lg:gap-14 lg:px-8"
+	>
+		<div class="min-w-0 flex-[1_1_440px]">
+			<div class="flex items-center gap-3.5">
+				<img
+					alt=""
+					class="h-14 w-14 rounded-[15px] shadow-[0_0_0_1px_rgba(252,248,240,0.2)]"
+					decoding="async"
+					height="56"
+					loading="eager"
+					src="/images/apps/expiroo/icon.png"
+					width="56"
+				/>
+				<span class="text-[13px] font-semibold tracking-[.12em] text-[#7FD3F7] uppercase">
+					{copy.expirooBadge}
+				</span>
+			</div>
+			<h2 class="spotlight-title mt-6" id="expiroo-heading">{copy.expirooTitle}</h2>
+			<p class="mt-5 max-w-[480px] text-[17px] leading-[1.6] text-[#C3CFDB] sm:text-lg">
+				{copy.expirooDeck}
+			</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<a
+					aria-label={copy.expirooCtaAria}
+					class="inline-flex min-h-[56px] flex-auto items-center justify-center gap-3 rounded-[14px] bg-white px-[22px] font-bold text-[#0B1C2D] transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-105 sm:flex-none"
+					href="https://play.google.com/store/apps/details?id=com.fusioncoreapps.expiroo"
+					rel="noopener"
+					target="_blank"
+				>
+					<Fragment set:html={playLogo} />
+					<span>{copy.getOnPlay}</span>
+				</a>
+				<a
+					aria-label={copy.expirooSecondaryAria}
+					class="inline-flex min-h-[56px] flex-auto items-center justify-center rounded-[14px] border border-white/30 px-[22px] font-semibold text-white transition-colors hover:bg-white/10 sm:flex-none"
+					href={expirooPath}
+				>
+					{copy.expirooSecondary}
+				</a>
+			</div>
+		</div>
+		<div class="flex min-w-0 flex-[1_1_420px] justify-center py-3" aria-hidden="true">
+			<img
+				alt=""
+				class="spotlight-shot spotlight-shot--back"
+				decoding="async"
+				loading="lazy"
+				src="/images/screenshots/expiroo-home.jpg"
+			/>
+			<img
+				alt=""
+				class="spotlight-shot spotlight-shot--front"
+				decoding="async"
+				loading="lazy"
+				src="/images/screenshots/expiroo-notify.jpg"
+			/>
+		</div>
+	</div>
 </section>
 
 <!-- ─── STATS BAND ───────────────────────────────────────────────────────── -->
@@ -395,8 +391,11 @@ const stats = [
 		margin-inline: calc(50% - 50vw);
 	}
 	.spotlight {
-		background: #1f2a44;
-		color: #fcf8f0;
+		background: #0b1c2d;
+		color: #fff;
+	}
+	:global(.dark) .spotlight {
+		background: #102539;
 	}
 	.spotlight-title {
 		font-family: var(--font-display);
@@ -404,7 +403,7 @@ const stats = [
 		font-size: clamp(34px, 4.4vw, 54px);
 		line-height: 1.02;
 		letter-spacing: -0.028em;
-		color: #fcf8f0;
+		color: #fff;
 	}
 	.spotlight-shot {
 		width: 46%;
@@ -422,6 +421,21 @@ const stats = [
 	}
 	.spotlight-shot--front {
 		transform: rotate(4deg) translateX(-18px) translateY(20px);
+		animation: spotFloat 6s ease-in-out infinite;
+	}
+	@keyframes spotFloat {
+		0%,
+		100% {
+			translate: 0 0;
+		}
+		50% {
+			translate: 0 -12px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.spotlight-shot--front {
+			animation: none;
+		}
 	}
 	.eyebrow {
 		font-size: 13px;

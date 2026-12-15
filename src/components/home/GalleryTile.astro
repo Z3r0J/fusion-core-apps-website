@@ -1,0 +1,269 @@
+---
+/**
+ * One tile of the home gallery: the app icon, large, on a pale tile in the
+ * app's own color, then category, name, tagline, meta and a "Get it" button
+ * that opens the shared download dialog. The icon lifts and tilts on hover.
+ */
+import DownloadModal from "@/components/DownloadModal.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import { appMetaLabel, getAppTheme } from "@/lib/appTheme";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+	app: CollectionEntry<"apps">;
+	locale: Locale;
+	index?: number;
+}
+
+const { app, locale, index = 0 } = Astro.props;
+const t = useTranslations(locale);
+
+const appSlug = app.slug.replace(/^(en|es|pt)\//, "");
+const appLocale = app.slug.match(/^(es|pt)\//)?.[1];
+const appBasePath = appLocale ? `/${appLocale}/apps/${appSlug}` : `/apps/${appSlug}`;
+const theme = getAppTheme(appSlug);
+const modalId = `download-modal-${appSlug}`;
+const isBeta = app.data.beta ?? false;
+const downloads = app.data.downloads && app.data.downloads !== "0" ? app.data.downloads : null;
+const meta = appMetaLabel(app.data.rating ?? null, downloads, {
+	downloads: t("app.downloadsLabel"),
+	free: t("app.free"),
+});
+---
+
+<article
+	class="ga-tile group"
+	style={`--soft:${theme.soft};--glow:${theme.glow};--ink:${theme.ink};animation-delay:${index * 90}ms`}
+>
+	<a aria-hidden="true" class="ga-stage" href={appBasePath} tabindex="-1">
+		{
+			app.data.icon ? (
+				<img alt="" class="ga-icon" decoding="async" height="150" loading="lazy" src={app.data.icon} width="150" />
+			) : (
+				<span class="ga-icon ga-icon--empty" />
+			)
+		}
+		{isBeta && <span class="ga-beta">Beta</span>}
+	</a>
+
+	<div class="ga-body">
+		<span class="ga-cat">{app.data.category}</span>
+		<h3 class="ga-name">
+			<a href={appBasePath}>{app.data.title}</a>
+		</h3>
+		<p class="ga-line">{app.data.tagline}</p>
+		<div class="ga-foot">
+			<span class="ga-meta">{meta}</span>
+			{
+				isBeta ? (
+					<a
+						class="ga-get"
+						href={app.data.betaGroupUrl ?? app.data.playUrl}
+						rel="noopener noreferrer"
+						style="background: var(--color-accent-700);"
+						target="_blank"
+					>
+						{t("app.joinBeta")}
+					</a>
+				) : (
+					<button aria-haspopup="dialog" class="download-btn ga-get" data-modal-id={modalId} type="button">
+						{t("app.getItFree")}
+					</button>
+				)
+			}
+		</div>
+	</div>
+</article>
+
+{!isBeta && <DownloadModal app={app} locale={locale} />}
+
+<style>
+	.ga-tile {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		animation: gaUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+	.ga-stage {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 1.15;
+		border-radius: 32px;
+		background: var(--soft);
+		isolation: isolate;
+		overflow: hidden;
+		transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+	}
+	/* A soft pool of the app color under the icon */
+	.ga-stage::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		bottom: 16%;
+		z-index: -1;
+		width: 46%;
+		height: 12%;
+		border-radius: 50%;
+		background: var(--glow);
+		opacity: 0.28;
+		filter: blur(18px);
+		transform: translateX(-50%);
+		transition:
+			opacity 0.5s,
+			transform 0.5s;
+	}
+	.ga-icon {
+		display: block;
+		width: 42%;
+		max-width: 150px;
+		aspect-ratio: 1;
+		height: auto;
+		border-radius: 24%;
+		object-fit: cover;
+		box-shadow:
+			0 22px 40px -18px color-mix(in srgb, var(--glow) 70%, transparent),
+			0 2px 6px -2px rgba(11, 28, 45, 0.18);
+		transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+	}
+	.ga-icon--empty {
+		background: var(--ink);
+	}
+	.ga-tile:hover .ga-icon,
+	.ga-tile:focus-within .ga-icon {
+		transform: translateY(-12px) rotate(-6deg) scale(1.05);
+	}
+	.ga-tile:hover .ga-stage::after {
+		opacity: 0.16;
+		transform: translateX(-50%) scale(0.8);
+	}
+	.ga-beta {
+		position: absolute;
+		top: 14px;
+		left: 14px;
+		border-radius: 999px;
+		background: rgba(184, 74, 13, 0.95);
+		padding: 4px 10px;
+		font-size: 11px;
+		font-weight: 700;
+		color: #fff;
+	}
+	.ga-body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		padding: 20px 4px 0;
+	}
+	.ga-cat {
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: #0077b6;
+	}
+	.ga-name {
+		margin-top: 8px;
+		font-family: var(--font-display);
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.015em;
+		color: #0b1c2d;
+	}
+	.ga-name a {
+		transition: color 0.2s;
+	}
+	.ga-name a:hover {
+		color: #0077b6;
+	}
+	.ga-line {
+		margin-top: 8px;
+		flex: 1;
+		font-size: 15px;
+		line-height: 1.55;
+		color: #4a5868;
+	}
+	.ga-foot {
+		margin-top: 18px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+	}
+	.ga-meta {
+		font-size: 13px;
+		font-weight: 600;
+		color: #5c6b7a;
+	}
+	.ga-get {
+		display: inline-flex;
+		min-height: 44px;
+		cursor: pointer;
+		align-items: center;
+		border-radius: 12px;
+		background: var(--ink);
+		padding: 0 18px;
+		font-size: 14px;
+		font-weight: 700;
+		color: #fff;
+		transition:
+			filter 0.2s,
+			transform 0.2s;
+	}
+	.ga-get:hover {
+		filter: brightness(1.12);
+		transform: translateY(-1px);
+	}
+
+	:global(.dark) .ga-stage {
+		background: color-mix(in srgb, var(--glow) 22%, #0d1a27);
+	}
+	:global(.dark) .ga-stage::after {
+		opacity: 0.45;
+	}
+	:global(.dark) .ga-cat {
+		color: #5cc8ff;
+	}
+	:global(.dark) .ga-name {
+		color: #fff;
+	}
+	:global(.dark) .ga-name a:hover {
+		color: #5cc8ff;
+	}
+	:global(.dark) .ga-line {
+		color: #a7b4c2;
+	}
+	:global(.dark) .ga-meta {
+		color: #94a3b3;
+	}
+	:global(.dark) .ga-get {
+		background: #eaf1f7;
+		color: var(--ink);
+	}
+
+	@keyframes gaUp {
+		from {
+			opacity: 0;
+			transform: translateY(22px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ga-tile {
+			animation: none;
+		}
+		.ga-icon,
+		.ga-stage::after {
+			transition: none;
+		}
+		.ga-tile:hover .ga-icon,
+		.ga-tile:focus-within .ga-icon {
+			transform: none;
+		}
+	}
+</style>

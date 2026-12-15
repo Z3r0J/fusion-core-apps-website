@@ -1,0 +1,200 @@
+---
+/**
+ * The "Get it" dialog for one app: app color panel with the first
+ * screenshot, the Play badge and a link to the details page. Any button with
+ * class `download-btn` and `data-modal-id="download-modal-<slug>"` opens it,
+ * so app cards and the home gallery share one dialog per app.
+ */
+import PlaceholderApp from "@/assets/placeholder-app.svg";
+import PlayBadge from "@/components/PlayBadge.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import { appMetaLabel, getAppTheme } from "@/lib/appTheme";
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+const { app, locale = "en" } = Astro.props as {
+	app: CollectionEntry<"apps">;
+	locale?: Locale;
+};
+const t = useTranslations(locale);
+
+const rating = app.data.rating ?? null;
+const downloads = app.data.downloads && app.data.downloads !== "0" ? app.data.downloads : null;
+const shot = app.data.screenshots[0] ?? null;
+
+const appSlug = app.slug.replace(/^(en|es|pt)\//, "");
+const appLocale = app.slug.match(/^(es|pt)\//)?.[1];
+const appBasePath = appLocale ? `/${appLocale}/apps/${appSlug}` : `/apps/${appSlug}`;
+
+const modalId = `download-modal-${appSlug}`;
+const theme = getAppTheme(appSlug);
+
+const meta = appMetaLabel(rating, downloads, {
+	downloads: t("app.downloadsLabel"),
+	free: t("app.free"),
+});
+---
+
+<!-- ── Download Modal ── -->
+<div
+	aria-hidden="true"
+	class="download-modal fixed inset-0 z-50 hidden items-center justify-center bg-[rgba(7,20,34,0.55)] p-3 backdrop-blur-sm"
+	id={modalId}
+>
+	<div
+		aria-labelledby={`${modalId}-title`}
+		aria-modal="true"
+		class="modal-content fc-dialog relative flex max-h-[calc(100vh-24px)] w-full max-w-[780px] flex-col overflow-hidden overflow-y-auto rounded-[24px] bg-white shadow-[0_40px_90px_-30px_rgba(0,0,0,0.65)] sm:flex-row sm:rounded-[28px] dark:bg-gray-900"
+		role="dialog"
+	>
+		<div
+			class="relative h-[170px] shrink-0 overflow-hidden sm:h-auto sm:min-h-[470px] sm:w-[290px]"
+			style={`background: ${theme.tint};`}
+		>
+			{
+				shot && (
+					<img
+						alt=""
+						class="absolute top-[26px] left-1/2 h-[256px] w-[120px] -translate-x-1/2 -rotate-[4deg] rounded-[24px] object-cover object-top shadow-[0_26px_44px_-16px_rgba(0,0,0,0.6)] sm:top-11 sm:h-[416px] sm:w-[196px]"
+						decoding="async"
+						height={416}
+						loading="lazy"
+						src={shot}
+						width={196}
+					/>
+				)
+			}
+		</div>
+
+		<div class="relative min-w-0 flex-1 px-5 pt-5 pb-5 sm:px-[34px] sm:pt-[34px] sm:pb-[26px]">
+			<button
+				aria-label={t("app.close")}
+				class="close-modal absolute top-4 right-4 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-900 dark:bg-white/10 dark:text-gray-300 dark:hover:bg-white/15 dark:hover:text-white"
+				type="button"
+			>
+				<svg aria-hidden="true" class="pointer-events-none h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+				</svg>
+			</button>
+
+			<div class="flex items-center gap-3.5 pr-12">
+				{
+					app.data.icon ? (
+						<Image
+							alt={`${app.data.title} app icon`}
+							class="h-14 w-14 rounded-2xl"
+							height={56}
+							loading="lazy"
+							src={app.data.icon}
+							width={56}
+						/>
+					) : (
+						<PlaceholderApp class="h-14 w-14 rounded-2xl" />
+					)
+				}
+				<div class="min-w-0">
+					<p
+						class="text-[22px] leading-tight font-bold text-gray-900 dark:text-white"
+						id={`${modalId}-title`}
+						style="font-family: var(--font-display); letter-spacing: -0.012em;"
+					>
+						{app.data.title}
+					</p>
+					<p class="mt-1 text-[13px] font-semibold text-gray-500 dark:text-gray-400">Google Play · {meta}</p>
+				</div>
+			</div>
+
+			<p class="mt-4 text-[15px] leading-normal text-gray-600 dark:text-gray-400">{app.data.tagline}</p>
+
+			<ul class="mt-5 space-y-2.5 border-t border-gray-200 pt-5 dark:border-white/10">
+				{
+					[t("app.freeToDownload"), t("app.forAndroid")].map((item) => (
+						<li class="flex items-center gap-2.5 text-sm font-semibold text-gray-900 dark:text-white">
+							<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E3F4E8] text-[#10651D] dark:bg-[#10651D]/30 dark:text-[#7EE08F]">
+								<svg aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+									<path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"></path>
+								</svg>
+							</span>
+							{item}
+						</li>
+					))
+				}
+			</ul>
+
+			<div class="mt-6 flex flex-wrap items-center gap-3">
+				<PlayBadge href={app.data.playUrl} locale={locale} />
+				{
+					app.data.appStoreUrl && (
+						<a
+							class="inline-flex min-h-[56px] items-center rounded-[14px] border border-gray-300 px-5 text-sm font-bold text-gray-900 hover:bg-gray-50 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
+							href={app.data.appStoreUrl}
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							App Store
+						</a>
+					)
+				}
+			</div>
+
+			<p class="mt-4 hidden text-[13px] leading-normal text-gray-500 sm:block dark:text-gray-400">{t("app.desktopTip")}</p>
+
+			<a
+				class="text-brand-700 hover:text-brand-800 dark:text-brand-400 mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold"
+				href={appBasePath}
+			>
+				{t("app.seeAllDetails")}
+				<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+					<path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+				</svg>
+			</a>
+		</div>
+	</div>
+</div>
+
+<script>
+	document.addEventListener("DOMContentLoaded", () => {
+		document.querySelectorAll(".download-btn").forEach((btn) => {
+			btn.addEventListener("click", (e) => {
+				e.preventDefault();
+				e.stopPropagation();
+				const modalId = (e.currentTarget as HTMLElement).dataset.modalId;
+				const modal = document.getElementById(modalId as string);
+				if (modal) {
+					modal.classList.remove("hidden");
+					modal.classList.add("flex");
+					modal.setAttribute("aria-hidden", "false");
+					document.body.style.overflow = "hidden";
+				}
+			});
+		});
+
+		const closeModal = (modal: HTMLElement) => {
+			modal.classList.add("hidden");
+			modal.classList.remove("flex");
+			modal.setAttribute("aria-hidden", "true");
+			document.body.style.overflow = "";
+		};
+
+		document.querySelectorAll(".close-modal").forEach((btn) => {
+			btn.addEventListener("click", (e) => {
+				const modal = (e.target as HTMLElement).closest(".download-modal");
+				if (modal) closeModal(modal as HTMLElement);
+			});
+		});
+
+		document.querySelectorAll(".download-modal").forEach((modal) => {
+			modal.addEventListener("click", (e) => {
+				if (e.target === modal) closeModal(modal as HTMLElement);
+			});
+		});
+
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape") {
+				document.querySelectorAll(".download-modal").forEach((modal) => {
+					if (!modal.classList.contains("hidden")) closeModal(modal as HTMLElement);
+				});
+			}
+		});
+	});
+</script>
