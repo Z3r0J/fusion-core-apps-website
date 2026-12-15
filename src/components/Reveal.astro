@@ -21,24 +21,24 @@ const { class: className, delay = 0 } = Astro.props;
 	@media (prefers-reduced-motion: no-preference) {
 		:global(html.reveal-on) .reveal:not(.is-in) {
 			opacity: 0;
-			transform: translateY(18px);
+			transform: translateY(32px);
 		}
 		:global(html.reveal-on) .reveal {
 			transition:
-				opacity 0.45s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s),
-				transform 0.45s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s);
+				opacity 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s),
+				transform 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s);
 		}
 	}
 </style>
 
 <script>
-	// Show each block once its top is within 20% below the screen. A scroll
+	// Show each block once its top is about 12% into the screen, so the fade is seen. A scroll
 	// check (not only an observer) so blocks you jump past still show.
 	let pending: HTMLElement[] = [];
 	let ticking = false;
 	const check = () => {
 		ticking = false;
-		const near = innerHeight * 1.2;
+		const near = innerHeight * 0.88;
 		pending = pending.filter((el) => {
 			if (el.getBoundingClientRect().top < near) {
 				el.classList.add("is-in");
