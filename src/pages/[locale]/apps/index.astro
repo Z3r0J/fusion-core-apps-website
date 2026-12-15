@@ -98,8 +98,9 @@ const categories = [...new Set(apps.map((a) => a.category))];
 		margin-bottom: 14px;
 		font-size: 13px;
 		font-weight: 600;
-		letter-spacing: 0.02em;
-		color: var(--color-brand-700);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-gray-500);
 	}
 	.apps-head__title {
 		font-family: var(--font-display);
@@ -184,7 +185,7 @@ const categories = [...new Set(apps.map((a) => a.category))];
 		color: #fff;
 	}
 	:global(.dark) .apps-head__eyebrow {
-		color: var(--color-brand-300);
+		color: var(--color-gray-400);
 	}
 	:global(.dark) .apps-head__intro,
 	:global(.dark) .apps-head__stats dt,

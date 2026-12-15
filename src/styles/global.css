@@ -2790,3 +2790,10 @@ html.dark select option {
 		transform: none;
 	}
 }
+
+/* redesign: per-app "Get it" buttons. Some app colors (Buena Tierra, Bible
+   TPT) are deep navy and vanish on the dark card, so give them a light edge
+   in dark mode. */
+.dark .fc-ink-btn {
+	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
+}

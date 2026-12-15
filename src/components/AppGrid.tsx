@@ -2,7 +2,7 @@ import { Grid, List, Search } from "lucide-react";
 import React, { useMemo, useState } from "react";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { cn } from "@/lib/utils";
-import { getAppTheme } from "@/lib/appTheme";
+import { appMetaLabel, getAppTheme } from "@/lib/appTheme";
 
 export type App = {
 	slug: string;
@@ -55,10 +55,11 @@ const PlayMark = ({ className = "h-7 w-7" }: { className?: string }) => (
 	</svg>
 );
 
-function appMeta(app: App) {
-	const downloads = app.downloadsLabel && app.downloadsLabel !== "0" ? app.downloadsLabel : null;
-	if (app.rating != null) return `${app.rating}★${downloads ? ` · ${downloads}` : ""}`;
-	return downloads ?? app.category;
+function appMeta(app: App, t: ReturnType<typeof useTranslations>) {
+	return appMetaLabel(app.rating, app.downloadsLabel, {
+		downloads: t("app.downloadsLabel"),
+		free: t("app.free"),
+	});
 }
 
 // Download Modal Component (redesign: art panel + checks + Play badge)
@@ -130,7 +131,7 @@ function DownloadModal({
 								{app.title}
 							</h3>
 							<p className="mt-1 text-[13px] font-semibold text-gray-500 dark:text-gray-400">
-								Google Play · {appMeta(app)}
+								Google Play · {appMeta(app, t)}
 							</p>
 						</div>
 					</div>
@@ -272,7 +273,7 @@ const AppCard = React.memo(function AppCard({
 			type="button"
 			onClick={handleDownloadClick}
 			aria-haspopup="dialog"
-			className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl px-[18px] text-sm font-bold text-white transition-[filter] hover:brightness-110"
+			className="fc-ink-btn inline-flex min-h-[44px] cursor-pointer items-center rounded-xl px-[18px] text-sm font-bold text-white transition-[filter] hover:brightness-110"
 			style={{ background: theme.ink }}
 		>
 			{t("app.getItFree")}
@@ -323,7 +324,7 @@ const AppCard = React.memo(function AppCard({
 						<p className="mt-1 text-[15px] leading-snug text-gray-600 dark:text-gray-400">{app.tagline}</p>
 					</div>
 					<span className="min-w-[110px] text-[13px] font-semibold text-gray-600 dark:text-gray-400">
-						{appMeta(app)}
+						{appMeta(app, t)}
 					</span>
 					<div className="flex gap-2">
 						{detailsButton}
@@ -397,7 +398,7 @@ const AppCard = React.memo(function AppCard({
 					</h3>
 					<p className="flex-1 text-[15px] leading-normal text-gray-600 dark:text-gray-400">{app.tagline}</p>
 					<div className="mt-3 flex flex-wrap items-center justify-between gap-2.5">
-						<span className="text-[13px] font-semibold text-gray-600 dark:text-gray-400">{appMeta(app)}</span>
+						<span className="text-[13px] font-semibold text-gray-600 dark:text-gray-400">{appMeta(app, t)}</span>
 						<span className="flex gap-2">
 							{detailsButton}
 							{getButton}

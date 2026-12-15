@@ -9,6 +9,7 @@
 import PlaceholderApp from "@/assets/placeholder-app.svg";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import PlayBadge from "@/components/PlayBadge.astro";
+import "@/styles/fc-pages.css";
 import { useTranslations, type Locale } from "@/i18n/utils";
 import { getAppTheme } from "@/lib/appTheme";
 import type { CollectionEntry } from "astro:content";
@@ -184,7 +185,7 @@ const whiteBadge = "bg-white text-[color:var(--app-ink)] dark:bg-white dark:ring
 	<div class="mt-16 grid items-start gap-10 sm:mt-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
 		<div class="min-w-0">
 			<p class="app-label mb-5">{t("app.about")}</p>
-			<div class="prose prose-lg prose-gray max-w-none dark:prose-invert prose-headings:font-extrabold prose-headings:tracking-tight prose-a:text-brand-700 hover:prose-a:text-brand-800 dark:prose-a:text-brand-300">
+			<div class="fcx-prose">
 				<slot />
 			</div>
 		</div>
@@ -527,7 +528,10 @@ const whiteBadge = "bg-white text-[color:var(--app-ink)] dark:bg-white dark:ring
 		border-radius: 32px;
 		background: color-mix(in srgb, var(--app-tint) 12%, #fff);
 		scroll-snap-type: x mandatory;
-		scrollbar-width: thin;
+		scrollbar-width: none;
+	}
+	.app-strip::-webkit-scrollbar {
+		display: none;
 	}
 	.app-strip__shot {
 		flex: none;

@@ -20,3 +20,18 @@ export function getAppTheme(slug: string): AppTheme {
 	const base = slug.replace(/^(en|es|pt)\//, "");
 	return themes.find(([prefix]) => base.startsWith(prefix))?.[1] ?? fallback;
 }
+
+/**
+ * One meta line for every app card and modal: rating (when the store has
+ * one) plus downloads, or just "Free" for a brand-new listing. Never falls
+ * back to the category, which cards already show on their own line.
+ */
+export function appMetaLabel(
+	rating: number | null | undefined,
+	downloads: string | null | undefined,
+	labels: { downloads: string; free: string },
+): string {
+	const dl = downloads && downloads !== "0" ? `${downloads} ${labels.downloads}` : null;
+	const stars = rating != null ? `${rating.toFixed(1)} ★` : null;
+	return [stars, dl].filter(Boolean).join(" · ") || labels.free;
+}

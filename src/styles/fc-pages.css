@@ -50,7 +50,8 @@
 
 /* ── Layout ── */
 .fcx-page {
-	max-width: 1200px;
+	/* Same edges as the header and the home/apps pages (layout's max-w-7xl) */
+	max-width: 100%;
 	margin: 0 auto;
 	color: var(--fcx-ink);
 }
