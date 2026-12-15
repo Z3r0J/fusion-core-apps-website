@@ -1,11 +1,11 @@
 ---
 /**
- * Decorative art for the closing download band: the FusionCore Apps mark,
- * traced from public/logo.png, drawn stroke by stroke in its own colors
- * (the big C, the blue swoosh, the side ticks and the "io"), then painted
- * away and drawn again.
- * Pure SVG + CSS, hidden from assistive tech. With reduced motion it shows
- * the finished mark, still.
+ * Decorative art for the closing download band: the FusionCore Apps icon
+ * drawing itself as a glowing circuit (blue, orange and magenta), with a
+ * soft halo, orbit lines and a dot grid behind it. The paths are traced
+ * from the public logo, no bitmaps. It plays when the band scrolls into
+ * view and replays the next time it comes back. With reduced motion it
+ * shows the finished icon, still.
  */
 interface Props {
 	class?: string;
@@ -13,209 +13,163 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<div aria-hidden="true" class:list={["fc-draw", className]}>
-	<div class="fc-draw__glow fc-draw__glow--warm"></div>
-	<div class="fc-draw__glow fc-draw__glow--cool"></div>
-	<!-- Traced from public/logo.png (528x551), same coordinates -->
-	<svg fill="none" viewBox="34 40 460 460" xmlns="http://www.w3.org/2000/svg">
-		<defs>
-			<linearGradient id="fcd-c" x1="170" x2="300" y1="180" y2="430" gradientUnits="userSpaceOnUse">
-				<stop offset="0" stop-color="#FFC93A"></stop>
-				<stop offset=".38" stop-color="#FF8F22"></stop>
-				<stop offset=".72" stop-color="#FF4A45"></stop>
-				<stop offset="1" stop-color="#C2378F"></stop>
-			</linearGradient>
-			<linearGradient id="fcd-top" x1="207" x2="430" y1="100" y2="200" gradientUnits="userSpaceOnUse">
-				<stop offset="0" stop-color="#FF7A2B"></stop>
-				<stop offset="1" stop-color="#FF4D3D"></stop>
-			</linearGradient>
-			<linearGradient id="fcd-inner" x1="210" x2="385" y1="135" y2="310" gradientUnits="userSpaceOnUse">
-				<stop offset="0" stop-color="#FF8A2B"></stop>
-				<stop offset=".6" stop-color="#F23F5A"></stop>
-				<stop offset="1" stop-color="#7B45E2"></stop>
-			</linearGradient>
-			<linearGradient id="fcd-blue" x1="230" x2="370" y1="285" y2="230" gradientUnits="userSpaceOnUse">
-				<stop offset="0" stop-color="#3FD3FF"></stop>
-				<stop offset="1" stop-color="#1F55FF"></stop>
-			</linearGradient>
-			<linearGradient id="fcd-side" x1="100" x2="245" y1="120" y2="432" gradientUnits="userSpaceOnUse">
-				<stop offset="0" stop-color="#36A8FF"></stop>
-				<stop offset="1" stop-color="#1D5BFF"></stop>
-			</linearGradient>
-			<linearGradient id="fcd-frame" x1="42" x2="486" y1="55" y2="479" gradientUnits="userSpaceOnUse">
-				<stop offset="0" stop-color="#2ECFFF" stop-opacity=".75"></stop>
-				<stop offset="1" stop-color="#1D6BFF" stop-opacity=".35"></stop>
-			</linearGradient>
-		</defs>
-
-		<!-- The rounded tile -->
-		<rect class="fc-draw__tile" fill="#102a44" height="424" rx="92" width="444" x="42" y="55"></rect>
-		<rect class="fc-draw__s" height="424" pathLength="1" rx="92" stroke="url(#fcd-frame)" stroke-width="3" style="--d:0s" width="444" x="42" y="55"></rect>
-
-		<g stroke-linecap="round">
-			<!-- Top arc and the inner ribbon -->
-			<path class="fc-draw__s" d="M207 100H362A68 68 0 0 1 430 168V198" pathLength="1" stroke="url(#fcd-top)" stroke-width="21" style="--d:.3s"></path>
-			<!-- The big C and its tail -->
-			<path class="fc-draw__s fc-draw__s--main" d="M300 189H217A62 62 0 0 0 155 251V322A58 58 0 0 0 213 380H252" pathLength="1" stroke="url(#fcd-c)" stroke-width="48" style="--d:.15s"></path>
-			<path class="fc-draw__s" d="M240 392H262A30 30 0 0 1 292 422V432" pathLength="1" stroke="url(#fcd-c)" stroke-width="25" style="--d:.75s"></path>
-			<!-- Blue swoosh, then the ribbon that wraps it -->
-			<path class="fc-draw__s fc-draw__s--cool" d="M254 277H320C346 277 358 260 358 234" pathLength="1" stroke="url(#fcd-blue)" stroke-width="64" style="--d:.95s"></path>
-			<path class="fc-draw__s" d="M207 135H336A48 48 0 0 1 384 183" pathLength="1" stroke="url(#fcd-inner)" stroke-width="25" style="--d:.45s"></path>
-			<path class="fc-draw__s" d="M374 186V262A46 46 0 0 1 328 308" pathLength="1" stroke="url(#fcd-inner)" stroke-width="42" style="--d:.7s"></path>
-
-			<!-- Ticks and lines around the mark -->
-			<path class="fc-draw__s" d="M139 93V139" pathLength="1" stroke="#FF5A3C" stroke-width="15" style="--d:.55s"></path>
-			<path class="fc-draw__s" d="M174 93V134" pathLength="1" stroke="#FF8A1F" stroke-width="15" style="--d:.65s"></path>
-			<path class="fc-draw__s" d="M102 122V206" pathLength="1" stroke="#2E9BFF" stroke-width="14" style="--d:.6s"></path>
-			<path class="fc-draw__s" d="M100 290V378A54 54 0 0 0 154 432H244" pathLength="1" stroke="url(#fcd-side)" stroke-width="15" style="--d:.8s"></path>
-			<path class="fc-draw__s" d="M413 282H441" pathLength="1" stroke="#FF6A2B" stroke-width="12" style="--d:1.05s"></path>
-			<path class="fc-draw__s" d="M398 315H441" pathLength="1" stroke="#FFAA22" stroke-width="13" style="--d:1.15s"></path>
-
-			<!-- The "io" -->
-			<path class="fc-draw__s" d="M327 393V431" pathLength="1" stroke="#FF5A3C" stroke-width="13" style="--d:1.2s"></path>
-			<circle class="fc-draw__s" cx="400" cy="380" pathLength="1" r="26" stroke="#FF8A1F" stroke-width="17" style="--d:1.3s"></circle>
-		</g>
-
-		<!-- Dots pop in once the strokes are down -->
-		<circle class="fc-draw__dot" cx="97" cy="240" fill="#FF8A1F" r="11" style="--d:1.1s"></circle>
-		<circle class="fc-draw__dot" cx="432" cy="245" fill="#2E9BFF" r="12" style="--d:1.25s"></circle>
-		<circle class="fc-draw__dot" cx="324" cy="359" fill="#2E9BFF" r="14" style="--d:1.4s"></circle>
+<div aria-hidden="true" class:list={["fca", className]} data-fca>
+	<svg fill="none" viewBox="0 0 660 500" xmlns="http://www.w3.org/2000/svg">
+	<defs>
+	  <radialGradient id="fca-halo"><stop stop-color="#239ee9" stop-opacity=".22"/><stop offset=".65" stop-color="#2169d3" stop-opacity=".08"/><stop offset="1" stop-color="#2169d3" stop-opacity="0"/></radialGradient>
+	  <radialGradient id="fca-tile" cx=".45" cy=".27" r=".82"><stop stop-color="#11283f"/><stop offset=".69" stop-color="#0a162c"/><stop offset="1" stop-color="#103465"/></radialGradient>
+	  <linearGradient id="fca-edge" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#73e4ff"/><stop offset=".45" stop-color="#2164a5"/><stop offset=".76" stop-color="#2252a0"/><stop offset="1" stop-color="#52d0ff"/></linearGradient>
+	  <linearGradient id="fca-red" x1=".15" y1="0" x2=".83" y2="1"><stop stop-color="#ff9b58"/><stop offset=".53" stop-color="#ff583a"/><stop offset=".79" stop-color="#e8265f"/><stop offset="1" stop-color="#8744cb"/></linearGradient>
+	  <linearGradient id="fca-sun" x1=".22" y1="0" x2=".76" y2="1"><stop stop-color="#ffdf4b"/><stop offset=".29" stop-color="#ff9c18"/><stop offset=".58" stop-color="#fa463c"/><stop offset=".83" stop-color="#c52064"/><stop offset="1" stop-color="#4940ac"/></linearGradient>
+	  <linearGradient id="fca-ice" x1=".05" y1=".3" x2=".94" y2=".8"><stop stop-color="#55e4fc"/><stop offset=".63" stop-color="#139add"/><stop offset="1" stop-color="#2349c7"/></linearGradient>
+	  <linearGradient id="fca-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55dcff"/><stop offset=".45" stop-color="#1aacff"/><stop offset="1" stop-color="#244cc5"/></linearGradient>
+	  <linearGradient id="fca-hot" x2=".4" y2="1"><stop stop-color="#ffd746"/><stop offset=".47" stop-color="#ff9620"/><stop offset="1" stop-color="#fa4050"/></linearGradient>
+	  <linearGradient id="fca-orbit" x2="1" y2="1"><stop stop-color="#58d6ff" stop-opacity=".65"/><stop offset=".52" stop-color="#7ea1d3" stop-opacity=".10"/><stop offset="1" stop-color="#ff8051" stop-opacity=".48"/></linearGradient>
+	  <pattern id="fca-matrix" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#80b7e6" opacity=".38"/></pattern>
+	  <radialGradient id="fca-fade"><stop stop-color="white"/><stop offset=".7" stop-color="white" stop-opacity=".45"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+	  <mask id="fca-gridFade"><ellipse cx="330" cy="250" rx="305" ry="230" fill="url(#fca-fade)"/></mask>
+	  <filter id="fca-rim" x="-.24" y="-.24" width="1.48" height="1.48"><feGaussianBlur stdDeviation="9"/></filter>
+	  <filter id="fca-spark" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="3"/></filter>
+	  <mask id="fca-m-outer" maskUnits="userSpaceOnUse" x="0" y="0" width="530" height="550"><path class="fca-draw" style="--d:.22s;--t:1.25s" pathLength="1" d="M210 99 H327 C390 99 432 141 432 197" stroke-width="31"/></mask>
+	  <mask id="fca-m-orange" maskUnits="userSpaceOnUse" x="0" y="0" width="530" height="550"><path class="fca-draw" style="--d:.48s;--t:1.48s" pathLength="1" d="M210 137 H306 C351 137 382 169 382 211 V239 C382 272 355 300 321 300 H286" stroke-width="56"/></mask>
+	  <mask id="fca-m-ice" maskUnits="userSpaceOnUse" x="0" y="0" width="530" height="550"><path class="fca-draw" style="--d:.95s;--t:1.05s" pathLength="1" d="M238 277 H320 C350 277 363 249 362 204" stroke-width="76"/></mask>
+	  <mask id="fca-m-sun" maskUnits="userSpaceOnUse" x="0" y="0" width="530" height="550"><path class="fca-draw" style="--d:.3s;--t:1.64s" pathLength="1" d="M323 188 H207 C175 188 151 216 151 248 V313 C151 355 183 385 225 385 H255 C280 385 293 401 293 432" stroke-width="59"/></mask>
+	  <mask id="fca-m-blue" maskUnits="userSpaceOnUse" x="0" y="0" width="530" height="550"><path class="fca-draw" style="--d:.7s;--t:1.13s" pathLength="1" d="M98 293 V342 C98 393 143 432 190 432 H244" stroke-width="28"/></mask>
+	</defs>
+	<ellipse cx="330" cy="250" rx="315" ry="236" fill="url(#fca-halo)"/>
+	<path d="M24 19h612v462H24z" fill="url(#fca-matrix)" mask="url(#fca-gridFade)"/>
+	<g fill="none" stroke="url(#fca-orbit)" class="fca-reveal" style="--d:.1s">
+	  <ellipse cx="330" cy="250" rx="247" ry="171" transform="rotate(-17 330 250)" stroke-width="1.2"/>
+	  <ellipse cx="330" cy="250" rx="269" ry="190" transform="rotate(-17 330 250)" stroke-width=".65" stroke-dasharray="2 7" opacity=".68"/>
+	  <path d="M100 217h38l21-21h35m271 114h35l21-21h42M155 360h33l19-19m250-176 19-19h41" stroke-width="1"/>
+	</g>
+	<g class="fca-reveal" style="--d:1.14s">
+	  <circle cx="100" cy="217" r="3.5" fill="#3bd1ff"/><circle cx="563" cy="289" r="3.2" fill="#ff9066"/>
+	  <circle cx="155" cy="360" r="2.2" fill="#3a9bec"/><circle cx="517" cy="146" r="2.6" fill="#8fc3f7"/>
+	  <path d="M108 306h10m-5-5v10m432-109h12m-6-6v12" stroke="#88c6f8" opacity=".43"/>
+	</g>
+	<!-- Vectorized from the studio's public logo; the paths are editable and no bitmaps are embedded. -->
+	<g transform="translate(151.5 66.5) scale(.68)">
+	  <g class="fca-reveal">
+	    <rect x="42" y="57" width="438" height="421" rx="108" fill="none" stroke="#35bfff" stroke-width="12" opacity=".55" filter="url(#fca-rim)"/>
+	    <rect x="42" y="57" width="438" height="421" rx="108" fill="url(#fca-tile)" stroke="url(#fca-edge)" stroke-width="3.5"/>
+	    <rect x="48" y="63" width="426" height="409" rx="102" fill="none" stroke="#82ddff" stroke-opacity=".20"/>
+	  </g>
+	  <path mask="url(#fca-m-ice)" d="M240 243h81c26 0 40-20 40-46v44c0 42-23 71-55 71h-66a34.5 34.5 0 0 1 0-69Z" fill="url(#fca-ice)" stroke="#81dfff" stroke-opacity=".42"/>
+	  <path mask="url(#fca-m-outer)" d="M211 99h115c64 0 106 41 106 98" fill="none" stroke="url(#fca-red)" stroke-width="24" stroke-linecap="round"/>
+	  <path mask="url(#fca-m-orange)" d="M211 125h95c53 0 94 34 94 87v23c0 51-27 77-72 77h-28c40-6 62-34 62-73v-26c0-38-21-64-56-64h-95a12 12 0 0 1 0-24Z" fill="url(#fca-red)" stroke="#ffa978" stroke-opacity=".39"/>
+	  <path mask="url(#fca-m-sun)" d="M328 165v13c0 20-14 34-35 34h-67c-29 0-47 20-47 46v61c0 28 19 46 48 46h29c29 0 47 19 47 48v21q0 7-7 7h-6q-7 0-7-7c0-19-10-28-29-28h-39c-53 0-88-34-88-82v-80c0-44 33-79 79-79Z" fill="url(#fca-sun)" stroke="#ffcab1" stroke-opacity=".40"/>
+	  <path mask="url(#fca-m-blue)" d="M98 290v50c0 52 40 92 92 92h53" fill="none" stroke="url(#fca-blue)" stroke-width="19" stroke-linecap="round"/>
+	  <g stroke-linecap="round" stroke-width="17" fill="none" class="fca-reveal" style="--d:.83s">
+	    <path d="M103 125v79" stroke="url(#fca-blue)"/><path d="M139 96v41" stroke="url(#fca-red)"/>
+	    <path d="M175 96v34" stroke="url(#fca-hot)"/><path d="M328 397v36" stroke="url(#fca-hot)"/>
+	    <path d="M417 283h22" stroke="url(#fca-red)" stroke-width="13"/><path d="M402 316h37" stroke="url(#fca-hot)" stroke-width="14"/>
+	  </g>
+	  <g class="fca-reveal" style="--d:1.34s">
+	    <circle cx="97" cy="244" r="13.4" fill="url(#fca-hot)"/><circle cx="432" cy="244" r="12.8" fill="url(#fca-blue)"/>
+	    <circle cx="323" cy="358" r="15.4" fill="url(#fca-blue)" stroke="#72dfff" stroke-opacity=".48"/>
+	    <circle cx="398" cy="383" r="27" fill="none" stroke="url(#fca-hot)" stroke-width="19"/>
+	  </g>
+	</g>
+	<g class="fca-flash" fill="#91e8ff"><ellipse cx="330" cy="249" rx="174" ry="163" fill="none" stroke="#62d5ff" stroke-opacity=".55" stroke-width="1.8" filter="url(#fca-spark)"/><circle cx="563" cy="289" r="8" filter="url(#fca-spark)"/></g>
 	</svg>
 </div>
 
 <style>
-	.fc-draw {
-		position: relative;
+	.fca {
 		width: 100%;
-		max-width: 380px;
-		aspect-ratio: 1;
+		max-width: 460px;
+		aspect-ratio: 660 / 500;
 	}
-	.fc-draw svg {
-		position: relative;
+	.fca svg {
+		display: block;
 		width: 100%;
 		height: 100%;
 		overflow: visible;
 	}
-	.fc-draw__glow {
-		position: absolute;
-		border-radius: 50%;
-		filter: blur(48px);
-		opacity: 0.45;
-		animation: fcGlow 9s ease-in-out infinite;
-	}
-	.fc-draw__glow--warm {
-		top: 14%;
-		right: 10%;
-		width: 46%;
-		height: 46%;
-		background: #ff6a2b;
-	}
-	.fc-draw__glow--cool {
-		bottom: 10%;
-		left: 12%;
-		width: 50%;
-		height: 50%;
-		background: #1d6bff;
-		animation-delay: -4.5s;
+	.fca-draw {
+		fill: none;
+		stroke: #fff;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 
-	/* Each stroke paints itself in, holds, then paints out the same way */
-	.fc-draw__s {
-		stroke-dasharray: 1 1;
-		stroke-dashoffset: 1;
-		animation: fcPaint 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-		animation-delay: var(--d, 0s);
-	}
-	.fc-draw__tile {
-		animation: fcTile 9s ease-in-out infinite;
-	}
-	.fc-draw__s--cool {
-		filter: drop-shadow(0 0 10px rgba(46, 155, 255, 0.3));
-	}
-	.fc-draw__s--main {
-		filter: drop-shadow(0 0 10px rgba(255, 138, 31, 0.25));
-	}
-	.fc-draw__dot {
-		transform-box: fill-box;
-		transform-origin: center;
-		animation: fcPop 9s ease-out infinite;
-		animation-delay: var(--d, 1.5s);
-	}
-
-	@keyframes fcPaint {
-		0% {
+	@media (prefers-reduced-motion: no-preference) {
+		/* Hidden until the band is on screen, then drawn */
+		.fca .fca-draw {
+			stroke-dasharray: 1;
 			stroke-dashoffset: 1;
+		}
+		.fca .fca-reveal,
+		.fca .fca-flash {
 			opacity: 0;
 		}
-		2% {
-			opacity: 1;
+		.fca.is-play .fca-draw {
+			animation: fcaTrace var(--t) var(--d) cubic-bezier(0.44, 0.12, 0.25, 1) both;
 		}
-		22% {
-			stroke-dashoffset: 0;
+		.fca.is-play .fca-reveal {
+			animation: fcaReveal 0.75s var(--d, 0s) ease-out both;
 		}
-		78% {
-			stroke-dashoffset: 0;
-		}
-		94% {
-			opacity: 1;
-		}
-		96%,
-		100% {
-			stroke-dashoffset: -1;
-			opacity: 0;
+		.fca.is-play .fca-flash {
+			animation: fcaFlash 1.25s 1.95s ease-out both;
 		}
 	}
-	@keyframes fcTile {
-		0%,
-		100% {
-			opacity: 0;
-		}
-		14%,
-		80% {
-			opacity: 0.55;
-		}
-	}
-	@keyframes fcPop {
-		0%,
-		4% {
-			transform: scale(0);
-		}
-		10% {
-			transform: scale(1.4);
-		}
-		14%,
-		74% {
-			transform: scale(1);
-		}
-		84%,
-		100% {
-			transform: scale(0);
-		}
-	}
-	@keyframes fcGlow {
-		0%,
-		100% {
-			transform: scale(1);
-			opacity: 0.35;
-		}
-		50% {
-			transform: scale(1.15);
-			opacity: 0.55;
+	@media (prefers-reduced-motion: reduce) {
+		.fca-flash {
+			display: none;
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.fc-draw__s,
-		.fc-draw__dot,
-		.fc-draw__tile,
-		.fc-draw__glow {
-			animation: none;
+	@keyframes fcaTrace {
+		from {
+			stroke-dashoffset: 1;
 		}
-		.fc-draw__tile {
-			opacity: 0.55;
-		}
-		.fc-draw__s {
+		to {
 			stroke-dashoffset: 0;
+		}
+	}
+	@keyframes fcaReveal {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: var(--o, 1);
+		}
+	}
+	@keyframes fcaFlash {
+		0%,
+		100% {
+			opacity: 0;
+		}
+		38% {
+			opacity: 0.88;
 		}
 	}
 </style>
+
+<script>
+	// Play the drawing when the art scrolls into view; reset it once it is
+	// fully out of view so it draws again next time.
+	const setupLogoArt = () => {
+		document.querySelectorAll<HTMLElement>("[data-fca]").forEach((el) => {
+			if (el.dataset.fcaReady) return;
+			el.dataset.fcaReady = "1";
+			if (!("IntersectionObserver" in window)) {
+				el.classList.add("is-play");
+				return;
+			}
+			const io = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						if (entry.isIntersecting && entry.intersectionRatio >= 0.35) el.classList.add("is-play");
+						else if (!entry.isIntersecting) el.classList.remove("is-play");
+					}
+				},
+				{ threshold: [0, 0.35] },
+			);
+			io.observe(el);
+		});
+	};
+	setupLogoArt();
+	document.addEventListener("astro:page-load", setupLogoArt);
+</script>
