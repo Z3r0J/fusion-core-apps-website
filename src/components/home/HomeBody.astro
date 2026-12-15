@@ -24,7 +24,7 @@ const { copy, locale, apps, posts } = Astro.props;
 const appsPath = getLocalePath("/apps", locale);
 const blogPath = getLocalePath("/blog", locale);
 const contactPath = getLocalePath("/contact", locale);
-const expirooPath = getLocalePath("/apps/expiroo", locale);
+const spotlightPath = getLocalePath("/apps/buena-tierra", locale);
 const postPath = (post: CollectionEntry<"blog">) =>
 	getLocalePath(`/blog/${post.slug.replace(/^(en|es|pt)\//, "")}`, locale);
 
@@ -54,7 +54,7 @@ const stats = [
 ---
 
 <!-- ─── NEWEST APP SPOTLIGHT ─────────────────────────────────────────────── -->
-<section aria-labelledby="expiroo-heading" class="bleed spotlight -mt-16 sm:-mt-24" id="spotlight">
+<section aria-labelledby="spotlight-heading" class="bleed spotlight -mt-16 sm:-mt-24" id="spotlight">
 	<div
 		class="mx-auto flex max-w-7xl flex-wrap items-center gap-14 px-5 py-14 sm:px-6 sm:py-[88px] md:grid md:grid-cols-2 md:gap-10 lg:gap-14 lg:px-8"
 	>
@@ -66,22 +66,22 @@ const stats = [
 					decoding="async"
 					height="56"
 					loading="eager"
-					src="/images/apps/expiroo/icon.png"
+					src="/images/apps/buena-tierra/icon.png"
 					width="56"
 				/>
 				<span class="text-[13px] font-semibold tracking-[.08em] text-[#D9CDB4] uppercase">
-					{copy.expirooBadge}
+					{copy.spotlightBadge}
 				</span>
 			</div>
-			<h2 class="spotlight-title mt-6" id="expiroo-heading">{copy.expirooTitle}</h2>
+			<h2 class="spotlight-title mt-6" id="spotlight-heading">{copy.spotlightTitle}</h2>
 			<p class="mt-5 max-w-[480px] text-[17px] leading-[1.6] text-[#D9D3C6] sm:text-lg">
-				{copy.expirooDeck}
+				{copy.spotlightDeck}
 			</p>
 			<div class="mt-8 flex flex-wrap gap-3">
 				<a
-					aria-label={copy.expirooCtaAria}
+					aria-label={copy.spotlightCtaAria}
 					class="inline-flex min-h-[56px] flex-auto items-center justify-center gap-3 rounded-[14px] bg-[#FCF8F0] px-[22px] font-bold text-[#1F2A44] transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-105 sm:flex-none"
-					href="https://play.google.com/store/apps/details?id=com.fusioncoreapps.expiroo"
+					href="https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra"
 					rel="noopener"
 					target="_blank"
 				>
@@ -89,11 +89,11 @@ const stats = [
 					<span>{copy.getOnPlay}</span>
 				</a>
 				<a
-					aria-label={copy.expirooSecondaryAria}
+					aria-label={copy.spotlightSecondaryAria}
 					class="inline-flex min-h-[56px] flex-auto items-center justify-center rounded-[14px] border border-[rgba(252,248,240,0.35)] px-[22px] font-semibold text-[#FCF8F0] transition-colors hover:bg-white/10 sm:flex-none"
-					href={expirooPath}
+					href={spotlightPath}
 				>
-					{copy.expirooSecondary}
+					{copy.spotlightSecondary}
 				</a>
 			</div>
 		</div>
@@ -103,14 +103,14 @@ const stats = [
 				class="spotlight-shot spotlight-shot--back"
 				decoding="async"
 				loading="lazy"
-				src="/images/screenshots/expiroo-home.jpg"
+				src="/images/screenshots/buena-tierra-grabando.webp"
 			/>
 			<img
 				alt=""
 				class="spotlight-shot spotlight-shot--front"
 				decoding="async"
 				loading="lazy"
-				src="/images/screenshots/expiroo-notify.jpg"
+				src="/images/screenshots/buena-tierra-resumen.webp"
 			/>
 		</div>
 	</div>
