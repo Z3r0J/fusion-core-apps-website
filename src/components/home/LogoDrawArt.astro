@@ -1,0 +1,182 @@
+---
+/**
+ * Decorative art for the closing download band: the FusionCore Apps mark
+ * drawn stroke by stroke in its own colors (orange-yellow ribbon, blue
+ * swoosh, the side ticks and the "io"), then painted away and drawn again.
+ * Pure SVG + CSS, hidden from assistive tech. With reduced motion it shows
+ * the finished mark, still.
+ */
+interface Props {
+	class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div aria-hidden="true" class:list={["fc-draw", className]}>
+	<div class="fc-draw__glow fc-draw__glow--warm"></div>
+	<div class="fc-draw__glow fc-draw__glow--cool"></div>
+	<svg fill="none" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+		<defs>
+			<linearGradient id="fcd-ribbon" x1="150" x2="60" y1="50" y2="150" gradientUnits="userSpaceOnUse">
+				<stop offset="0" stop-color="#FF4D3D"></stop>
+				<stop offset=".45" stop-color="#FF8A1F"></stop>
+				<stop offset="1" stop-color="#FFC42E"></stop>
+			</linearGradient>
+			<linearGradient id="fcd-swoosh" x1="78" x2="136" y1="118" y2="88" gradientUnits="userSpaceOnUse">
+				<stop offset="0" stop-color="#1D4BFF"></stop>
+				<stop offset="1" stop-color="#2ECFFF"></stop>
+			</linearGradient>
+			<linearGradient id="fcd-frame" x1="20" x2="180" y1="20" y2="180" gradientUnits="userSpaceOnUse">
+				<stop offset="0" stop-color="#2ECFFF" stop-opacity=".55"></stop>
+				<stop offset="1" stop-color="#1D4BFF" stop-opacity=".15"></stop>
+			</linearGradient>
+		</defs>
+
+		<!-- Rounded tile outline -->
+		<rect class="fc-draw__s" height="172" pathLength="1" rx="44" stroke="url(#fcd-frame)" stroke-width="1.5" style="--d:0s" width="172" x="14" y="14"></rect>
+
+		<!-- Ticks around the mark -->
+		<path class="fc-draw__s" d="M44 66v58" pathLength="1" stroke="#2E8BFF" stroke-linecap="round" stroke-width="6" style="--d:.35s"></path>
+		<path class="fc-draw__s" d="M44 136v10" pathLength="1" stroke="#2E8BFF" stroke-linecap="round" stroke-width="6" style="--d:.5s"></path>
+		<path class="fc-draw__s" d="M70 36v14" pathLength="1" stroke="#FF5A3C" stroke-linecap="round" stroke-width="6" style="--d:.45s"></path>
+		<path class="fc-draw__s" d="M84 36v14" pathLength="1" stroke="#FF5A3C" stroke-linecap="round" stroke-width="6" style="--d:.55s"></path>
+		<path class="fc-draw__s" d="M104 42h40" pathLength="1" stroke="#FF5A3C" stroke-linecap="round" stroke-width="6" style="--d:.6s"></path>
+		<path class="fc-draw__s" d="M154 42h4" pathLength="1" stroke="#FF5A3C" stroke-linecap="round" stroke-width="6" style="--d:.7s"></path>
+		<path class="fc-draw__s" d="M160 68v26" pathLength="1" stroke="#FF8A1F" stroke-linecap="round" stroke-width="6" style="--d:.75s"></path>
+		<path class="fc-draw__s" d="M58 160h40" pathLength="1" stroke="#2E8BFF" stroke-linecap="round" stroke-width="6" style="--d:.8s"></path>
+
+		<!-- Main ribbon: the C -->
+		<path
+			class="fc-draw__s fc-draw__s--main"
+			d="M146 64H96a34 34 0 0 0-34 34v8a34 34 0 0 0 34 34h30"
+			pathLength="1"
+			stroke="url(#fcd-ribbon)"
+			stroke-linecap="round"
+			stroke-width="20"
+			style="--d:.15s"></path>
+
+		<!-- Blue swoosh inside -->
+		<path
+			class="fc-draw__s fc-draw__s--main"
+			d="M84 118c6-18 20-28 40-28h4a12 12 0 0 1 0 24h-22"
+			pathLength="1"
+			stroke="url(#fcd-swoosh)"
+			stroke-linecap="round"
+			stroke-width="14"
+			style="--d:.9s"></path>
+
+		<!-- The "io" -->
+		<path class="fc-draw__s" d="M142 128v14" pathLength="1" stroke="#FF8A1F" stroke-linecap="round" stroke-width="6" style="--d:1.25s"></path>
+		<circle class="fc-draw__s" cx="164" cy="135" pathLength="1" r="9" stroke="#FF8A1F" stroke-width="5" style="--d:1.35s"></circle>
+		<circle class="fc-draw__dot" cx="142" cy="118" fill="#FF8A1F" r="3.5"></circle>
+	</svg>
+</div>
+
+<style>
+	.fc-draw {
+		position: relative;
+		width: 100%;
+		max-width: 380px;
+		aspect-ratio: 1;
+	}
+	.fc-draw svg {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+	.fc-draw__glow {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(48px);
+		opacity: 0.45;
+		animation: fcGlow 9s ease-in-out infinite;
+	}
+	.fc-draw__glow--warm {
+		top: 14%;
+		right: 10%;
+		width: 46%;
+		height: 46%;
+		background: #ff6a2b;
+	}
+	.fc-draw__glow--cool {
+		bottom: 10%;
+		left: 12%;
+		width: 50%;
+		height: 50%;
+		background: #1d6bff;
+		animation-delay: -4.5s;
+	}
+
+	/* Each stroke paints itself in, holds, then paints out the same way */
+	.fc-draw__s {
+		stroke-dasharray: 1 1;
+		stroke-dashoffset: 1;
+		animation: fcPaint 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+		animation-delay: var(--d, 0s);
+	}
+	.fc-draw__s--main {
+		filter: drop-shadow(0 0 10px rgba(255, 138, 31, 0.25));
+	}
+	.fc-draw__dot {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: fcPop 9s ease-out infinite;
+		animation-delay: 1.5s;
+	}
+
+	@keyframes fcPaint {
+		0% {
+			stroke-dashoffset: 1;
+		}
+		22% {
+			stroke-dashoffset: 0;
+		}
+		78% {
+			stroke-dashoffset: 0;
+		}
+		96%,
+		100% {
+			stroke-dashoffset: -1;
+		}
+	}
+	@keyframes fcPop {
+		0%,
+		4% {
+			transform: scale(0);
+		}
+		10% {
+			transform: scale(1.4);
+		}
+		14%,
+		74% {
+			transform: scale(1);
+		}
+		84%,
+		100% {
+			transform: scale(0);
+		}
+	}
+	@keyframes fcGlow {
+		0%,
+		100% {
+			transform: scale(1);
+			opacity: 0.35;
+		}
+		50% {
+			transform: scale(1.15);
+			opacity: 0.55;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.fc-draw__s,
+		.fc-draw__dot,
+		.fc-draw__glow {
+			animation: none;
+		}
+		.fc-draw__s {
+			stroke-dashoffset: 0;
+		}
+	}
+</style>
