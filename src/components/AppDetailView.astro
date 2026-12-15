@@ -56,6 +56,33 @@ const fanCenter = shots[0];
 const themeStyle = `--app-tint: ${theme.tint}; --app-ink: ${theme.ink};`;
 const starPath =
 	"M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z";
+const updatedLabel = (() => {
+	if (!data.lastUpdated) return null;
+	const d = new Date(`${data.lastUpdated}T00:00:00Z`);
+	if (Number.isNaN(d.getTime())) return data.lastUpdated;
+	return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d);
+})();
+/* Facts card tiles. Category spans the full row; with an odd number of the
+   rest, the last tile spans the row too so the grid never leaves a hole. */
+type Fact = { label: string; value: string; wide?: boolean; free?: boolean; star?: boolean; note?: string };
+const facts: Fact[] = [
+	...(data.category ? [{ label: t("app.category"), value: data.category, wide: true }] : []),
+	{ label: t("app.price"), value: price, free: isFree },
+	...(rating !== null
+		? [
+				{
+					label: t("app.rating"),
+					value: rating.toFixed(1),
+					star: true,
+					note: data.ratingCount ? `(${data.ratingCount})` : undefined,
+				},
+			]
+		: []),
+	...(data.downloads ? [{ label: t("app.downloads"), value: data.downloads }] : []),
+	...(data.version ? [{ label: t("app.version"), value: `v${data.version}` }] : []),
+	...(updatedLabel ? [{ label: t("app.lastUpdated"), value: updatedLabel }] : []),
+];
+const oddTiles = facts.filter((f) => !f.wide).length % 2 === 1;
 const whiteBadge = "bg-white text-[color:var(--app-ink)] dark:bg-white dark:ring-0 hover:brightness-95";
 ---
 
@@ -191,75 +218,62 @@ const whiteBadge = "bg-white text-[color:var(--app-ink)] dark:bg-white dark:ring
 		</div>
 
 		<aside class="app-facts">
-			<h3 class="app-facts__title">{t("app.details")}</h3>
-			<dl>
+			<div class="app-facts__head">
 				{
-					data.category && (
-						<div class="app-facts__row">
-							<dt>{t("app.category")}</dt>
-							<dd>{data.category}</dd>
-						</div>
+					data.icon && (
+						<Image alt="" class="app-facts__icon" height={52} loading="lazy" src={data.icon} width={52} />
 					)
 				}
-				<div class="app-facts__row">
-					<dt>{t("app.price")}</dt>
-					<dd class={isFree ? "text-green-700 dark:text-green-400" : ""}>{price}</dd>
+				<div class="min-w-0">
+					<h3 class="app-facts__title">{t("app.details")}</h3>
+					<p class="app-facts__sub">Google Play · Android</p>
 				</div>
+			</div>
+
+			<dl class="app-facts__grid">
 				{
-					data.version && (
-						<div class="app-facts__row">
-							<dt>{t("app.version")}</dt>
-							<dd>v{data.version}</dd>
-						</div>
-					)
-				}
-				{
-					data.lastUpdated && (
-						<div class="app-facts__row">
-							<dt>{t("app.lastUpdated")}</dt>
-							<dd>{data.lastUpdated}</dd>
-						</div>
-					)
-				}
-				{
-					data.downloads && (
-						<div class="app-facts__row">
-							<dt>{t("app.downloads")}</dt>
-							<dd>{data.downloads}</dd>
-						</div>
-					)
-				}
-				{
-					rating !== null && (
-						<div class="app-facts__row">
-							<dt>{t("app.rating")}</dt>
-							<dd class="inline-flex items-center gap-1.5">
-								<svg aria-hidden="true" class="h-4 w-4 text-[#F2B544]" fill="currentColor" viewBox="0 0 20 20">
-									<path d={starPath} />
-								</svg>
-								{rating.toFixed(1)}
-								{data.ratingCount && (
-									<span class="text-xs font-normal text-gray-500 dark:text-gray-400">/ {data.ratingCount}</span>
+					facts.map((f, i) => (
+						<div
+							class:list={[
+								"app-facts__tile",
+								{ "app-facts__tile--wide": f.wide || (i === facts.length - 1 && oddTiles) },
+							]}
+						>
+							<dt>{f.label}</dt>
+							<dd class:list={{ "app-facts__free": f.free }}>
+								{f.star && (
+									<svg aria-hidden="true" class="h-4 w-4 text-[#F2B544]" fill="currentColor" viewBox="0 0 20 20">
+										<path d={starPath} />
+									</svg>
 								)}
+								{f.value}
+								{f.note && <span class="app-facts__note">{f.note}</span>}
 							</dd>
 						</div>
-					)
-				}
-				{
-					data.tags && data.tags.length > 0 && (
-						<div class="pt-4">
-							<dt class="mb-2.5 text-sm text-gray-500 dark:text-gray-400">
-								{t("app.tags")}
-							</dt>
-							<dd class="flex flex-wrap gap-1.5">
-								{data.tags.slice(0, 5).map((tag) => (
-									<span class="app-facts__tag">{tag}</span>
-								))}
-							</dd>
-						</div>
-					)
+					))
 				}
 			</dl>
+
+			{
+				data.tags && data.tags.length > 0 && (
+					<div class="app-facts__tags">
+						<p class="app-facts__label">{t("app.tags")}</p>
+						<div class="flex flex-wrap gap-1.5">
+							{data.tags.slice(0, 5).map((tag) => (
+								<span class="app-facts__tag">#{tag}</span>
+							))}
+						</div>
+					</div>
+				)
+			}
+
+			{
+				!isBeta && data.playUrl && (
+					<div class="app-facts__cta">
+						<PlayBadge class="w-full justify-center" href={data.playUrl} locale={locale} />
+					</div>
+				)
+			}
 		</aside>
 	</div>
 
@@ -561,11 +575,13 @@ const whiteBadge = "bg-white text-[color:var(--app-ink)] dark:bg-white dark:ring
 	}
 
 	/* Facts card */
+	/* Facts card: app-colored header, tiles for each fact, tags, Play badge */
 	.app-facts {
-		padding: 26px;
+		overflow: hidden;
 		border: 1px solid var(--color-gray-200);
-		border-radius: 24px;
+		border-radius: 26px;
 		background: #fff;
+		box-shadow: 0 24px 48px -32px rgb(11 28 45 / 0.35);
 	}
 	@media (min-width: 1024px) {
 		.app-facts {
@@ -573,39 +589,104 @@ const whiteBadge = "bg-white text-[color:var(--app-ink)] dark:bg-white dark:ring
 			top: 96px;
 		}
 	}
-	.app-facts__title {
-		margin-bottom: 10px;
-		font-family: var(--font-display);
-		font-size: 19px;
-		font-weight: 700;
-		letter-spacing: -0.015em;
-		color: #0b1c2d;
-	}
-	.app-facts__row {
+	.app-facts__head {
+		position: relative;
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		padding: 12px 0;
-		border-bottom: 1px solid var(--color-gray-100);
-		font-size: 15px;
+		gap: 14px;
+		padding: 20px 22px;
+		background:
+			radial-gradient(120% 140% at 100% 0%, rgb(255 255 255 / 0.18), transparent 55%),
+			var(--app-tint);
+		color: #fff;
 	}
-	.app-facts__row dt {
+	.app-facts__icon {
+		flex: none;
+		width: 52px;
+		height: 52px;
+		border-radius: 15px;
+		box-shadow:
+			0 0 0 2px rgb(255 255 255 / 0.35),
+			0 10px 22px -12px rgb(0 0 0 / 0.6);
+	}
+	.app-facts__title {
+		font-family: var(--font-display);
+		font-size: 19px;
+		font-weight: 800;
+		letter-spacing: -0.015em;
+		line-height: 1.15;
+		color: #fff;
+	}
+	.app-facts__sub {
+		margin-top: 2px;
+		font-size: 13px;
+		font-weight: 500;
+		color: rgb(255 255 255 / 0.75);
+	}
+	.app-facts__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+		padding: 18px 18px 6px;
+	}
+	.app-facts__tile {
+		min-width: 0;
+		padding: 13px 15px;
+		border-radius: 16px;
+		background: var(--color-gray-50);
+		border: 1px solid var(--color-gray-100);
+	}
+	.app-facts__tile--wide {
+		grid-column: 1 / -1;
+	}
+	.app-facts__tile dt,
+	.app-facts__label {
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 		color: var(--color-gray-500);
 	}
-	.app-facts__row dd {
-		font-weight: 600;
-		text-align: right;
+	.app-facts__tile dd {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: 5px;
+		font-family: var(--font-display);
+		font-size: 18px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		line-height: 1.2;
 		color: #0b1c2d;
+		overflow-wrap: anywhere;
+	}
+	.app-facts__free {
+		color: #10651d !important;
+	}
+	.app-facts__note {
+		font-family: var(--font-sans, inherit);
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--color-gray-500);
+	}
+	.app-facts__tags {
+		padding: 14px 18px 4px;
+	}
+	.app-facts__tags .app-facts__label {
+		margin-bottom: 10px;
 	}
 	.app-facts__tag {
 		display: inline-block;
-		padding: 4px 10px;
+		padding: 5px 11px;
 		border-radius: 999px;
-		background: var(--color-gray-100);
-		font-size: 12px;
-		font-weight: 500;
-		color: var(--color-gray-600);
+		background: color-mix(in srgb, var(--app-tint) 10%, #fff);
+		border: 1px solid color-mix(in srgb, var(--app-tint) 22%, #fff);
+		font-size: 12.5px;
+		font-weight: 600;
+		color: color-mix(in srgb, var(--app-tint) 75%, #0b1c2d);
+	}
+	.app-facts__cta {
+		padding: 16px 18px 18px;
 	}
 
 	/* Download band in the app color */
@@ -693,20 +774,29 @@ const whiteBadge = "bg-white text-[color:var(--app-ink)] dark:bg-white dark:ring
 		border-color: var(--color-gray-800);
 		background: var(--color-gray-900);
 	}
-	:global(.dark) .app-facts__title,
-	:global(.dark) .app-facts__row dd,
+	:global(.dark) .app-facts {
+		box-shadow: 0 24px 48px -30px rgb(0 0 0 / 0.7);
+	}
+	:global(.dark) .app-facts__tile dd,
 	:global(.dark) .app-more__title {
 		color: #fff;
 	}
-	:global(.dark) .app-facts__row {
-		border-color: var(--color-gray-800);
+	:global(.dark) .app-facts__tile {
+		background: rgb(255 255 255 / 0.04);
+		border-color: rgb(255 255 255 / 0.08);
 	}
-	:global(.dark) .app-facts__row dt {
+	:global(.dark) .app-facts__tile dt,
+	:global(.dark) .app-facts__label,
+	:global(.dark) .app-facts__note {
 		color: var(--color-gray-400);
 	}
+	:global(.dark) .app-facts__free {
+		color: #6fdc85 !important;
+	}
 	:global(.dark) .app-facts__tag {
-		background: var(--color-gray-800);
-		color: var(--color-gray-300);
+		background: color-mix(in srgb, var(--app-tint) 22%, transparent);
+		border-color: color-mix(in srgb, var(--app-tint) 45%, transparent);
+		color: #dbe8f4;
 	}
 	:global(.dark) .app-more__all {
 		color: var(--color-brand-300);
