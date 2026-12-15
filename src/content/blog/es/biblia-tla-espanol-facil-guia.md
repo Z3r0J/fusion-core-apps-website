@@ -115,7 +115,7 @@ Creamos [Biblia TLA en Español Fácil](/es/apps/biblia-tla) pensando en la lect
 - **Modo oscuro, tamaño y tipo de letra** para leer cómodo de día o de noche.
 - **Búsqueda rápida** y navegación por libro y capítulo.
 
-La app es gratis y se sostiene con anuncios. Si prefieres leer sin ellos, puedes pasarte a Premium desde la app. Tiene más de 5.000 descargas y una calificación de 4.7 en Google Play.
+La app es gratis y se sostiene con anuncios. Si prefieres leer sin ellos, puedes pasarte a Premium desde la app. Tiene más de 5.000 descargas y una calificación de 4.5 en Google Play.
 
 ## Cómo crear un hábito de lectura bíblica
 

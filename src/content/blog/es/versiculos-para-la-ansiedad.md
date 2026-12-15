@@ -161,7 +161,7 @@ Puedes leer todos estos pasajes, y los capítulos completos, en [Biblia TLA en E
 - **Favoritos y resaltados** para guardar los versículos que te ayudan.
 - **Planes de lectura de 14 días.** Descargas el plan una vez (en la versión gratis se desbloquea viendo un anuncio corto) y lo sigues día por día.
 
-La app es gratis y se sostiene con anuncios; si prefieres leer sin ellos, puedes pasarte a Premium desde la app. Tiene más de 5.000 descargas y una calificación de 4.7 en Google Play.
+La app es gratis y se sostiene con anuncios; si prefieres leer sin ellos, puedes pasarte a Premium desde la app. Tiene más de 5.000 descargas y una calificación de 4.5 en Google Play.
 
 ¿Quieres pasar de un versículo suelto a leer la Biblia cada día? Sigue nuestro [plan de 14 días para empezar a leer la Biblia](/es/blog/como-empezar-a-leer-la-biblia). Y si te preguntas por qué la TLA se entiende tan fácil, lo explicamos en la [guía de la Biblia TLA](/es/blog/biblia-tla-espanol-facil-guia).
 

@@ -62,7 +62,7 @@ Data from Google Play (US store) on October 16, 2026. "Not stated" means the app
 | Dwell | 1M+ | 4.7 | Subscription from $9.99/mo, 7-day trial | No | Yes (downloads) | Yes, core feature | 20+ narrators, 14 translations |
 | Logos Bible | 1M+ | 4.8 | Free; subscription for more AI and books | Yes | Not stated | Not stated | Sermon prep, AI Study Assistant |
 | AndBible | 500K+ | 4.7 | Free, open source | No | Yes | Text-to-speech | Strong's Greek/Hebrew, 1,500+ documents |
-| Biblia TLA *(ours)* | 5K+ | 4.7 | Free; Premium removes ads | Yes | Yes (text) | Yes | Easy-to-read Spanish (TLA) |
+| Biblia TLA *(ours)* | 5K+ | 4.5 | Free; Premium removes ads | Yes | Yes (text) | Yes | Easy-to-read Spanish (TLA) |
 
 ## What Makes a Great Bible App?
 
@@ -145,7 +145,7 @@ It's completely free, with no ads or purchases. The interface is more technical 
 
 ### 9. Biblia TLA: Best for Easy-to-Read Spanish *(our app)*
 
-**5K+ installs · 4.7 rating · Free with ads, Premium removes them · Updated Aug 28, 2026**
+**5K+ installs · 4.5 rating · Free with ads, Premium removes them · Updated Aug 28, 2026**
 
 [Biblia TLA](/apps/biblia-tla) is our app for Spanish speakers. It has the complete Traducción en Lenguaje Actual, a version from the United Bible Societies written in everyday Spanish with short sentences, which makes it a good fit for new readers and anyone who struggles with the Reina-Valera.
 

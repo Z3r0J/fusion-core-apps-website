@@ -129,7 +129,7 @@ Si prefieres leer en el teléfono, creamos [Biblia TLA en Español Fácil](/es/a
 
 ![Juan 3:16 en la Traducción en Lenguaje Actual dentro de la app Biblia TLA, y el reproductor de audio leyendo el mismo pasaje](/images/blog/es/como-empezar-a-leer-la-biblia/lectura-y-audio.webp)
 
-La app es gratis y se sostiene con anuncios; si prefieres leer sin ellos, puedes pasarte a Premium desde la app. Tiene más de 5.000 descargas y una calificación de 4.7 en Google Play.
+La app es gratis y se sostiene con anuncios; si prefieres leer sin ellos, puedes pasarte a Premium desde la app. Tiene más de 5.000 descargas y una calificación de 4.5 en Google Play.
 
 ¿Buscabas la Biblia TPT (The Passion Translation) en español? Te explicamos [si existe y qué versiones tienen un estilo parecido](/es/blog/biblia-tpt-en-espanol).
 
