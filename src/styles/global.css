@@ -2529,6 +2529,16 @@ html.dark select option {
 	outline-offset: 2px;
 }
 
+/* Site header: the previous bar, tinted to the page background on scroll */
+.site-head[data-scrolled],
+.site-head:has(.shell-sheet.is-open) {
+	background: color-mix(in srgb, var(--shell-bg) 94%, transparent);
+	-webkit-backdrop-filter: saturate(1.4) blur(12px);
+	backdrop-filter: saturate(1.4) blur(12px);
+	border-bottom-color: var(--shell-line);
+	box-shadow: 0 8px 24px -20px rgba(11, 28, 45, 0.45);
+}
+
 /* Mobile menu sheet (drops under the header bar) */
 .shell-sheet {
 	display: none;
@@ -2566,8 +2576,7 @@ html.dark select option {
 	.shell-header__bar {
 		padding: 14px 20px;
 	}
-	.shell-nav,
-	.shell-lang {
+	.shell-nav {
 		display: none;
 	}
 	.shell-menu-btn {

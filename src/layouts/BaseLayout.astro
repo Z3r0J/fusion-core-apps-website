@@ -232,98 +232,98 @@ const resolvedOgImage =
 			{t("footer.skipToContent")}
 		</a>
 
-		<!-- ── Header (redesign: canvas v1) ── -->
-		<header class="shell-header sticky top-0 z-40 w-full" id="site-header">
-			<div class="shell-header__bar">
-				<!-- Logo -->
-				<a class="shell-logo" href={navHome}>
-					<img
-						alt="FusionCore Apps"
-						class="shell-logo__img"
-						height="34"
-						src="/logo.png"
-						width="34"
-					/>
-					<span class="shell-logo__name">FusionCore Apps</span>
-				</a>
+		<!-- ── Header: the previous site's bar (pill links, toggles, Browse Apps) ── -->
+		<header class="header site-head sticky top-0 z-40 w-full" id="site-header">
+			<div class="px-4 py-3 sm:px-5">
+				<div class="header__pill mx-auto flex max-w-7xl items-center justify-between gap-3" id="header-pill">
+					<!-- Logo -->
+					<a class="header__logo group flex min-w-0 flex-shrink-0 items-center gap-2.5" href={navHome}>
+						<img
+							alt="FusionCore Apps"
+							class="h-9 w-9 flex-shrink-0 rounded-xl object-contain transition-transform duration-300 group-hover:scale-105"
+							height="36"
+							src="/logo.png"
+							width="36"
+						/>
+						<span
+							class="header__wordmark overflow-hidden font-bold whitespace-nowrap text-gray-900 dark:text-white"
+							style="font-family: var(--font-display); letter-spacing: -0.025em; font-size: 16px;"
+							>FusionCore<span class="text-brand-700 dark:text-brand-400"> Apps</span></span
+						>
+					</a>
 
-				<!-- Desktop links -->
-				<nav aria-label="Main navigation" class="shell-nav">
-					<ul class="shell-nav__list" role="menubar">
+					<!-- Desktop links -->
+					<nav aria-label="Main navigation" class="hidden min-[900px]:block">
+						<ul class="flex items-center gap-0.5" role="menubar">
 						<li role="none">
 							<a
-								class:list={["shell-nav__link", { "is-on": basePath.startsWith("/apps") }]}
+								class:list={["nav-pill-link", { "nav-pill-link--active": basePath.startsWith("/apps") }]}
 								href={navApps}
 								role="menuitem">{t("nav.apps")}</a
 							>
 						</li>
 						<li role="none">
 							<a
-								class:list={["shell-nav__link", { "is-on": basePath.startsWith("/blog") }]}
+								class:list={["nav-pill-link", { "nav-pill-link--active": basePath.startsWith("/blog") }]}
 								href={navBlog}
 								role="menuitem">{t("nav.blog")}</a
 							>
 						</li>
 						<li role="none">
 							<a
-								class:list={["shell-nav__link", { "is-on": basePath.startsWith("/compare-apps") }]}
-								href={navCompare}
-								role="menuitem">{t("footer.compareApps")}</a
-							>
-						</li>
-						<li role="none">
-							<a
-								class:list={["shell-nav__link", { "is-on": basePath === "/about" }]}
-								href={navAbout}
-								role="menuitem">{t("footer.about")}</a
-							>
-						</li>
-						<li role="none">
-							<a
-								class:list={["shell-nav__link", { "is-on": basePath === "/privacy" }]}
+								class:list={["nav-pill-link", { "nav-pill-link--active": basePath === "/privacy" }]}
 								href={navPrivacy}
 								role="menuitem">{t("nav.privacy")}</a
 							>
 						</li>
 						<li role="none">
 							<a
-								class:list={["shell-nav__link", { "is-on": basePath === "/contact" }]}
+								class:list={["nav-pill-link", { "nav-pill-link--active": basePath === "/contact" }]}
 								href={navContact}
 								role="menuitem">{t("nav.contact")}</a
 							>
 						</li>
-					</ul>
-				</nav>
+						</ul>
+					</nav>
 
-				<!-- Actions -->
-				<div class="shell-actions">
-					<div class="shell-ib">
+					<!-- Actions -->
+					<div class="flex flex-shrink-0 items-center gap-2">
 						<ThemeToggle client:idle />
-					</div>
-					<div class="shell-lang">
 						<LanguagePicker client:idle currentLocale={currentLocale} links={localeLinks} />
-					</div>
-					<button
-						aria-controls="mobile-overlay"
-						aria-expanded="false"
-						aria-label={t("nav.openMenu")}
-						class="shell-menu-btn"
-						id="menu-btn"
-						type="button"
-					>
-						<svg
-							aria-hidden="true"
-							fill="none"
-							height="20"
-							stroke="currentColor"
-							stroke-linecap="round"
-							stroke-width="2.2"
-							viewBox="0 0 24 24"
-							width="20"
+
+						<!-- Desktop CTA -->
+						<a class="nav-cta hidden items-center gap-1.5 min-[900px]:inline-flex" href={navApps}>
+							{t("nav.browseApps")}
+							<svg
+								aria-hidden="true"
+								class="h-3.5 w-3.5"
+								fill="none"
+								stroke="currentColor"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2.5"
+								viewBox="0 0 24 24"
+							>
+								<path d="M9 18l6-6-6-6"></path>
+							</svg>
+						</a>
+
+						<!-- Animated hamburger for mobile -->
+						<button
+							aria-controls="mobile-overlay"
+							aria-expanded="false"
+							aria-label={t("nav.openMenu")}
+							class="menu-btn flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-gray-600 transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 min-[900px]:hidden dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100"
+							id="menu-btn"
+							type="button"
 						>
-							<path d="M4 8h16M4 16h16"></path>
-						</svg>
-					</button>
+							<span class="flex h-5 w-5 flex-col items-center justify-center gap-[5.5px]">
+								<span class="menu-btn__bar w-5"></span>
+								<span class="menu-btn__bar w-[14px] self-start"></span>
+								<span class="menu-btn__bar w-5"></span>
+							</span>
+						</button>
+					</div>
 				</div>
 			</div>
 
