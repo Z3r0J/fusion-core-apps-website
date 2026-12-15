@@ -1,11 +1,11 @@
 ---
 /**
- * Home hero in the gallery layout: centered overline pill, large H1, deck,
- * two CTAs and inline stats. The apps follow right below as large icon
- * tiles (HomeBody). Static HTML only: no island.
+ * Home hero from the redesign canvas: overline pill, H1, deck, two CTAs,
+ * inline stats, and a shelf of app icons on the right (stacks under the text
+ * on small screens). Static HTML only: no island.
  */
 import { getLocalePath, type Locale } from "@/i18n/utils";
-import type { HomeCopy } from "@/lib/homeCopy";
+import { shortAppName, type HomeCopy } from "@/lib/homeCopy";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -14,14 +14,22 @@ interface Props {
 	apps: CollectionEntry<"apps">[];
 }
 
-const { copy, locale } = Astro.props;
+const { copy, locale, apps } = Astro.props;
 
 const appsPath = getLocalePath("/apps", locale);
+const appPath = (app: CollectionEntry<"apps">) =>
+	getLocalePath(`/apps/${app.slug.replace(/^(en|es|pt)\//, "")}`, locale);
+
+// Six cells: up to six apps, or five apps and a "+N" tile when there are more.
+const offsets = ["0px", "28px", "0px", "0px", "28px", "0px"];
+const shelfApps = apps.length <= 6 ? apps.slice(0, 6) : apps.slice(0, 5);
+const moreCount = apps.length > 6 ? apps.length - 5 : 0;
 ---
 
-<div class="home-hero relative pt-10 pb-6 text-center sm:pt-16 sm:pb-10 lg:pt-[88px] lg:pb-12">
-	<div aria-hidden="true" class="hero-glow"></div>
-	<div class="relative mx-auto flex max-w-[900px] flex-col items-center">
+<div
+	class="home-hero flex flex-wrap items-center gap-14 pt-8 pb-4 sm:pt-12 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 lg:gap-14 lg:pt-14"
+>
+	<div class="min-w-0 flex-[1_1_520px]">
 		<div
 			class="hero-rise inline-flex min-h-[40px] items-center gap-2.5 rounded-full border border-gray-200 bg-white py-1.5 pr-3.5 pl-2 text-sm font-medium text-gray-900 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
 		>
@@ -40,19 +48,19 @@ const appsPath = getLocalePath("/apps", locale);
 			<span>{copy.overline}</span>
 		</div>
 
-		<h1 class="hero-title hero-rise mt-8 text-[#0B1C2D] dark:text-white" style="animation-delay: .08s">
+		<h1 class="hero-title hero-rise mt-7 text-gray-900 dark:text-white" style="animation-delay: .08s">
 			{copy.title}<br />
-			<span class="text-[#0077B6] dark:text-[#5CC8FF]">{copy.titleHl}</span>
+			<span class="text-[#0091CC] dark:text-brand-400">{copy.titleHl}</span>
 		</h1>
 
 		<p
-			class="hero-rise mt-7 max-w-[620px] text-[17px] leading-[1.55] text-[#4A5868] sm:text-[20px] dark:text-gray-400"
+			class="hero-rise mt-6 max-w-[520px] text-[17px] leading-[1.55] text-gray-600 sm:text-[19px] dark:text-gray-400"
 			style="animation-delay: .16s"
 		>
 			{copy.subtitle}
 		</p>
 
-		<div class="hero-rise mt-10 flex w-full flex-wrap justify-center gap-3 sm:w-auto" style="animation-delay: .24s">
+		<div class="hero-rise mt-9 flex flex-wrap gap-3" style="animation-delay: .24s">
 			<a
 				class="group inline-flex min-h-[52px] flex-auto items-center justify-center gap-2.5 rounded-[14px] bg-[#0B1C2D] px-[26px] text-base font-semibold text-white transition-[background-color,box-shadow] hover:bg-[#1F2A44] hover:shadow-[0_12px_26px_-12px_rgba(11,28,45,0.45)] sm:flex-none dark:bg-[#EAF1F7] dark:text-[#0B1C2D] dark:hover:bg-white"
 				href={appsPath}
@@ -77,7 +85,7 @@ const appsPath = getLocalePath("/apps", locale);
 			</a>
 		</div>
 
-		<div class="hero-rise mt-12 flex flex-wrap justify-center gap-x-12 gap-y-6" style="animation-delay: .32s">
+		<div class="hero-rise mt-11 flex flex-wrap gap-9" style="animation-delay: .32s">
 			<div>
 				<div class="hero-stat text-gray-900 dark:text-white">10K+</div>
 				<div class="mt-0.5 text-[13px] text-gray-500 dark:text-gray-400">{copy.statsDownloads}</div>
@@ -94,15 +102,58 @@ const appsPath = getLocalePath("/apps", locale);
 			</div>
 		</div>
 	</div>
+
+	{
+		shelfApps.length > 0 && (
+			<div class="flex min-w-0 flex-[1_1_420px] justify-center">
+				<div class="shelf grid grid-cols-3 rounded-[28px] bg-gray-100 sm:rounded-[36px] dark:bg-gray-900">
+					{shelfApps.map((app, i) => (
+						<a
+							class="shelf-float flex flex-col items-center gap-2.5 text-center text-gray-900 no-underline dark:text-white"
+							href={appPath(app)}
+							style={`margin-top: ${offsets[i]}; animation-delay: ${i * 0.7}s`}
+						>
+							{app.data.icon ? (
+								<img
+									alt=""
+									class="shelf-icon object-cover"
+									decoding="async"
+									height="112"
+									loading="eager"
+									src={app.data.icon}
+									width="112"
+								/>
+							) : (
+								<span class="shelf-icon bg-[#0B1C2D] dark:bg-gray-800" />
+							)}
+							<span class="text-[13px] font-semibold">{shortAppName(app.data.title)}</span>
+						</a>
+					))}
+					{moreCount > 0 && (
+						<a
+							class="shelf-float flex flex-col items-center gap-2.5 text-center text-gray-900 no-underline dark:text-white"
+							href={appsPath}
+							style={`margin-top: ${offsets[5]}; animation-delay: 3.5s`}
+						>
+							<span class="shelf-icon shelf-more bg-[#0B1C2D] text-white dark:bg-gray-800">
+								+{moreCount}
+							</span>
+							<span class="text-[13px] font-semibold">{copy.allApps}</span>
+						</a>
+					)}
+				</div>
+			</div>
+		)
+	}
 </div>
 
 <style>
 	.hero-title {
 		font-family: var(--font-display);
 		font-weight: 800;
-		font-size: clamp(46px, 7.4vw, 92px);
-		line-height: 0.95;
-		letter-spacing: -0.035em;
+		font-size: clamp(44px, 6vw, 76px);
+		line-height: 0.98;
+		letter-spacing: -0.03em;
 	}
 	.hero-stat {
 		font-family: var(--font-display);
@@ -111,22 +162,60 @@ const appsPath = getLocalePath("/apps", locale);
 		letter-spacing: -0.02em;
 		line-height: 1.15;
 	}
-	/* A faint wash of FusionCore blue behind the headline */
-	.hero-glow {
-		pointer-events: none;
-		position: absolute;
-		top: 0;
-		left: 50%;
-		width: min(980px, 100%);
-		height: 520px;
-		transform: translateX(-50%);
-		background: radial-gradient(closest-side, rgba(0, 119, 182, 0.11), transparent);
+	.shelf {
+		gap: 12px;
+		padding: 18px;
 	}
-	:global(.dark) .hero-glow {
-		background: radial-gradient(closest-side, rgba(46, 207, 255, 0.09), transparent);
+	.shelf-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 84px;
+		height: 84px;
+		border-radius: 20px;
+		box-shadow: 0 14px 30px -16px rgba(11, 28, 45, 0.5);
+	}
+	.shelf-more {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 26px;
+		letter-spacing: -0.02em;
+	}
+	@media (min-width: 640px) {
+		.shelf {
+			gap: 22px;
+			padding: 36px;
+		}
+		.shelf-icon {
+			width: 112px;
+			height: 112px;
+			border-radius: 26px;
+		}
+		.shelf-more {
+			font-size: 34px;
+		}
+	}
+	/* From 768px the header shows the full nav, so the shelf sits beside the
+	   text there too; it stays compact until the column is wide enough. */
+	@media (min-width: 768px) and (max-width: 1279.98px) {
+		.shelf {
+			gap: 16px;
+			padding: 26px;
+		}
+		.shelf-icon {
+			width: 88px;
+			height: 88px;
+			border-radius: 21px;
+		}
+		.shelf-more {
+			font-size: 28px;
+		}
 	}
 	.hero-rise {
 		animation: homeRise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+	.shelf-float {
+		animation: homeFloat 6s ease-in-out infinite;
 	}
 	@keyframes homeRise {
 		from {
@@ -138,8 +227,18 @@ const appsPath = getLocalePath("/apps", locale);
 			transform: none;
 		}
 	}
+	@keyframes homeFloat {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(-10px);
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
-		.hero-rise {
+		.hero-rise,
+		.shelf-float {
 			animation: none;
 		}
 	}
