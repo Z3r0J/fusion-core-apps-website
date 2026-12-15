@@ -1,7 +1,7 @@
 ---
 title: "CartWise: Lista de Compras Compartida"
 tagline: "Lista de compras con calculadora de precios en tiempo real, entrada por voz y compartir instantáneo."
-description: "CartWise: lista de compras compartida con calculadora de precios en tiempo real, voz, listas con IA y envío por WhatsApp. Más de 100 descargas en Google Play."
+description: "CartWise: lista de compras compartida con calculadora de precios en tiempo real, voz, listas con IA y envío por WhatsApp. Más de 500 descargas en Google Play."
 icon: "/images/apps/cartwise-grocery-shopping-list/icon.png"
 playUrl: "https://play.google.com/store/apps/details?id=com.fusionapps.cartwise"
 category: "Shopping"
@@ -11,7 +11,7 @@ price: "Free"
 version: "2.0.5"
 lastUpdated: "2026-08-18"
 screenshots: ["/images/screenshots/cartwise-home.jpg", "/images/screenshots/cartwise-list.jpg", "/images/screenshots/cartwise-create.jpg", "/images/screenshots/cartwise-voice.jpg", "/images/screenshots/cartwise-ai.jpg", "/images/screenshots/cartwise-analytics.jpg"]
-downloads: "100+"
+downloads: "500+"
 ---
 ## Descripción
 **CartWise: Lista de Compras Compartida** es una app inteligente de compras con una **calculadora de precios integrada** que suma el total del carrito en tiempo real mientras compras. Sabes cuánto vas a gastar antes de llegar a la caja. Agrega ítems con **reconocimiento de voz**, deja que CartWise los organice automáticamente por categoría y comparte tu lista por WhatsApp al instante — sin necesidad de cuenta. Controlá tu presupuesto con análisis visuales de gastos.
