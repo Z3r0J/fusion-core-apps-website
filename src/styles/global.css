@@ -2562,7 +2562,7 @@ html.dark select option {
 	color: var(--color-brand-400);
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 899.98px) {
 	.shell-header__bar {
 		padding: 14px 20px;
 	}
@@ -2574,13 +2574,13 @@ html.dark select option {
 		display: inline-flex;
 	}
 }
-@media (min-width: 768px) {
+@media (min-width: 900px) {
 	.shell-sheet,
 	.shell-sheet.is-open {
 		display: none;
 	}
 }
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 900px) and (max-width: 1099.98px) {
 	.shell-nav__list {
 		gap: 18px;
 		font-size: 14px;
