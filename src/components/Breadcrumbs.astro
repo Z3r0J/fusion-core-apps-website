@@ -20,27 +20,20 @@ const structuredData = {
 };
 ---
 
-<nav aria-label="Breadcrumb" class="mb-6">
-	<ol class="flex flex-wrap items-center gap-1 text-sm">
+<nav aria-label="Breadcrumb" class="crumbs">
+	<ol>
 		{
 			items.map((item, index) => {
 				const isLast = index === items.length - 1;
 				return (
-					<li class="flex items-center gap-1">
-						{index > 0 && (
-							<span class="text-gray-400 dark:text-gray-500" aria-hidden="true">
-								/
-							</span>
-						)}
+					<li>
+						{index > 0 && <span aria-hidden="true">/</span>}
 						{isLast ? (
-							<span class="font-medium text-gray-900 dark:text-white">{item.label}</span>
-						) : (
-							<a
-								href={item.href}
-								class="text-gray-500 transition-colors hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-							>
+							<span aria-current="page" class="crumbs__current">
 								{item.label}
-							</a>
+							</span>
+						) : (
+							<a href={item.href}>{item.label}</a>
 						)}
 					</li>
 				);
@@ -55,3 +48,52 @@ const structuredData = {
 	set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
 	type="application/ld+json"
 ></script>
+
+<style>
+	.crumbs {
+		margin-bottom: 28px;
+		font-size: 14px;
+		color: #56697d;
+	}
+	:global(.dark) .crumbs {
+		color: #8aa6c2;
+	}
+	.crumbs ol {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 6px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.crumbs li {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+	}
+	.crumbs a {
+		color: inherit;
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+	.crumbs a:hover {
+		color: #0b1c2d;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	:global(.dark) .crumbs a:hover {
+		color: #eaf1f7;
+	}
+	.crumbs__current {
+		max-width: 32ch;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: #44566a;
+	}
+	:global(.dark) .crumbs__current {
+		color: #b9ccdf;
+	}
+</style>
