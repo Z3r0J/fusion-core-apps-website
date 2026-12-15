@@ -25,6 +25,8 @@ const canonical = new URL(`/blog/${postSlug}`, Astro.site).href;
 // to the site default. Declare the matching pixel size — BaseLayout defaults to
 // 1536x1024 (og-default.png), which would misreport a 1200x630 card.
 const ogImage = post.data.ogImage || post.data.image || "/og-default.png";
+// In-page cover: the real hero image, or the branded OG card when a post has none.
+const heroImage = post.data.image || post.data.ogImage;
 const ogImageWidth = post.data.ogImage ? 1200 : 1536;
 const ogImageHeight = post.data.ogImage ? 630 : 1024;
 
@@ -127,12 +129,12 @@ for (const sibling of siblings) {
 
 		{/* ── Cover image ── */}
 		{
-			post.data.image && (
-				<div class="blog-article-cover">
+			heroImage && (
+				<div class:list={["blog-article-cover", { "blog-article-cover--og": !post.data.image }]}>
 					<img
 						alt={post.data.title}
 						loading="eager"
-						src={post.data.image}
+						src={heroImage}
 					/>
 				</div>
 			)

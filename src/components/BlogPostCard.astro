@@ -32,7 +32,7 @@ const delay = `${index * 75}ms`;
 				{/* ── Image side ── */}
 				<div class="blog-card__image" style="min-height:260px;">
 					{cardImage ? (
-						<img alt={post.data.title} loading="eager" src={cardImage} />
+						<img alt={post.data.title} loading="eager" src={cardImage} style={post.data.ogImage ? "object-fit:contain" : undefined} />
 					) : (
 						<div class="blog-card__image-placeholder">
 							<svg
@@ -88,7 +88,7 @@ const delay = `${index * 75}ms`;
 		<article class="blog-card flex flex-col" style={`animation-delay:${delay}`}>
 			<a class="flex flex-col flex-1" href={href}>
 				{/* ── Image stage ── */}
-				<div class="blog-card__image" style="height:188px;flex-shrink:0;">
+				<div class="blog-card__image" style="aspect-ratio:1200/630;flex-shrink:0;">
 					{cardImage ? (
 						<img alt={post.data.title} loading="lazy" src={cardImage} />
 					) : (
