@@ -29,7 +29,7 @@ const canonical = new URL(`/${locale}/blog`, Astro.site).href;
 	<header class="blog-index-header">
 		<p class="blog-index-header__eyebrow">{t("blog.journal")}</p>
 		<div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-			<h1 style="font-family:var(--font-display);font-size:clamp(2.4rem,6vw,3.75rem);font-weight:900;letter-spacing:-0.045em;line-height:1;color:var(--color-gray-900);" class="dark:!text-white">
+			<h1 style="font-family:var(--font-display);font-size:clamp(2.4rem,6vw,3.75rem);font-weight:900;letter-spacing: -0.03em;line-height:1;color:var(--color-gray-900);" class="dark:!text-white">
 				{t("blog.title")}
 			</h1>
 			<p style="font-size:15px;color:var(--color-gray-500);max-width:380px;" class="dark:!text-[rgba(255,255,255,0.38)] sm:text-right">
@@ -61,7 +61,7 @@ const canonical = new URL(`/${locale}/blog`, Astro.site).href;
 					<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
 				</svg>
 			</div>
-			<h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;" class="mb-2 text-gray-900 dark:text-white">
+			<h2 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;letter-spacing: -0.02em;" class="mb-2 text-gray-900 dark:text-white">
 				{t("blog.noPosts")}
 			</h2>
 			<p style="font-size:15px;" class="text-gray-500 dark:text-[rgba(255,255,255,0.38)]">
