@@ -2101,6 +2101,40 @@ html.dark select option {
 		box-shadow: 0 24px 64px rgba(0,0,0,0.65), 0 6px 20px rgba(0,0,0,0.45);
 	}
 
+	/* Redesign card (canvas v1): border + lift, shadow only on hover */
+	.app-card-v2 {
+		box-shadow: 0 1px 2px rgba(11,28,45,0.04);
+		transition: box-shadow 0.35s ease, transform 0.35s ease;
+	}
+	.app-card-v2:hover {
+		box-shadow: 0 24px 50px -24px rgba(11,28,45,0.35);
+	}
+	.dark .app-card-v2:hover {
+		box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+	}
+	@keyframes fcFade {
+		from { opacity: 0; }
+	}
+	@keyframes fcPop {
+		from { opacity: 0; transform: translateY(16px) scale(0.97); }
+	}
+	.download-modal.flex,
+	.fc-modal-backdrop {
+		animation: fcFade 0.2s ease-out;
+	}
+	.download-modal.flex .fc-dialog,
+	.fc-dialog--open {
+		animation: fcPop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.download-modal.flex,
+		.fc-modal-backdrop,
+		.download-modal.flex .fc-dialog,
+		.fc-dialog--open {
+			animation: none;
+		}
+	}
+
 	/* Shimmer sweep across the stage on card hover */
 	/* CTA button variants */
 	.app-store-card__btn {

@@ -87,7 +87,9 @@
     "expirooDeck": "Acompanhe datas de validade e seu inventário doméstico — funciona offline e sem conta. Grátis no Google Play.",
     "expirooSecondary": "Saiba mais sobre o Expiroo",
     "expirooCtaAria": "Baixe o Expiroo no Google Play — abre em uma nova aba",
-    "expirooSecondaryAria": "Saiba mais sobre o Expiroo"
+    "expirooSecondaryAria": "Saiba mais sobre o Expiroo",
+    "allApps": "Todos os aplicativos",
+    "goAllApps": "Ir para todos os aplicativos"
   },
   "apps": {
     "overline": "Google Play · Desenvolvedor Verificado",
@@ -129,7 +131,14 @@
     "featuredBadge": "✦ Destaque",
     "choosePlatform": "Escolha sua plataforma para baixar",
     "downloadForAndroid": "Baixar para Android",
-    "close": "Fechar"
+    "close": "Fechar",
+    "getItFree": "Baixar grátis",
+    "detailsLink": "Detalhes",
+    "freeToDownload": "Grátis para baixar",
+    "forAndroid": "Para celulares e tablets Android",
+    "desktopTip": "Está no computador? Abra no Google Play, toque em Instalar e escolha seu celular.",
+    "seeAllDetails": "Ver todos os detalhes",
+    "getItOn": "DISPONÍVEL NO"
   },
   "blog": {
     "journal": "O Blog da FusionCore",

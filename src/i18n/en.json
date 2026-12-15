@@ -87,7 +87,9 @@
     "expirooDeck": "Track expiry dates and your home inventory — works offline, no account needed. Free on Google Play.",
     "expirooSecondary": "Learn more about Expiroo",
     "expirooCtaAria": "Get Expiroo on Google Play — opens in a new tab",
-    "expirooSecondaryAria": "Learn more about Expiroo"
+    "expirooSecondaryAria": "Learn more about Expiroo",
+    "allApps": "All applications",
+    "goAllApps": "Go to all applications"
   },
   "apps": {
     "overline": "Google Play · Verified Developer",
@@ -129,7 +131,14 @@
     "featuredBadge": "✦ Featured",
     "choosePlatform": "Choose your platform to download",
     "downloadForAndroid": "Download for Android",
-    "close": "Close"
+    "close": "Close",
+    "getItFree": "Get it free",
+    "detailsLink": "Details",
+    "freeToDownload": "Free to download",
+    "forAndroid": "For Android phones and tablets",
+    "desktopTip": "On a computer? Open it on Google Play, tap Install and pick your phone.",
+    "seeAllDetails": "See all details",
+    "getItOn": "GET IT ON"
   },
   "blog": {
     "journal": "The FusionCore Journal",

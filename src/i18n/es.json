@@ -87,7 +87,9 @@
     "expirooDeck": "Controla fechas de caducidad y tu inventario del hogar — funciona sin conexión y sin cuenta. Gratis en Google Play.",
     "expirooSecondary": "Ver más sobre Expiroo",
     "expirooCtaAria": "Descarga Expiroo en Google Play — se abre en una pestaña nueva",
-    "expirooSecondaryAria": "Ver más sobre Expiroo"
+    "expirooSecondaryAria": "Ver más sobre Expiroo",
+    "allApps": "Todas las aplicaciones",
+    "goAllApps": "Ir a todas las aplicaciones"
   },
   "apps": {
     "overline": "Google Play · Desarrollador Verificado",
@@ -129,7 +131,14 @@
     "featuredBadge": "✦ Destacada",
     "choosePlatform": "Elige tu plataforma para descargar",
     "downloadForAndroid": "Descargar para Android",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "getItFree": "Obtener gratis",
+    "detailsLink": "Detalles",
+    "freeToDownload": "Gratis para descargar",
+    "forAndroid": "Para teléfonos y tabletas Android",
+    "desktopTip": "¿Estás en una computadora? Ábrela en Google Play, toca Instalar y elige tu teléfono.",
+    "seeAllDetails": "Ver todos los detalles",
+    "getItOn": "DISPONIBLE EN"
   },
   "blog": {
     "journal": "El Blog de FusionCore",

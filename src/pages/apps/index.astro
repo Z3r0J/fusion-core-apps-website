@@ -13,6 +13,7 @@ const apps = entries.map(({ slug, data }) => ({
 	description: data.description,
 	category: data.category,
 	icon: data.icon,
+	screenshot: data.screenshots[0],
 	playUrl: data.playUrl,
 	price: data.price ?? "Free",
 	tags: data.tags ?? [],
