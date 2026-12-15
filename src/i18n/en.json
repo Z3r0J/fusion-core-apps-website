@@ -89,7 +89,11 @@
     "expirooCtaAria": "Get Expiroo on Google Play — opens in a new tab",
     "expirooSecondaryAria": "Learn more about Expiroo",
     "allApps": "All applications",
-    "goAllApps": "Go to all applications"
+    "goAllApps": "Go to all applications",
+    "chipAll": "All",
+    "chipFaith": "Faith",
+    "chipEveryday": "Everyday tools",
+    "chipsAria": "Filter apps by category"
   },
   "apps": {
     "overline": "Google Play · Verified Developer",
@@ -99,7 +103,22 @@
     "downloads": "Downloads",
     "free": "Free",
     "always": "Always",
-    "viewAll": "View all apps"
+    "viewAll": "View all apps",
+    "all": "All",
+    "shown": "{n} apps",
+    "listLabel": "Apps",
+    "searchLabel": "Search apps",
+    "searchPlaceholder": "Search by name or what it does",
+    "categoryLabel": "Category",
+    "layoutLabel": "Layout",
+    "gridView": "Grid view",
+    "listView": "List view",
+    "noMatch": "No app matches that search",
+    "noMatchBody": "Try another word, or see every app.",
+    "clearSearch": "Clear the search",
+    "compareTitle": "Weighing us against another app?",
+    "compareBody": "Side-by-side comparisons that say where the other app wins too.",
+    "compareLink": "See the comparisons"
   },
   "legal": {
     "privacyDescription": "Privacy policy for FusionCore Apps — how we collect, use, and protect your information in our Android apps.",
@@ -138,7 +157,8 @@
     "forAndroid": "For Android phones and tablets",
     "desktopTip": "On a computer? Open it on Google Play, tap Install and pick your phone.",
     "seeAllDetails": "See all details",
-    "getItOn": "GET IT ON"
+    "getItOn": "GET IT ON",
+    "free": "Free"
   },
   "blog": {
     "journal": "The FusionCore Journal",
@@ -151,7 +171,8 @@
     "featured": "Featured",
     "backToBlog": "Back to Blog",
     "relatedPosts": "Related articles",
-    "updated": "Updated"
+    "updated": "Updated",
+    "inThisPost": "In this post"
   },
   "breadcrumbs": {
     "home": "Home",

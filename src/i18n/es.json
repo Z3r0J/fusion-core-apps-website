@@ -89,7 +89,11 @@
     "expirooCtaAria": "Descarga Expiroo en Google Play — se abre en una pestaña nueva",
     "expirooSecondaryAria": "Ver más sobre Expiroo",
     "allApps": "Todas las aplicaciones",
-    "goAllApps": "Ir a todas las aplicaciones"
+    "goAllApps": "Ir a todas las aplicaciones",
+    "chipAll": "Todas",
+    "chipFaith": "Fe",
+    "chipEveryday": "Herramientas del día a día",
+    "chipsAria": "Filtrar apps por categoría"
   },
   "apps": {
     "overline": "Google Play · Desarrollador Verificado",
@@ -99,7 +103,22 @@
     "downloads": "Descargas",
     "free": "Gratis",
     "always": "Siempre",
-    "viewAll": "Ver todas las apps"
+    "viewAll": "Ver todas las apps",
+    "all": "Todas",
+    "shown": "{n} apps",
+    "listLabel": "Apps",
+    "searchLabel": "Buscar apps",
+    "searchPlaceholder": "Busca por nombre o por lo que hace",
+    "categoryLabel": "Categoría",
+    "layoutLabel": "Vista",
+    "gridView": "Vista de cuadrícula",
+    "listView": "Vista de lista",
+    "noMatch": "Ninguna app coincide con esa búsqueda",
+    "noMatchBody": "Prueba otra palabra o mira todas las apps.",
+    "clearSearch": "Borrar la búsqueda",
+    "compareTitle": "¿Nos comparas con otra app?",
+    "compareBody": "Comparaciones lado a lado que también dicen dónde gana la otra app.",
+    "compareLink": "Ver las comparaciones"
   },
   "legal": {
     "privacyDescription": "Política de privacidad de FusionCore Apps — cómo recopilamos, usamos y protegemos tu información en nuestras apps Android.",
@@ -138,7 +157,8 @@
     "forAndroid": "Para teléfonos y tabletas Android",
     "desktopTip": "¿Estás en una computadora? Ábrela en Google Play, toca Instalar y elige tu teléfono.",
     "seeAllDetails": "Ver todos los detalles",
-    "getItOn": "DISPONIBLE EN"
+    "getItOn": "DISPONIBLE EN",
+    "free": "Gratis"
   },
   "blog": {
     "journal": "El Blog de FusionCore",
@@ -151,7 +171,8 @@
     "featured": "Destacado",
     "backToBlog": "Volver al Blog",
     "relatedPosts": "Artículos relacionados",
-    "updated": "Actualizado"
+    "updated": "Actualizado",
+    "inThisPost": "En este artículo"
   },
   "breadcrumbs": {
     "home": "Inicio",
