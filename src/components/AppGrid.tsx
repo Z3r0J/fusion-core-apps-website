@@ -1,6 +1,7 @@
-import { Filter, Grid, List, Search, Star } from "lucide-react";
+import { Grid, List, Search } from "lucide-react";
 import React, { useMemo, useState } from "react";
 import { useTranslations, type Locale } from "@/i18n/utils";
+import { cn } from "@/lib/utils";
 import { getAppTheme } from "@/lib/appTheme";
 
 export type App = {
@@ -37,16 +38,6 @@ function useDebounced<T>(value: T, delay = 180) {
 	}, [value, delay]);
 	return v;
 }
-
-// Category-to-accent-stage mapping
-const CATEGORY_ACCENTS: Record<string, { bg: string; glow: string }> = {
-	"Books & Reference": { bg: "#241452", glow: "rgba(139,92,246,0.60)" },
-	"Shopping": { bg: "#3a1d08", glow: "rgba(251,146,60,0.60)" },
-	"Productivity": { bg: "#08293d", glow: "rgba(46,207,255,0.60)" },
-	"Utilities": { bg: "#08293d", glow: "rgba(46,207,255,0.60)" },
-	"Food & Drink": { bg: "#0b2a14", glow: "rgba(74,222,128,0.60)" },
-};
-const DEFAULT_ACCENT = { bg: "#0e2a42", glow: "rgba(46,207,255,0.45)" };
 
 // Colored Google Play mark
 const PlayMark = ({ className = "h-7 w-7" }: { className?: string }) => (
@@ -213,34 +204,11 @@ function DownloadModal({
 }
 
 // Inline Google Play icon
-const GPIcon = () => (
-	<svg className="h-3.5 w-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-		<path
-			d="M3 20.5V3.5C3 2.91 3.34 2.39 3.84 2.15L13.69 12L3.84 21.85C3.34 21.6 3 21.09 3 20.5Z"
-			opacity="0.8"
-		/>
-		<path d="M16.81 15.12L6.05 21.34L14.54 12.85L16.81 15.12Z" opacity="0.65" />
-		<path d="M20.16 10.81C20.5 11.08 20.75 11.5 20.75 12C20.75 12.5 20.53 12.9 20.18 13.18L17.89 14.5L15.39 12L17.89 9.5L20.16 10.81Z" />
-		<path d="M6.05 2.66L16.81 8.88L14.54 11.15L6.05 2.66Z" opacity="0.65" />
-	</svg>
-);
-
-// Beta checkmark icon
-const BetaIcon = () => (
-	<svg
-		className="h-3.5 w-3.5 flex-shrink-0"
-		fill="none"
-		stroke="currentColor"
-		viewBox="0 0 24 24"
-		strokeWidth={2.5}
-	>
-		<path
-			strokeLinecap="round"
-			strokeLinejoin="round"
-			d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-		/>
-	</svg>
-);
+/** Translated label, or the English fallback while a key is not in the locale files yet. */
+function label(t: ReturnType<typeof useTranslations>, key: string, fallback: string) {
+	const value = t(key);
+	return value && value !== key ? value : fallback;
+}
 
 const AppCard = React.memo(function AppCard({
 	app,
@@ -254,12 +222,10 @@ const AppCard = React.memo(function AppCard({
 	t: ReturnType<typeof useTranslations>;
 }) {
 	const [showModal, setShowModal] = React.useState(false);
-	const rating = app.rating ?? null;
-	const isTopRated = rating !== null && rating >= 4.5;
 	const isBeta = app.beta ?? false;
 	const betaUrl = app.betaGroupUrl ?? app.playUrl;
-	const accent = CATEGORY_ACCENTS[app.category] ?? DEFAULT_ACCENT;
 	const appHref = locale === "en" ? `/apps/${app.slug}` : `/${locale}/apps/${app.slug}`;
+	const theme = getAppTheme(app.slug);
 
 	const handleDownloadClick = (e: React.MouseEvent) => {
 		e.preventDefault();
@@ -282,134 +248,86 @@ const AppCard = React.memo(function AppCard({
 		};
 	}, [showModal]);
 
-	// ── Star row helper ──
-	const full = rating !== null ? Math.floor(rating) : 0;
-	const hasHalf = rating !== null && rating - full >= 0.5;
-	const stars = Array.from({ length: 5 }).map((_, i) => (
-		<Star
-			key={i}
-			className={`h-3 w-3 ${i < full ? "fill-current text-yellow-400" : i === full && hasHalf ? "fill-current text-yellow-300" : "text-gray-200 dark:text-gray-700"}`}
-			aria-hidden="true"
-		/>
-	));
+	const detailsButton = (
+		<a
+			href={appHref}
+			className="inline-flex min-h-[44px] items-center rounded-xl border border-gray-300 px-3.5 text-sm font-semibold text-gray-900 transition-colors hover:border-gray-400 hover:bg-gray-50 dark:border-white/20 dark:text-white dark:hover:bg-white/10"
+		>
+			{t("app.detailsLink")}
+		</a>
+	);
 
-	// ── List mode ──
+	const getButton = isBeta ? (
+		<a
+			href={betaUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+			className="inline-flex min-h-[44px] items-center rounded-xl px-[18px] text-sm font-bold text-white transition-[filter] hover:brightness-110"
+			style={{ background: "var(--color-accent-700)" }}
+		>
+			{t("app.joinBeta")}
+		</a>
+	) : (
+		<button
+			type="button"
+			onClick={handleDownloadClick}
+			aria-haspopup="dialog"
+			className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl px-[18px] text-sm font-bold text-white transition-[filter] hover:brightness-110"
+			style={{ background: theme.ink }}
+		>
+			{t("app.getItFree")}
+		</button>
+	);
+
+	// ── List mode: one row per app inside a shared panel ──
 	if (mode === "list") {
 		return (
 			<>
 				<article
-					className="app-store-card group transition-transform duration-300 hover:-translate-y-0.5"
+					className="flex flex-wrap items-center gap-x-[18px] gap-y-3 border-b border-gray-200 px-[22px] py-[18px] last:border-b-0 dark:border-white/10"
 					aria-labelledby={`app-${app.slug}`}
 				>
-					<div className="app-store-card__inner overflow-hidden rounded-[18px] bg-white dark:bg-gray-900">
-						<div className="flex items-stretch">
-							{/* Left accent thumbnail */}
-							<a
-								href={appHref}
-								className="app-store-card__stage relative flex w-[88px] flex-shrink-0 items-center justify-center overflow-hidden select-none"
-								style={{ background: accent.bg }}
-								tabIndex={-1}
-								aria-hidden="true"
-							>
-								{app.icon ? (
-									<img
-										src={app.icon}
-										alt={`${app.title} icon`}
-										className="relative h-12 w-12 rounded-[14px] shadow-[0_6px_20px_rgba(0,0,0,0.45)] ring-1 ring-white/15 transition-transform duration-400 group-hover:scale-110"
-									/>
-								) : (
-									<div className="relative h-12 w-12 rounded-[14px] bg-white/20 shadow-[0_6px_20px_rgba(0,0,0,0.4)]" />
-								)}
-							</a>
-
-							{/* Right content */}
-							<a
-								href={appHref}
+					{app.icon ? (
+						<img
+							src={app.icon}
+							alt={`${app.title} icon`}
+							width={56}
+							height={56}
+							loading="lazy"
+							className="h-14 w-14 shrink-0 rounded-[15px]"
+						/>
+					) : (
+						<div className="h-14 w-14 shrink-0 rounded-[15px] bg-gray-200 dark:bg-gray-700" />
+					)}
+					<div className="min-w-0 flex-[1_1_280px]">
+						<div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+							<h3
 								id={`app-${app.slug}`}
-								className="flex min-w-0 flex-1 flex-col justify-center px-4 py-4"
+								className="text-[19px] font-bold text-gray-900 dark:text-white"
+								style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.012em" }}
 							>
-								<div className="flex min-w-0 items-center gap-2">
-									<h3
-										className="group-hover:text-brand-600 dark:group-hover:text-brand-400 truncate font-bold text-gray-900 transition-colors dark:text-white"
-										style={{
-											fontFamily: "var(--font-display)",
-											fontSize: 14,
-											letterSpacing: "-0.02em",
-										}}
-									>
-										{app.title}
-									</h3>
-									{isBeta && (
-										<span
-											className="inline-flex flex-shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-white"
-											style={{ background: "rgba(234,88,12,0.92)" }}
-										>
-											Beta
-										</span>
-									)}
-									{!isBeta && isTopRated && (
-										<span
-											className="inline-flex flex-shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-yellow-500"
-											style={{
-												background: "rgba(251,191,36,0.12)",
-												border: "1px solid rgba(251,191,36,0.2)",
-											}}
-										>
-											★ Top
-										</span>
-									)}
-								</div>
-								<span className="text-brand-700 dark:text-brand-400 mt-0.5 text-[11px] font-medium">
-									{app.category}
+								<a href={appHref} className="hover:text-brand-700 dark:hover:text-brand-400 transition-colors">
+									{app.title}
+								</a>
+							</h3>
+							<span className="text-xs font-semibold text-gray-500 dark:text-gray-400">{app.category}</span>
+							{isBeta && (
+								<span
+									className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
+									style={{ background: "var(--color-accent-700)" }}
+								>
+									Beta
 								</span>
-								<p className="mt-1 line-clamp-1 text-sm leading-snug text-gray-500 dark:text-gray-400">
-									{app.tagline}
-								</p>
-								{(rating !== null || app.downloadsLabel) && (
-									<div className="mt-2 flex items-center gap-2">
-										{rating !== null && (
-											<>
-												<div className="flex items-center gap-0.5">{stars}</div>
-												<span className="text-[11px] font-semibold text-gray-400 dark:text-gray-500">
-													{rating}
-												</span>
-											</>
-										)}
-										{app.downloadsLabel && (
-											<span className="text-[11px] text-gray-400 dark:text-gray-500">
-												{rating !== null && "· "}
-												{app.downloadsLabel}
-											</span>
-										)}
-									</div>
-								)}
-							</a>
-
-							{/* Right CTA */}
-							<div className="flex flex-shrink-0 items-center pr-4">
-								{isBeta ? (
-									<a
-										href={betaUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="app-store-card__btn app-store-card__btn--beta flex items-center gap-1.5 rounded-[10px] px-3.5 py-2 text-[12px] font-semibold whitespace-nowrap text-white"
-										aria-label={`Join beta for ${app.title}`}
-									>
-										<BetaIcon />
-										{t("app.joinBeta")}
-									</a>
-								) : (
-									<button
-										onClick={handleDownloadClick}
-										className="app-store-card__btn app-store-card__btn--play flex items-center gap-1.5 rounded-[10px] px-3.5 py-2 text-[12px] font-semibold whitespace-nowrap text-white"
-										aria-label={`Download ${app.title}`}
-									>
-										<GPIcon />
-										{t("app.getOnGooglePlay")}
-									</button>
-								)}
-							</div>
+							)}
 						</div>
+						<p className="mt-1 text-[15px] leading-snug text-gray-600 dark:text-gray-400">{app.tagline}</p>
+					</div>
+					<span className="min-w-[110px] text-[13px] font-semibold text-gray-600 dark:text-gray-400">
+						{appMeta(app)}
+					</span>
+					<div className="flex gap-2">
+						{detailsButton}
+						{getButton}
 					</div>
 				</article>
 				{showModal && <DownloadModal app={app} appHref={appHref} onClose={closeModal} t={t} />}
@@ -417,18 +335,16 @@ const AppCard = React.memo(function AppCard({
 		);
 	}
 
-	// ── Grid mode (redesign card) ──
-	const theme = getAppTheme(app.slug);
+	// ── Grid mode: app-colored stage, tilted first screen, icon overlapping below ──
 	return (
 		<>
 			<article
-				className="app-store-card app-card-v2 group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-gray-200 bg-white text-gray-900 transition-transform duration-300 hover:-translate-y-1.5 dark:border-white/10 dark:bg-gray-900 dark:text-white"
+				className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-gray-200 bg-white text-gray-900 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(11,28,45,0.45)] dark:border-white/10 dark:bg-gray-900 dark:text-white"
 				aria-labelledby={`app-${app.slug}`}
 			>
-				{/* Stage: app color + first screenshot */}
 				<a
 					href={appHref}
-					className="relative flex h-[230px] justify-center overflow-hidden select-none"
+					className="relative block h-[150px] overflow-hidden select-none"
 					style={{ background: theme.tint }}
 					tabIndex={-1}
 					aria-hidden="true"
@@ -437,20 +353,11 @@ const AppCard = React.memo(function AppCard({
 						<img
 							src={app.screenshot}
 							alt=""
-							width={178}
-							height={380}
+							width={120}
+							height={256}
 							loading="lazy"
 							decoding="async"
-							className="absolute top-9 h-[380px] w-[178px] rounded-[22px] object-cover object-top shadow-[0_20px_40px_-14px_rgba(0,0,0,0.5)] transition-transform duration-500 group-hover:-translate-y-2"
-						/>
-					) : app.icon ? (
-						<img
-							src={app.icon}
-							alt=""
-							width={96}
-							height={96}
-							loading="lazy"
-							className="absolute top-1/2 left-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-[22px] shadow-[0_10px_36px_rgba(0,0,0,0.5)]"
+							className="absolute top-[26px] right-[22px] h-[256px] w-[120px] rotate-6 rounded-2xl object-cover object-top shadow-[0_16px_30px_-12px_rgba(0,0,0,0.5)] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:rotate-3"
 						/>
 					) : null}
 					{isBeta && (
@@ -463,66 +370,38 @@ const AppCard = React.memo(function AppCard({
 					)}
 				</a>
 
-				{/* Body — the icon sits outside the stage so it is never clipped */}
-				<div className="relative flex flex-1 flex-col px-6 pb-6">
-					{app.icon ? (
-						<img
-							src={app.icon}
-							alt={`${app.title} icon`}
-							width={64}
-							height={64}
-							loading="lazy"
-							className="relative z-[1] -mt-8 h-16 w-16 rounded-[17px] border-[3px] border-white shadow-[0_8px_18px_-10px_rgba(11,28,45,0.5)] dark:border-gray-900"
-						/>
-					) : (
-						<div className="relative z-[1] -mt-8 h-16 w-16 rounded-[17px] border-[3px] border-white bg-gray-200 dark:border-gray-900 dark:bg-gray-700" />
-					)}
-					<div className="mt-3.5 flex items-baseline justify-between gap-3">
-						<h3
-							id={`app-${app.slug}`}
-							className="min-w-0 truncate text-[20px] font-bold"
-							style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.012em" }}
-						>
-							<a href={appHref} className="hover:text-brand-700 dark:hover:text-brand-400 transition-colors">
-								{app.title}
-							</a>
-						</h3>
-						<span className="shrink-0 text-xs font-semibold whitespace-nowrap text-gray-500 dark:text-gray-400">
-							{appMeta(app)}
-						</span>
-					</div>
-					<p className="mt-2 line-clamp-3 text-[15px] leading-normal text-gray-600 dark:text-gray-400">
-						{app.tagline}
-					</p>
+				{/* The icon sits outside the stage so it is never clipped */}
+				{app.icon ? (
+					<img
+						src={app.icon}
+						alt={`${app.title} icon`}
+						width={72}
+						height={72}
+						loading="lazy"
+						className="relative z-[1] -mt-9 ml-[22px] block h-[72px] w-[72px] rounded-[19px] border-[3px] border-white bg-white shadow-[0_8px_18px_-10px_rgba(11,28,45,0.5)] dark:border-gray-900 dark:bg-gray-900"
+					/>
+				) : (
+					<div className="relative z-[1] -mt-9 ml-[22px] h-[72px] w-[72px] rounded-[19px] border-[3px] border-white bg-gray-200 dark:border-gray-900 dark:bg-gray-700" />
+				)}
 
-					<div className="mt-auto flex flex-wrap items-center gap-2.5 pt-5">
-						{isBeta ? (
-							<a
-								href={betaUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="inline-flex min-h-[44px] items-center rounded-xl px-[18px] text-sm font-bold text-white shadow-[0_8px_18px_-12px_rgba(11,28,45,0.6)] transition-[filter] hover:brightness-110"
-								style={{ background: "var(--color-accent-700)" }}
-							>
-								{t("app.joinBeta")}
-							</a>
-						) : (
-							<button
-								type="button"
-								onClick={handleDownloadClick}
-								aria-haspopup="dialog"
-								className="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl px-[18px] text-sm font-bold text-white shadow-[0_8px_18px_-12px_rgba(11,28,45,0.6)] transition-[filter] hover:brightness-110"
-								style={{ background: theme.ink }}
-							>
-								{t("app.getItFree")}
-							</button>
-						)}
-						<a
-							href={appHref}
-							className="inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-white/10"
-						>
-							{t("app.detailsLink")}
+				<div className="flex flex-1 flex-col gap-2 px-[22px] pt-3 pb-[22px]">
+					<span className="text-xs font-semibold text-gray-500 dark:text-gray-400">{app.category}</span>
+					<h3
+						id={`app-${app.slug}`}
+						className="text-[22px] leading-tight font-bold"
+						style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.012em" }}
+					>
+						<a href={appHref} className="hover:text-brand-700 dark:hover:text-brand-400 transition-colors">
+							{app.title}
 						</a>
+					</h3>
+					<p className="flex-1 text-[15px] leading-normal text-gray-600 dark:text-gray-400">{app.tagline}</p>
+					<div className="mt-3 flex flex-wrap items-center justify-between gap-2.5">
+						<span className="text-[13px] font-semibold text-gray-600 dark:text-gray-400">{appMeta(app)}</span>
+						<span className="flex gap-2">
+							{detailsButton}
+							{getButton}
+						</span>
 					</div>
 				</div>
 			</article>
@@ -540,10 +419,13 @@ export default function AppGrid({ apps, showFilters = true, locale = "en" }: Pro
 	const debounced = useDebounced(search, 180);
 
 	const categories = useMemo(() => {
-		const set = new Set<string>(["All"]);
-		apps.forEach((a) => a.category && set.add(a.category));
-		return Array.from(set);
-	}, [apps]);
+		const counts = new Map<string, number>();
+		apps.forEach((a) => a.category && counts.set(a.category, (counts.get(a.category) ?? 0) + 1));
+		return [
+			{ id: "All", name: label(t, "apps.all", "All"), count: apps.length },
+			...Array.from(counts, ([id, count]) => ({ id, name: id, count })),
+		];
+	}, [apps, t]);
 
 	const filtered = useMemo(() => {
 		const q = debounced.trim().toLowerCase();
@@ -556,123 +438,134 @@ export default function AppGrid({ apps, showFilters = true, locale = "en" }: Pro
 		});
 	}, [apps, debounced, category]);
 
+	const chip = (active: boolean) =>
+		cn(
+			"inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition-colors",
+			active
+				? "border-gray-900 bg-gray-900 text-white dark:border-white dark:bg-white dark:text-gray-950"
+				: "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:text-gray-900 dark:border-white/10 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-white/25 dark:hover:text-white",
+		);
+
+	const viewButton = (active: boolean) =>
+		cn(
+			"inline-flex min-h-[40px] cursor-pointer items-center rounded-[10px] px-3 transition-colors",
+			active
+				? "bg-white text-gray-900 shadow-sm dark:bg-white/15 dark:text-white"
+				: "text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white",
+		);
+
+	const countLabel = label(t, "apps.shown", "{n} apps").replace("{n}", String(filtered.length));
+
 	return (
-		<section className="space-y-6" aria-labelledby="apps-heading">
+		<section aria-label={label(t, "apps.listLabel", "Apps")}>
 			{showFilters && (
-				<div className="app-grid__filters mb-2 rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-					<div className="flex flex-col gap-6 lg:flex-row">
-						{/* Search */}
-						<div className="flex-1">
-							<label htmlFor="app-search" className="sr-only">
-								Search apps
-							</label>
-							<div className="relative">
-								<Search
-									className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-gray-400"
-									aria-hidden="true"
-								/>
-								<input
-									id="app-search"
-									type="text"
-									placeholder="Search apps..."
-									value={search}
-									onChange={(e) => setSearch(e.target.value)}
-									className="focus:ring-brand-500 w-full rounded-xl border border-gray-300 bg-white py-3 pr-4 pl-10 text-gray-900 placeholder-gray-500 focus:border-transparent focus:ring-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400"
-								/>
-							</div>
-						</div>
+				<>
+					<div className="flex flex-wrap items-center gap-3.5 rounded-[20px] border border-gray-200 bg-white p-3.5 dark:border-white/10 dark:bg-gray-900">
+						<label className="relative block min-w-0 flex-[1_1_280px]">
+							<span className="sr-only">{label(t, "apps.searchLabel", "Search apps")}</span>
+							<Search
+								className="pointer-events-none absolute top-1/2 left-3.5 h-[18px] w-[18px] -translate-y-1/2 text-gray-500"
+								aria-hidden="true"
+							/>
+							<input
+								type="search"
+								placeholder={label(t, "apps.searchPlaceholder", "Search by name or what it does")}
+								value={search}
+								onChange={(e) => setSearch(e.target.value)}
+								className="focus:ring-brand-500 min-h-[48px] w-full rounded-xl border-0 bg-gray-50 py-3 pr-4 pl-11 text-[15px] text-gray-900 placeholder-gray-500 focus:ring-2 dark:bg-white/5 dark:text-gray-100 dark:placeholder-gray-400"
+							/>
+						</label>
 
-						{/* Category */}
-						<div className="lg:w-64">
-							<label htmlFor="app-category" className="sr-only">
-								Filter by category
-							</label>
-							<div className="relative">
-								<Filter
-									className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-gray-400"
-									aria-hidden="true"
-								/>
-								<select
-									id="app-category"
-									value={category}
-									onChange={(e) => setCategory(e.target.value)}
-									className="focus:ring-brand-500 w-full appearance-none rounded-xl border border-gray-300 bg-white py-3 pr-8 pl-10 text-gray-900 focus:border-transparent focus:ring-2 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100"
+						<div role="group" aria-label={label(t, "apps.categoryLabel", "Category")} className="flex flex-wrap gap-2">
+							{categories.map((c) => (
+								<button
+									key={c.id}
+									type="button"
+									aria-pressed={category === c.id}
+									onClick={() => setCategory(c.id)}
+									className={chip(category === c.id)}
 								>
-									{categories.map((c) => (
-										<option key={c} value={c}>
-											{c}
-										</option>
-									))}
-								</select>
-							</div>
+									{c.name}
+									<span className="text-xs opacity-70">{c.count}</span>
+								</button>
+							))}
 						</div>
 
-						{/* View toggle */}
-						<div className="inline-flex overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700">
+						<div
+							role="group"
+							aria-label={label(t, "apps.layoutLabel", "Layout")}
+							className="flex gap-1 rounded-[14px] bg-gray-50 p-1 dark:bg-white/5"
+						>
 							<button
+								type="button"
 								onClick={() => setMode("grid")}
-								className={`px-4 py-2 ${mode === "grid" ? "bg-brand-500 text-white" : "bg-gray-50 text-gray-600 dark:bg-gray-800 dark:text-gray-400"}`}
+								className={viewButton(mode === "grid")}
 								aria-pressed={mode === "grid"}
-								aria-label="Grid view"
+								aria-label={label(t, "apps.gridView", "Grid view")}
 							>
-								<Grid className="h-5 w-5" />
+								<Grid className="h-[18px] w-[18px]" aria-hidden="true" />
 							</button>
 							<button
+								type="button"
 								onClick={() => setMode("list")}
-								className={`px-4 py-2 ${mode === "list" ? "bg-brand-500 text-white" : "bg-gray-50 text-gray-600 dark:bg-gray-800 dark:text-gray-400"}`}
+								className={viewButton(mode === "list")}
 								aria-pressed={mode === "list"}
-								aria-label="List view"
+								aria-label={label(t, "apps.listView", "List view")}
 							>
-								<List className="h-5 w-5" />
+								<List className="h-[18px] w-[18px]" aria-hidden="true" />
 							</button>
 						</div>
 					</div>
 
-					{/* Results */}
-					<div className="mt-4 text-sm text-gray-600 dark:text-gray-400" aria-live="polite">
-						{filtered.length} app{filtered.length !== 1 ? "s" : ""} found
-						{category !== "All" ? ` in ${category}` : ""}
-						{debounced ? ` for "${debounced}"` : ""}
-					</div>
-				</div>
+					<p className="mx-1 mt-5 mb-6 text-sm text-gray-500 dark:text-gray-400" aria-live="polite">
+						{countLabel}
+					</p>
+				</>
 			)}
 
 			{/* Cards render on the server too, so crawlers and no-JS readers see every
 			    app and its link. A skeleton-until-mount state hid them from the HTML. */}
 			{filtered.length ? (
-				<ul
-					role="list"
-					className={`grid gap-6 ${mode === "grid" ? "md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "grid-cols-1"}`}
-				>
-					{filtered.map((app) => (
-						<li key={app.slug}>
-							<AppCard app={app} mode={mode} locale={locale} t={t} />
-						</li>
-					))}
-				</ul>
+				mode === "grid" ? (
+					<ul role="list" className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-5">
+						{filtered.map((app) => (
+							<li key={app.slug}>
+								<AppCard app={app} mode={mode} locale={locale} t={t} />
+							</li>
+						))}
+					</ul>
+				) : (
+					<ul
+						role="list"
+						className="overflow-hidden rounded-[22px] border border-gray-200 bg-white dark:border-white/10 dark:bg-gray-900"
+					>
+						{filtered.map((app) => (
+							<li key={app.slug}>
+								<AppCard app={app} mode={mode} locale={locale} t={t} />
+							</li>
+						))}
+					</ul>
+				)
 			) : (
-				<div className="app-grid__empty py-16 text-center">
-					<div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800">
-						<Search className="h-12 w-12 text-gray-400" aria-hidden="true" />
-					</div>
-					<h3 className="mb-2 text-xl font-semibold text-gray-900 dark:text-white">
-						No apps found
+				<div className="rounded-[24px] border border-gray-200 bg-white px-6 py-14 text-center dark:border-white/10 dark:bg-gray-900">
+					<h3
+						className="text-2xl font-bold text-gray-900 dark:text-white"
+						style={{ fontFamily: "var(--font-display)" }}
+					>
+						{label(t, "apps.noMatch", "No app matches that search")}
 					</h3>
-					<p className="mb-6 text-gray-600 dark:text-gray-400">
-						{debounced ? (
-							<>No apps match your search for &ldquo;{debounced}&rdquo;.</>
-						) : (
-							<>Try a different category or keyword.</>
-						)}
+					<p className="mt-2.5 text-gray-600 dark:text-gray-400">
+						{label(t, "apps.noMatchBody", "Try another word, or see every app.")}
 					</p>
 					<button
+						type="button"
 						onClick={() => {
 							setSearch("");
 							setCategory("All");
 						}}
-						className="button button--primary"
+						className={cn(chip(false), "mt-5")}
 					>
-						Clear filters
+						{label(t, "apps.clearSearch", "Clear the search")}
 					</button>
 				</div>
 			)}
