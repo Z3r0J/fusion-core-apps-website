@@ -1,0 +1,710 @@
+---
+/**
+ * Body of an app page (en and es/pt share it): full-bleed hero in the app's
+ * color with a fan of screenshots, a screenshot strip, the markdown body with
+ * a facts card beside it, a download band, the FAQ and "More from FusionCore".
+ * The page keeps BaseLayout, JSON-LD and getStaticPaths; the markdown body
+ * comes in through the default slot.
+ */
+import PlaceholderApp from "@/assets/placeholder-app.svg";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import PlayBadge from "@/components/PlayBadge.astro";
+import { useTranslations, type Locale } from "@/i18n/utils";
+import { getAppTheme } from "@/lib/appTheme";
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+
+interface OtherApp {
+	href: string;
+	title: string;
+	icon?: string;
+	category?: string;
+}
+
+interface Props {
+	app: CollectionEntry<"apps">;
+	locale: Locale;
+	breadcrumbs: Array<{ label: string; href: string }>;
+	appsHref: string;
+	otherApps: OtherApp[];
+	/** Text of the beta button (en keeps its own wording). */
+	joinBetaLabel: string;
+	/** Line under "Free Download" in the download band. */
+	ctaLine: string;
+	/** Alt text of screenshot `i` (1-based). */
+	screenshotAlt: (i: number) => string;
+}
+
+const { app, locale, breadcrumbs, appsHref, otherApps, joinBetaLabel, ctaLine, screenshotAlt } = Astro.props;
+const t = useTranslations(locale);
+const data = app.data;
+const theme = getAppTheme(app.slug);
+
+const rating = data.rating ?? null;
+const fullStars = rating !== null ? Math.floor(rating) : 0;
+const hasHalfStar = rating !== null && rating - fullStars >= 0.5;
+const freeLabel = t("app.free");
+const price = data.price || (locale !== "en" && freeLabel !== "app.free" ? freeLabel : "Free");
+const isFree = ["Free", "Gratis", "Grátis"].includes(price);
+const isBeta = data.beta ?? false;
+const betaHref = data.betaGroupUrl ?? data.playUrl;
+const shots = data.screenshots ?? [];
+/* Fan order: second shot on the left, first in the middle, third on the right. */
+const fan = [shots[1], shots[0], shots[2]].filter((s): s is string => Boolean(s));
+const fanCenter = shots[0];
+const themeStyle = `--app-tint: ${theme.tint}; --app-ink: ${theme.ink};`;
+const starPath =
+	"M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z";
+const whiteBadge = "bg-white text-[color:var(--app-ink)] dark:bg-white dark:ring-0 hover:brightness-95";
+---
+
+<div class="app-view" style={themeStyle}>
+	<!-- Hero -->
+	<div class="app-hero">
+		<section class="app-hero__inner">
+			<div class="app-hero__copy">
+				<div class="app-hero__crumbs">
+					<Breadcrumbs items={breadcrumbs} />
+				</div>
+
+				<div class="app-hero__icon">
+					{
+						data.icon ? (
+							<Image
+								alt={data.title}
+								class="h-24 w-24 rounded-[24px]"
+								height={96}
+								loading="eager"
+								src={data.icon}
+								width={96}
+							/>
+						) : (
+							<PlaceholderApp class="h-24 w-24 rounded-[24px]" />
+						)
+					}
+				</div>
+
+				<div class="mt-6 flex flex-wrap items-center gap-2">
+					<span class="app-hero__pill">{data.category}</span>
+					{isBeta && <span class="app-hero__pill app-hero__pill--beta">Beta</span>}
+				</div>
+
+				<h1 class="app-hero__title">{data.title}</h1>
+				<p class="app-hero__tagline">{data.tagline}</p>
+
+				<div class="app-hero__actions">
+					{
+						isBeta ? (
+							<a class="app-hero__beta" href={betaHref} rel="noopener noreferrer" target="_blank">
+								{joinBetaLabel}
+							</a>
+						) : (
+							<PlayBadge class={whiteBadge} href={data.playUrl} locale={locale} />
+						)
+					}
+					<div class="app-hero__stats">
+						{
+							rating !== null && (
+								<span class="inline-flex items-center gap-1.5">
+									<strong>{rating.toFixed(1)}</strong>
+									<span aria-hidden="true" class="inline-flex gap-0.5">
+										{Array.from({ length: 5 }).map((_, i) => (
+											<svg
+												class={`h-3.5 w-3.5 ${i < fullStars || (i === fullStars && hasHalfStar) ? "text-[#F2B544]" : "text-white/25"}`}
+												fill="currentColor"
+												viewBox="0 0 20 20"
+											>
+												<path d={starPath} />
+											</svg>
+										))}
+									</span>
+									{data.ratingCount && <span>({data.ratingCount.toLocaleString()})</span>}
+								</span>
+							)
+						}
+						{
+							data.downloads && (
+								<span>
+									<strong>{data.downloads}</strong> {t("app.downloadsLabel")}
+								</span>
+							)
+						}
+						<span>
+							<strong>{price}</strong>
+						</span>
+						{data.version && <span>v{data.version}</span>}
+					</div>
+				</div>
+			</div>
+
+			{
+				fan.length > 0 && (
+					<div aria-hidden="true" class="app-hero__fan">
+						{fan.map((shot) => (
+							<img
+								alt=""
+								class={shot === fanCenter ? "app-fan app-fan--center" : "app-fan app-fan--side"}
+								decoding="async"
+								loading={shot === fanCenter ? "eager" : "lazy"}
+								src={shot}
+							/>
+						))}
+					</div>
+				)
+			}
+		</section>
+	</div>
+
+	<!-- Screenshots -->
+	{
+		shots.length > 0 && (
+			<section class="mt-16 sm:mt-20">
+				<div class="mb-5 flex items-baseline justify-between gap-4">
+					<p class="app-label">{t("app.screenshots")}</p>
+					<span class="text-sm text-gray-500 tabular-nums dark:text-gray-400">
+						{shots.length} {t("app.screens")}
+					</span>
+				</div>
+				<div class="app-strip">
+					{shots.map((shot, i) => (
+						<img
+							alt={screenshotAlt(i + 1)}
+							class="app-strip__shot"
+							decoding="async"
+							loading={i === 0 ? "eager" : "lazy"}
+							src={shot}
+						/>
+					))}
+				</div>
+			</section>
+		)
+	}
+
+	<!-- About + facts -->
+	<div class="mt-16 grid items-start gap-10 sm:mt-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+		<div class="min-w-0">
+			<p class="app-label mb-5">{t("app.about")}</p>
+			<div class="prose prose-lg prose-gray max-w-none dark:prose-invert prose-headings:font-extrabold prose-headings:tracking-tight prose-a:text-brand-700 hover:prose-a:text-brand-800 dark:prose-a:text-brand-300">
+				<slot />
+			</div>
+		</div>
+
+		<aside class="app-facts">
+			<h3 class="app-facts__title">{t("app.details")}</h3>
+			<dl>
+				{
+					data.category && (
+						<div class="app-facts__row">
+							<dt>{t("app.category")}</dt>
+							<dd>{data.category}</dd>
+						</div>
+					)
+				}
+				<div class="app-facts__row">
+					<dt>{t("app.price")}</dt>
+					<dd class={isFree ? "text-green-700 dark:text-green-400" : ""}>{price}</dd>
+				</div>
+				{
+					data.version && (
+						<div class="app-facts__row">
+							<dt>{t("app.version")}</dt>
+							<dd>v{data.version}</dd>
+						</div>
+					)
+				}
+				{
+					data.lastUpdated && (
+						<div class="app-facts__row">
+							<dt>{t("app.lastUpdated")}</dt>
+							<dd>{data.lastUpdated}</dd>
+						</div>
+					)
+				}
+				{
+					data.downloads && (
+						<div class="app-facts__row">
+							<dt>{t("app.downloads")}</dt>
+							<dd>{data.downloads}</dd>
+						</div>
+					)
+				}
+				{
+					rating !== null && (
+						<div class="app-facts__row">
+							<dt>{t("app.rating")}</dt>
+							<dd class="inline-flex items-center gap-1.5">
+								<svg aria-hidden="true" class="h-4 w-4 text-[#F2B544]" fill="currentColor" viewBox="0 0 20 20">
+									<path d={starPath} />
+								</svg>
+								{rating.toFixed(1)}
+								{data.ratingCount && (
+									<span class="text-xs font-normal text-gray-500 dark:text-gray-400">/ {data.ratingCount}</span>
+								)}
+							</dd>
+						</div>
+					)
+				}
+				{
+					data.tags && data.tags.length > 0 && (
+						<div class="pt-4">
+							<dt class="mb-2.5 text-sm text-gray-500 dark:text-gray-400">
+								{t("app.tags")}
+							</dt>
+							<dd class="flex flex-wrap gap-1.5">
+								{data.tags.slice(0, 5).map((tag) => (
+									<span class="app-facts__tag">{tag}</span>
+								))}
+							</dd>
+						</div>
+					)
+				}
+			</dl>
+		</aside>
+	</div>
+
+	<!-- Download band -->
+	<section class="app-band">
+		<div class="flex min-w-0 flex-[1_1_380px] items-center gap-5">
+			{
+				data.icon ? (
+					<img alt="" class="h-[72px] w-[72px] shrink-0 rounded-[19px]" loading="lazy" src={data.icon} />
+				) : (
+					<PlaceholderApp class="h-[72px] w-[72px] shrink-0 rounded-[19px]" />
+				)
+			}
+			<div class="min-w-0">
+				<p class="app-band__label">{t("app.freeDownload")}</p>
+				<p class="app-band__line">{ctaLine}</p>
+			</div>
+		</div>
+		{
+			isBeta ? (
+				<a class="app-hero__beta" href={betaHref} rel="noopener noreferrer" target="_blank">
+					{joinBetaLabel}
+				</a>
+			) : (
+				<PlayBadge class={whiteBadge} href={data.playUrl} locale={locale} />
+			)
+		}
+	</section>
+
+	<!-- FAQ: server-rendered so every answer is in the HTML; the text must match the FAQPage JSON-LD. -->
+	<slot name="faq" />
+
+	<!-- More from FusionCore -->
+	{
+		otherApps.length > 0 && (
+			<section class="mt-20">
+				<div class="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+					<p class="app-more__title">{t("app.moreFrom")}</p>
+					<a class="app-more__all" href={appsHref}>
+						{t("app.allApps")}
+					</a>
+				</div>
+				<div class="grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-4">
+					{otherApps.map((other) => (
+						<a class="app-more__card group" href={other.href}>
+							{other.icon ? (
+								<img alt={other.title} class="h-14 w-14 rounded-[15px] object-cover" loading="lazy" src={other.icon} />
+							) : (
+								<span class="flex h-14 w-14 items-center justify-center rounded-[15px] bg-brand-500/10 text-xl font-bold text-brand-700 dark:text-brand-300">
+									{other.title[0]}
+								</span>
+							)}
+							<span class="text-[15px] leading-snug font-bold text-[#0b1c2d] group-hover:underline dark:text-white">
+								{other.title}
+							</span>
+							{other.category && (
+								<span class="text-[13px] text-gray-500 dark:text-gray-400">{other.category}</span>
+							)}
+						</a>
+					))}
+				</div>
+			</section>
+		)
+	}
+</div>
+
+<style>
+	/* Hero: full-bleed band in a deeper shade of the app color. */
+	.app-hero {
+		margin-top: -2rem;
+		margin-inline: calc(50% - 50vw);
+		overflow: hidden;
+		background: color-mix(in srgb, var(--app-tint) 72%, #000);
+		color: #fff;
+	}
+	@media (min-width: 640px) {
+		.app-hero {
+			margin-top: -3rem;
+		}
+	}
+	.app-hero__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 40px 48px;
+		max-width: 80rem;
+		margin: 0 auto;
+		padding: 32px 16px 0;
+	}
+	@media (min-width: 640px) {
+		.app-hero__inner {
+			padding-inline: 24px;
+			padding-top: 40px;
+		}
+	}
+	@media (min-width: 1024px) {
+		.app-hero__inner {
+			padding-inline: 32px;
+		}
+	}
+	.app-hero__copy {
+		flex: 1 1 480px;
+		min-width: 0;
+		padding-bottom: 72px;
+	}
+	.app-hero__crumbs :global(nav) {
+		margin-bottom: 0;
+	}
+	.app-hero__crumbs :global(a),
+	.app-hero__crumbs :global(span) {
+		color: rgb(255 255 255 / 0.72);
+	}
+	.app-hero__crumbs :global(a:hover),
+	.app-hero__crumbs :global(li:last-child span) {
+		color: #fff;
+	}
+	.app-hero__icon {
+		width: 96px;
+		height: 96px;
+		margin-top: 28px;
+		border-radius: 24px;
+		box-shadow: 0 18px 36px -16px rgb(0 0 0 / 0.6);
+		overflow: hidden;
+	}
+	.app-hero__pill {
+		display: inline-flex;
+		align-items: center;
+		padding: 5px 12px;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 0.14);
+		font-size: 13px;
+		font-weight: 600;
+		color: #fff;
+	}
+	.app-hero__pill--beta {
+		background: #fff;
+		color: var(--app-ink);
+	}
+	.app-hero__title {
+		margin-top: 16px;
+		font-family: var(--font-display);
+		font-size: clamp(40px, 5.4vw, 66px);
+		font-weight: 800;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+		color: #fff;
+	}
+	.app-hero__tagline {
+		margin-top: 16px;
+		max-width: 520px;
+		font-family: var(--font-display);
+		font-size: clamp(20px, 2vw, 24px);
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: -0.012em;
+		color: rgb(255 255 255 / 0.84);
+	}
+	.app-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 18px 24px;
+		margin-top: 30px;
+	}
+	.app-hero__beta {
+		display: inline-flex;
+		align-items: center;
+		min-height: 56px;
+		padding: 0 22px;
+		border-radius: 14px;
+		background: #fff;
+		font-size: 16px;
+		font-weight: 700;
+		color: var(--app-ink);
+		transition: filter 0.2s ease, transform 0.2s ease;
+	}
+	.app-hero__beta:hover {
+		filter: brightness(0.95);
+		transform: translateY(-2px);
+	}
+	.app-hero__stats {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 18px;
+		font-size: 14px;
+		color: rgb(255 255 255 / 0.76);
+	}
+	.app-hero__stats strong {
+		font-size: 16px;
+		color: #fff;
+	}
+
+	/* Fan of three screenshots sitting on the bottom edge of the hero. */
+	.app-hero__fan {
+		display: flex;
+		flex: 1 1 440px;
+		align-items: flex-end;
+		justify-content: center;
+		min-width: 0;
+		height: 520px;
+	}
+	.app-fan {
+		object-fit: cover;
+		object-position: top;
+		box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.7);
+	}
+	.app-fan--center {
+		position: relative;
+		z-index: 1;
+		width: 236px;
+		height: 500px;
+		border-radius: 30px 30px 0 0;
+	}
+	.app-fan--side {
+		width: 200px;
+		height: 428px;
+		border-radius: 26px 26px 0 0;
+	}
+	.app-fan--side:first-child {
+		transform: rotate(-7deg) translate(40px, 34px);
+	}
+	.app-fan--side:last-child {
+		transform: rotate(7deg) translate(-40px, 34px);
+	}
+	@media (max-width: 640px) {
+		.app-hero__copy {
+			padding-bottom: 8px;
+		}
+		.app-hero__fan {
+			height: 380px;
+		}
+		.app-fan--center {
+			width: 180px;
+			height: 380px;
+			border-radius: 24px 24px 0 0;
+		}
+		.app-fan--side {
+			width: 150px;
+			height: 320px;
+			border-radius: 20px 20px 0 0;
+		}
+		.app-fan--side:first-child {
+			transform: rotate(-7deg) translate(52px, 30px);
+		}
+		.app-fan--side:last-child {
+			transform: rotate(7deg) translate(-52px, 30px);
+		}
+	}
+
+	.app-label {
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-gray-500);
+	}
+
+	/* Screenshot strip on a light shade of the app color. */
+	.app-strip {
+		display: flex;
+		gap: 20px;
+		overflow-x: auto;
+		padding: 36px;
+		border-radius: 32px;
+		background: color-mix(in srgb, var(--app-tint) 12%, #fff);
+		scroll-snap-type: x mandatory;
+		scrollbar-width: thin;
+	}
+	.app-strip__shot {
+		flex: none;
+		width: 200px;
+		height: 433px;
+		border-radius: 26px;
+		object-fit: cover;
+		object-position: top;
+		scroll-snap-align: center;
+		box-shadow: 0 24px 50px -22px rgb(11 28 45 / 0.55);
+		transition: transform 0.3s ease;
+	}
+	.app-strip__shot:hover {
+		transform: translateY(-6px);
+	}
+	@media (max-width: 640px) {
+		.app-strip {
+			gap: 14px;
+			padding: 22px;
+			border-radius: 24px;
+		}
+		.app-strip__shot {
+			width: 168px;
+			height: 364px;
+			border-radius: 22px;
+		}
+	}
+
+	/* Facts card */
+	.app-facts {
+		padding: 26px;
+		border: 1px solid var(--color-gray-200);
+		border-radius: 24px;
+		background: #fff;
+	}
+	@media (min-width: 1024px) {
+		.app-facts {
+			position: sticky;
+			top: 96px;
+		}
+	}
+	.app-facts__title {
+		margin-bottom: 10px;
+		font-family: var(--font-display);
+		font-size: 19px;
+		font-weight: 700;
+		letter-spacing: -0.015em;
+		color: #0b1c2d;
+	}
+	.app-facts__row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 0;
+		border-bottom: 1px solid var(--color-gray-100);
+		font-size: 15px;
+	}
+	.app-facts__row dt {
+		color: var(--color-gray-500);
+	}
+	.app-facts__row dd {
+		font-weight: 600;
+		text-align: right;
+		color: #0b1c2d;
+	}
+	.app-facts__tag {
+		display: inline-block;
+		padding: 4px 10px;
+		border-radius: 999px;
+		background: var(--color-gray-100);
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--color-gray-600);
+	}
+
+	/* Download band in the app color */
+	.app-band {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px 28px;
+		margin-top: 72px;
+		padding: 40px;
+		border-radius: 30px;
+		background: color-mix(in srgb, var(--app-tint) 72%, #000);
+		color: #fff;
+	}
+	@media (max-width: 640px) {
+		.app-band {
+			padding: 28px 24px;
+			border-radius: 24px;
+		}
+	}
+	.app-band__label {
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: rgb(255 255 255 / 0.72);
+	}
+	.app-band__line {
+		margin-top: 6px;
+		font-family: var(--font-display);
+		font-size: clamp(22px, 2.4vw, 28px);
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+	}
+
+	/* More from FusionCore */
+	.app-more__title {
+		font-family: var(--font-display);
+		font-size: 26px;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: #0b1c2d;
+	}
+	.app-more__all {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 600;
+		color: var(--color-brand-700);
+	}
+	.app-more__all:hover {
+		text-decoration: underline;
+	}
+	.app-more__card {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 18px;
+		border: 1px solid var(--color-gray-200);
+		border-radius: 20px;
+		background: #fff;
+		transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+	}
+	.app-more__card:hover {
+		transform: translateY(-3px);
+		border-color: var(--color-gray-300);
+		box-shadow: 0 14px 30px -20px rgb(11 28 45 / 0.4);
+	}
+
+	/* Dark mode */
+	:global(.dark) .app-hero,
+	:global(.dark) .app-band {
+		background: color-mix(in srgb, var(--app-tint) 52%, #050d16);
+	}
+	:global(.dark) .app-strip {
+		background: color-mix(in srgb, var(--app-tint) 22%, #0b1520);
+	}
+	:global(.dark) .app-label {
+		color: var(--color-gray-400);
+	}
+	:global(.dark) .app-facts,
+	:global(.dark) .app-more__card {
+		border-color: var(--color-gray-800);
+		background: var(--color-gray-900);
+	}
+	:global(.dark) .app-facts__title,
+	:global(.dark) .app-facts__row dd,
+	:global(.dark) .app-more__title {
+		color: #fff;
+	}
+	:global(.dark) .app-facts__row {
+		border-color: var(--color-gray-800);
+	}
+	:global(.dark) .app-facts__row dt {
+		color: var(--color-gray-400);
+	}
+	:global(.dark) .app-facts__tag {
+		background: var(--color-gray-800);
+		color: var(--color-gray-300);
+	}
+	:global(.dark) .app-more__all {
+		color: var(--color-brand-300);
+	}
+</style>
