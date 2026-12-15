@@ -1,5 +1,6 @@
 ---
 import GetInGooglePlayBadge from "@/assets/google-play-badge.svg";
+import PlayBadge from "@/components/PlayBadge.astro";
 import PlaceholderApp from "@/assets/placeholder-app.svg";
 import AppJsonLd from "@/components/AppJsonLd.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
@@ -234,9 +235,7 @@ const isBeta = app.data.beta ?? false;
 							{t("app.joinBeta")}
 						</a>
 					) : (
-						<a href={app.data.playUrl} target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-white transition-all hover:scale-[1.02]" style="background: var(--color-brand-700);">
-							{t("app.getOnGooglePlay")}
-						</a>
+						<PlayBadge href={app.data.playUrl} locale={locale} class="w-full justify-center" />
 					)}
 				</div>
 			</div>
