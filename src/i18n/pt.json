@@ -82,12 +82,18 @@
     "ctaBody": "Todos os nossos apps são gratuitos no Google Play. Alguns oferecem recursos adicionais por assinatura opcional, mas a experiência principal é sempre grátis.",
     "ctaBrowse": "Ver todos os Apps",
     "ctaContact": "Fale conosco",
-    "expirooBadge": "Novo · Já no Google Play",
-    "expirooTitle": "Conheça o Expiroo",
-    "expirooDeck": "Acompanhe datas de validade e seu inventário doméstico — funciona offline e sem conta. Grátis no Google Play.",
-    "expirooSecondary": "Saiba mais sobre o Expiroo",
-    "expirooCtaAria": "Baixe o Expiroo no Google Play — abre em uma nova aba",
-    "expirooSecondaryAria": "Saiba mais sobre o Expiroo"
+    "spotlightBadge": "Novo · Já no Google Play",
+    "spotlightTitle": "Conheça o Buena Tierra",
+    "spotlightDeck": "Grave a pregação, mesmo com a tela bloqueada, e receba um resumo com IA com passagens bíblicas e pontos principais. App em espanhol, sem conta. Grátis no Google Play.",
+    "spotlightSecondary": "Saiba mais sobre o Buena Tierra",
+    "spotlightCtaAria": "Baixe o Buena Tierra no Google Play — abre em uma nova aba",
+    "spotlightSecondaryAria": "Saiba mais sobre o Buena Tierra",
+    "allApps": "Todos os aplicativos",
+    "goAllApps": "Ir para todos os aplicativos",
+    "chipAll": "Todos",
+    "chipFaith": "Fé",
+    "chipEveryday": "Ferramentas do dia a dia",
+    "chipsAria": "Filtrar apps por categoria"
   },
   "apps": {
     "overline": "Google Play · Desenvolvedor Verificado",
@@ -97,7 +103,22 @@
     "downloads": "Downloads",
     "free": "Grátis",
     "always": "Sempre",
-    "viewAll": "Ver todos os apps"
+    "viewAll": "Ver todos os apps",
+    "all": "Todos",
+    "shown": "{n} apps",
+    "listLabel": "Apps",
+    "searchLabel": "Buscar apps",
+    "searchPlaceholder": "Busque pelo nome ou pelo que faz",
+    "categoryLabel": "Categoria",
+    "layoutLabel": "Visualização",
+    "gridView": "Grade",
+    "listView": "Lista",
+    "noMatch": "Nenhum app corresponde à busca",
+    "noMatchBody": "Tente outra palavra ou veja todos os apps.",
+    "clearSearch": "Limpar a busca",
+    "compareTitle": "Comparando a gente com outro app?",
+    "compareBody": "Comparações lado a lado que também dizem onde o outro app ganha.",
+    "compareLink": "Ver as comparações"
   },
   "legal": {
     "privacyDescription": "Política de privacidade da FusionCore Apps — como coletamos, usamos e protegemos suas informações em nossos apps Android.",
@@ -129,7 +150,15 @@
     "featuredBadge": "✦ Destaque",
     "choosePlatform": "Escolha sua plataforma para baixar",
     "downloadForAndroid": "Baixar para Android",
-    "close": "Fechar"
+    "close": "Fechar",
+    "getItFree": "Baixar grátis",
+    "detailsLink": "Detalhes",
+    "freeToDownload": "Grátis para baixar",
+    "forAndroid": "Para celulares e tablets Android",
+    "desktopTip": "Está no computador? Abra no Google Play, toque em Instalar e escolha seu celular.",
+    "seeAllDetails": "Ver todos os detalhes",
+    "getItOn": "DISPONÍVEL NO",
+    "free": "Grátis"
   },
   "blog": {
     "journal": "O Blog da FusionCore",
@@ -142,7 +171,8 @@
     "featured": "Destaque",
     "backToBlog": "Voltar ao Blog",
     "relatedPosts": "Artigos relacionados",
-    "updated": "Atualizado"
+    "updated": "Atualizado",
+    "inThisPost": "Neste artigo"
   },
   "breadcrumbs": {
     "home": "Início",

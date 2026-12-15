@@ -1,7 +1,7 @@
 ---
 title: "CartWise: Shared Grocery List"
 tagline: "Grocery list with real-time price calculator, voice input, and instant sharing."
-description: "CartWise is a shared grocery list with a real-time price calculator, voice input, AI-generated lists, and WhatsApp sharing. 100+ downloads on Google Play."
+description: "CartWise is a shared grocery list with a real-time price calculator, voice input, AI-generated lists, and WhatsApp sharing. 500+ downloads on Google Play."
 icon: "/images/apps/cartwise-grocery-shopping-list/icon.png"
 playUrl: "https://play.google.com/store/apps/details?id=com.fusionapps.cartwise"
 category: "Shopping"
@@ -11,7 +11,7 @@ price: "Free"
 version: "2.0.5"
 lastUpdated: "2026-08-18"
 screenshots: ["/images/screenshots/cartwise-home.jpg", "/images/screenshots/cartwise-list.jpg", "/images/screenshots/cartwise-create.jpg", "/images/screenshots/cartwise-voice.jpg", "/images/screenshots/cartwise-ai.jpg", "/images/screenshots/cartwise-analytics.jpg"]
-downloads: "100+"
+downloads: "500+"
 ---
 ## Overview
 **CartWise: Shared Grocery List** is a smart **grocery list app** with a built-in **price calculator** that adds up your cart in real time while you shop. Know your total before you reach the checkout. Add items using **voice-to-text**, let CartWise auto-organize by category, and share your list via WhatsApp instantly—no account required. Track your grocery budget with visual spending analytics and never miss a shopping day.

@@ -11,8 +11,8 @@ price: "Free"
 version: "1.3.2"
 lastUpdated: "2026-08-28"
 screenshots: ["/images/screenshots/biblia-tla-reading.jpg", "/images/screenshots/biblia-tla-audio.jpg", "/images/screenshots/biblia-tla-books.jpg", "/images/screenshots/biblia-tla-plans.jpg", "/images/screenshots/biblia-tla-plan-detail.jpg", "/images/screenshots/biblia-tla-splash.jpg"]
-rating: 4.73
-ratingCount: 171
+rating: 4.5
+ratingCount: 184
 downloads: "5K+"
 ---
 ## Overview

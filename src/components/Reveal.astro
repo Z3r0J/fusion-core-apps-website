@@ -1,0 +1,76 @@
+---
+/**
+ * Fades a block up as it scrolls into view. Unlike the old React island,
+ * the content is never hidden in the HTML: it only starts hidden once the
+ * small script below has run, it starts the fade a little before the block
+ * reaches the screen, and anything you scroll past, even fast, shows at once.
+ * With reduced motion, or if the script never runs, it is simply visible.
+ */
+interface Props {
+	class?: string;
+	delay?: number;
+}
+const { class: className, delay = 0 } = Astro.props;
+---
+
+<div class:list={["reveal", className]} data-reveal style={delay ? `--reveal-delay:${delay}s` : undefined}>
+	<slot />
+</div>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		:global(html.reveal-on) .reveal:not(.is-in) {
+			opacity: 0;
+			transform: translateY(32px);
+		}
+		:global(html.reveal-on) .reveal {
+			transition:
+				opacity 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s),
+				transform 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--reveal-delay, 0s);
+		}
+	}
+</style>
+
+<script>
+	// Show each block once its top is about 12% into the screen, so the fade is seen. A scroll
+	// check (not only an observer) so blocks you jump past still show.
+	let pending: HTMLElement[] = [];
+	let ticking = false;
+	const check = () => {
+		ticking = false;
+		const near = innerHeight * 0.88;
+		pending = pending.filter((el) => {
+			if (el.getBoundingClientRect().top < near) {
+				el.classList.add("is-in");
+				return false;
+			}
+			return true;
+		});
+		if (!pending.length) {
+			removeEventListener("scroll", onScroll);
+			removeEventListener("resize", onScroll);
+		}
+	};
+	const onScroll = () => {
+		if (!ticking) {
+			ticking = true;
+			requestAnimationFrame(check);
+		}
+	};
+	const setupReveal = () => {
+		pending = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)"));
+		if (!pending.length) return;
+		if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			for (const el of pending) el.classList.add("is-in");
+			pending = [];
+			return;
+		}
+		check();
+		if (!pending.length) return;
+		document.documentElement.classList.add("reveal-on");
+		addEventListener("scroll", onScroll, { passive: true });
+		addEventListener("resize", onScroll, { passive: true });
+	};
+	setupReveal();
+	document.addEventListener("astro:page-load", setupReveal);
+</script>

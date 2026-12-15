@@ -82,12 +82,18 @@
     "ctaBody": "Every app is free to download on Google Play. Some unlock additional features through an optional subscription, but the core experience is always free.",
     "ctaBrowse": "Browse All Apps",
     "ctaContact": "Contact us",
-    "expirooBadge": "New · Now on Google Play",
-    "expirooTitle": "Meet Expiroo",
-    "expirooDeck": "Track expiry dates and your home inventory — works offline, no account needed. Free on Google Play.",
-    "expirooSecondary": "Learn more about Expiroo",
-    "expirooCtaAria": "Get Expiroo on Google Play — opens in a new tab",
-    "expirooSecondaryAria": "Learn more about Expiroo"
+    "spotlightBadge": "New · Now on Google Play",
+    "spotlightTitle": "Meet Buena Tierra",
+    "spotlightDeck": "Record the sermon, even with your phone locked, and get an AI summary with Bible passages and key points. In Spanish, no account. Free on Google Play.",
+    "spotlightSecondary": "Learn more about Buena Tierra",
+    "spotlightCtaAria": "Get Buena Tierra on Google Play — opens in a new tab",
+    "spotlightSecondaryAria": "Learn more about Buena Tierra",
+    "allApps": "All applications",
+    "goAllApps": "Go to all applications",
+    "chipAll": "All",
+    "chipFaith": "Faith",
+    "chipEveryday": "Everyday tools",
+    "chipsAria": "Filter apps by category"
   },
   "apps": {
     "overline": "Google Play · Verified Developer",
@@ -97,7 +103,22 @@
     "downloads": "Downloads",
     "free": "Free",
     "always": "Always",
-    "viewAll": "View all apps"
+    "viewAll": "View all apps",
+    "all": "All",
+    "shown": "{n} apps",
+    "listLabel": "Apps",
+    "searchLabel": "Search apps",
+    "searchPlaceholder": "Search by name or what it does",
+    "categoryLabel": "Category",
+    "layoutLabel": "Layout",
+    "gridView": "Grid view",
+    "listView": "List view",
+    "noMatch": "No app matches that search",
+    "noMatchBody": "Try another word, or see every app.",
+    "clearSearch": "Clear the search",
+    "compareTitle": "Weighing us against another app?",
+    "compareBody": "Side-by-side comparisons that say where the other app wins too.",
+    "compareLink": "See the comparisons"
   },
   "legal": {
     "privacyDescription": "Privacy policy for FusionCore Apps — how we collect, use, and protect your information in our Android apps.",
@@ -129,7 +150,15 @@
     "featuredBadge": "✦ Featured",
     "choosePlatform": "Choose your platform to download",
     "downloadForAndroid": "Download for Android",
-    "close": "Close"
+    "close": "Close",
+    "getItFree": "Get it free",
+    "detailsLink": "Details",
+    "freeToDownload": "Free to download",
+    "forAndroid": "For Android phones and tablets",
+    "desktopTip": "On a computer? Open it on Google Play, tap Install and pick your phone.",
+    "seeAllDetails": "See all details",
+    "getItOn": "GET IT ON",
+    "free": "Free"
   },
   "blog": {
     "journal": "The FusionCore Journal",
@@ -142,7 +171,8 @@
     "featured": "Featured",
     "backToBlog": "Back to Blog",
     "relatedPosts": "Related articles",
-    "updated": "Updated"
+    "updated": "Updated",
+    "inThisPost": "In this post"
   },
   "breadcrumbs": {
     "home": "Home",

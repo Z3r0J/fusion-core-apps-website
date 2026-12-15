@@ -1,4 +1,6 @@
 ---
+import "@/styles/fc-pages.css";
+
 interface Props {
 	title: string;
 	eyebrow: string;
@@ -17,87 +19,59 @@ const formattedDate = updatedAt
 	: null;
 ---
 
-<div>
-	{/* ── Hero ── */}
-	<header class="legal-hero">
-		<div class="legal-hero__icon-wrap">
-			{
-				icon === "shield" ? (
-					<svg
-						aria-hidden="true"
-						fill="none"
-						height="26"
-						stroke="rgba(46,207,255,0.75)"
-						stroke-width="1.6"
-						viewBox="0 0 24 24"
-						width="26"
-					>
-						<path
-							d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						/>
-					</svg>
-				) : (
-					<svg
-						aria-hidden="true"
-						fill="none"
-						height="26"
-						stroke="rgba(46,207,255,0.75)"
-						stroke-width="1.6"
-						viewBox="0 0 24 24"
-						width="26"
-					>
-						<path
-							d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-						/>
-					</svg>
-				)
-			}
-		</div>
+<div class="fcx-page">
+	{/* ── Hero band ── */}
+	<header class="fcx-rise legal-band">
+		<p class="fcx-eyebrow lg-eyebrow">
+			<span class="lg-icon" aria-hidden="true">
+				{
+					icon === "shield" ? (
+						<svg fill="none" height="16" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="16">
+							<path
+								d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					) : (
+						<svg fill="none" height="16" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="16">
+							<path
+								d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					)
+				}
+			</span>
+			{eyebrow}
+		</p>
+		<h1 class="fcx-h1">{title}</h1>
 
-		<p class="legal-hero__eyebrow">{eyebrow}</p>
-		<h1 class="legal-hero__title">{title}</h1>
-
-		{
-			formattedDate && (
-				<div class="legal-hero__badge">
-					<svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="12">
-						<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
-					Last updated {formattedDate}
-				</div>
-			)
-		}
+		{formattedDate && <p class="lg-updated">Last updated {formattedDate}</p>}
 	</header>
 
 	{/* ── Two-column body ── */}
-	<div class="legal-body">
+	<div class="lg-body">
 		{/* Sidebar TOC */}
-		<aside aria-label="Document sections" class="legal-toc">
-			<p class="legal-toc__label">Contents</p>
+		<aside aria-label="Document sections" class="fcx-panel lg-toc">
+			<p class="lg-toc__label">Contents</p>
 			<nav id="legal-toc-nav"></nav>
 		</aside>
 
 		{/* Content */}
-		<div class="legal-content" id="legal-content">
+		<div class="fcx-prose lg-content" id="legal-content">
 			<slot />
 		</div>
 	</div>
 
 	{/* ── Bottom CTA ── */}
-	<div class="legal-cta">
-		<p class="legal-cta__text">
+	<div class="fcx-solid lg-cta">
+		<p class="lg-cta__text">
 			<strong>Questions about this policy?</strong><br />
 			We're happy to explain anything in plain language.
 		</p>
-		<a
-			class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90"
-			href="/contact"
-			style="background: var(--color-brand-700);"
-		>
+		<a class="fcx-btn fcx-btn--light" href="/contact">
 			Contact us
 			<svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="14">
 				<path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
@@ -120,7 +94,7 @@ const formattedDate = updatedAt
 
 			const a = document.createElement("a");
 			a.href = `#${h.id}`;
-			a.className = "legal-toc__link";
+			a.className = "lg-toc__link";
 			// Strip leading "1. " numbering for cleaner TOC label
 			a.textContent = h.textContent?.replace(/^\d+\.\s*/, "") ?? "";
 			tocNav.appendChild(a);
@@ -155,3 +129,139 @@ const formattedDate = updatedAt
 		}
 	}
 </script>
+
+<style>
+	/* Full-width white band with a hairline under it, without horizontal scroll */
+	.legal-band {
+		padding: 32px 0 48px;
+		background: var(--fcx-card);
+		box-shadow:
+			0 0 0 100vmax var(--fcx-card),
+			0 1px 0 100vmax var(--fcx-line);
+		clip-path: inset(0 -100vmax -1px);
+	}
+	.lg-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.lg-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 9px;
+		background: var(--fcx-bg);
+		color: var(--fcx-ink);
+	}
+	.lg-updated {
+		display: inline-flex;
+		align-items: center;
+		min-height: 32px;
+		margin: 18px 0 0;
+		padding: 0 14px;
+		border-radius: 999px;
+		background: var(--fcx-bg);
+		font-size: 14px;
+		color: var(--fcx-ink2);
+	}
+	.lg-body {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 56px;
+		margin-top: 48px;
+	}
+	.lg-toc {
+		position: sticky;
+		top: 96px;
+		flex: 1 1 260px;
+		min-width: 0;
+		max-height: calc(100vh - 120px);
+		overflow-y: auto;
+		padding: 22px;
+	}
+	.lg-toc__label {
+		margin: 0 0 10px;
+		padding: 0 12px;
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--fcx-mute);
+	}
+	.lg-toc :global(.lg-toc__link) {
+		display: block;
+		padding: 8px 12px;
+		border-radius: 10px;
+		font-size: 15px;
+		line-height: 1.4;
+		color: var(--fcx-ink2);
+		text-decoration: none;
+		transition: background-color 0.2s;
+	}
+	.lg-toc :global(.lg-toc__link:hover) {
+		background: var(--fcx-bg);
+		color: var(--fcx-ink);
+	}
+	.lg-toc :global(.lg-toc__link.is-active) {
+		background: var(--fcx-bg);
+		color: var(--fcx-ink);
+		font-weight: 600;
+	}
+	.lg-content {
+		flex: 999 1 560px;
+		min-width: 0;
+		max-width: 720px;
+		font-size: 17px;
+	}
+	.lg-content :global(h2) {
+		margin-top: 44px;
+		font-size: 28px;
+	}
+	.lg-content :global(h2:first-child) {
+		margin-top: 0;
+	}
+	.lg-content :global(p) {
+		margin-top: 14px;
+	}
+	.lg-cta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		margin-top: 72px;
+	}
+	.lg-cta__text {
+		margin: 0;
+		font-size: 16px;
+		line-height: 1.6;
+	}
+	.lg-cta__text strong {
+		font-family: var(--font-display);
+		font-size: 22px;
+		font-weight: 800;
+		letter-spacing: -0.015em;
+		color: #ffffff;
+	}
+	@media (max-width: 960px) {
+		.lg-toc {
+			position: static;
+			max-height: none;
+		}
+	}
+	@media (max-width: 760px) {
+		.legal-band {
+			padding-bottom: 32px;
+		}
+		.lg-body {
+			gap: 28px;
+			margin-top: 28px;
+		}
+		.lg-content :global(h2) {
+			font-size: 24px;
+		}
+	}
+</style>

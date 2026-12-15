@@ -12,7 +12,7 @@ price: "Free"
 version: "1.1.4"
 lastUpdated: "2026-09-09"
 screenshots: ["/images/screenshots/claimly-home.jpg", "/images/screenshots/claimly-scanner.jpg", "/images/screenshots/claimly-review.jpg", "/images/screenshots/claimly-warranties.jpg", "/images/screenshots/claimly-detail.jpg", "/images/screenshots/claimly-attachments.jpg"]
-downloads: "10+"
+downloads: "50+"
 beta: false
 ---
 ## Descripción

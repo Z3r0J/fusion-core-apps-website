@@ -28,7 +28,7 @@ screenshots:
     "/images/screenshots/expiroo-waste.jpg",
     "/images/screenshots/expiroo-settings.jpg",
   ]
-downloads: ""
+downloads: "10+"
 beta: false
 ---
 
