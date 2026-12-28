@@ -1,18 +1,18 @@
 ---
-title: "Buena Tierra: graba y resume la prédica (prueba cerrada)"
-description: "Buena Tierra graba el sermón y lo resume con IA: pasajes bíblicos y puntos clave. Empezó en prueba cerrada; desde diciembre de 2026 es pública en Google Play."
+title: "Buena Tierra: graba y resume la prédica"
+description: "Graba la prédica y conviértela en notas con IA: pasajes bíblicos, puntos clave y aplicación semanal. Sin cuenta, disponible en Google Play."
 translationKey: "buena-tierra-launch"
 publishedAt: "2026-11-04"
-updatedAt: "2026-12-14"
+updatedAt: "2026-12-28"
 author: "FusionCore Apps"
 tags:
-  ["buena tierra", "notas de prédica", "notas de sermón", "resumen de prédica", "prueba cerrada"]
+  ["buena tierra", "notas de prédica", "notas de sermón", "resumen de prédica"]
 image: "/images/blog/es/buena-tierra-app-notas-de-predica/cover.webp"
-ogImage: "/images/blog/es/buena-tierra-app-notas-de-predica.png"
+ogImage: "/images/blog/es/buena-tierra-ya-disponible-google-play.png"
 featured: false
 faq:
-  - question: "¿La prueba cerrada de Buena Tierra sigue abierta?"
-    answer: "No. La prueba cerrada terminó cuando Buena Tierra salió al público en Google Play el 14 de diciembre de 2026. Ahora cualquiera puede instalarla desde Google Play, sin grupo de testers ni invitación."
+  - question: "¿Necesito participar en una prueba para instalar Buena Tierra?"
+    answer: "No. Buena Tierra salió al público en Google Play el 14 de diciembre de 2026. Puedes instalarla desde su ficha pública, sin unirte a un grupo de pruebas ni aceptar una invitación."
   - question: "¿Buena Tierra es gratis?"
     answer: "Grabar, escribir notas, leer la Biblia y compartir son siempre gratis. Tienes 2 resúmenes con IA gratis para probar; después, Premium (semanal, mensual o anual) te deja seguir resumiendo. La versión gratuita muestra banners en Biblioteca, Biblia y Nota manual, y Premium los quita."
   - question: "¿El resumen con IA puede equivocarse?"
@@ -21,9 +21,9 @@ faq:
     answer: "No. No hay cuenta ni registro: abres la app y grabas. El audio se borra de nuestro servidor cuando termina la transcripción."
 ---
 
-> **Actualización, 14 de diciembre de 2026:** la prueba cerrada terminó. Buena Tierra ya está disponible para todos en Google Play, sin grupo de testers ni invitación: [Buena Tierra en Google Play](https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra). Lo que trae la versión pública está en [Buena Tierra ya está en Google Play](/es/blog/buena-tierra-ya-disponible-google-play).
+> **Actualización, 14 de diciembre de 2026:** Buena Tierra salió al público en Google Play después de su etapa de pruebas. Conoce [el lanzamiento de la versión pública](/es/blog/buena-tierra-ya-disponible-google-play).
 
-**Buena Tierra** es nuestra nueva app para Android que **graba la prédica** en la iglesia y la convierte en notas con IA: el tema, los pasajes bíblicos con su texto, los puntos clave y cómo aplicarlo esta semana. Está en **prueba cerrada en Google Play** y buscamos testers que la usen el próximo domingo.
+**Buena Tierra** es nuestra app para Android que **graba la prédica** en la iglesia y la convierte en notas con IA: el tema, los pasajes bíblicos con su texto, los puntos clave y cómo aplicarlo esta semana. Está disponible en Google Play, sin cuenta ni registro.
 
 ¿Te ha pasado que el lunes ya no recuerdas de qué trató el sermón? Para eso la hicimos: para que el mensaje del domingo no se quede en el domingo.
 
@@ -31,10 +31,10 @@ faq:
 
 - [Qué hace Buena Tierra](#qué-hace-buena-tierra)
 - [Qué es gratis y qué es Premium](#qué-es-gratis-y-qué-es-premium)
-- [Cómo unirte a la prueba cerrada](#cómo-unirte-a-la-prueba-cerrada)
+- [Cómo instalar Buena Tierra](#cómo-instalar-buena-tierra)
 - [Qué comentarios nos ayudan más](#qué-comentarios-nos-ayudan-más)
 
-[Ver Buena Tierra en nuestra página de apps →](/es/apps/buena-tierra)
+[Descarga Buena Tierra en Google Play →](https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra) · [Conoce la app](/es/apps/buena-tierra)
 
 ## Qué hace Buena Tierra
 
@@ -82,15 +82,11 @@ Crea una tarjeta con el título y el pasaje principal y envíala por WhatsApp, a
 
 Premium tiene planes semanal, mensual y anual. Tu privacidad: no necesitas cuenta, y el audio se borra de nuestro servidor cuando termina la transcripción. Los detalles están en la [política de privacidad de Buena Tierra](/es/buena-tierra/privacy).
 
-## Cómo unirte a la prueba cerrada
+## Cómo instalar Buena Tierra
 
-Buena Tierra todavía no es pública: Google Play solo la muestra a los testers. Para entrar, sigue estos tres pasos **en orden**:
+Descarga Buena Tierra desde su ficha pública en Google Play. Abre la app y empieza a grabar: no necesitas registrarte ni aceptar una invitación. Puedes grabar sin conexión; los resúmenes con IA requieren internet.
 
-1. **Únete al grupo de testers:** entra a [groups.google.com/g/buenatierra-testers](https://groups.google.com/g/buenatierra-testers) con la cuenta de Google que usas en tu teléfono.
-2. **Acepta la invitación:** abre la [página de pruebas de Google Play](https://play.google.com/apps/testing/com.fusioncoreapps.buenatierra) y toca para convertirte en tester.
-3. **Instala la app:** abre [Buena Tierra en Google Play](https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra) con esa misma cuenta e instálala. Si el enlace te dice que la app no está disponible, revisa que hayas hecho los pasos 1 y 2 con la misma cuenta.
-
-¿Por qué pedimos testers? Google Play pide a las cuentas de desarrollador personales una prueba cerrada con testers antes de publicar una app nueva. Lo contamos en [el requisito de los 12 testers de Google Play](/es/blog/google-play-12-testers-requirement).
+[Instala Buena Tierra en Google Play →](https://play.google.com/store/apps/details?id=com.fusioncoreapps.buenatierra)
 
 ## Qué comentarios nos ayudan más
 
@@ -111,9 +107,9 @@ Buena Tierra es una herramienta, no un reemplazo de prestar atención. Si quiere
 
 ## Preguntas frecuentes
 
-### ¿La prueba cerrada de Buena Tierra sigue abierta?
+### ¿Necesito participar en una prueba para instalar Buena Tierra?
 
-No. La prueba cerrada terminó cuando Buena Tierra salió al público en Google Play el 14 de diciembre de 2026. Ahora cualquiera puede instalarla desde Google Play, sin grupo de testers ni invitación.
+No. Buena Tierra salió al público en Google Play el 14 de diciembre de 2026. Puedes instalarla desde su ficha pública, sin unirte a un grupo de pruebas ni aceptar una invitación.
 
 ### ¿Buena Tierra es gratis?
 
