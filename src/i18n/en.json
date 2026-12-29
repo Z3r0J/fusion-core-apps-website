@@ -93,7 +93,11 @@
     "chipAll": "All",
     "chipFaith": "Faith",
     "chipEveryday": "Everyday tools",
-    "chipsAria": "Filter apps by category"
+    "chipsAria": "Filter apps by category",
+    "webToolOverline": "Also on the web",
+    "webToolTitle": "Tu Plan Bíblico",
+    "webToolBody": "A free Bible reading plan maker, in Spanish. Choose the length, the books and the days, track your progress and print it as a PDF. No account, nothing to install.",
+    "webToolCta": "Open Tu Plan Bíblico"
   },
   "apps": {
     "overline": "Google Play · Verified Developer",

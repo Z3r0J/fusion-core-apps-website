@@ -101,6 +101,7 @@ ${appLines.join("\n")}
 
 ## Tools
 ${localizedPageLines(LOCALIZED_PAGES.groceryCalculator).join("\n")}
+- [Tu Plan Bíblico](https://tuplanbiblico.com/): Web gratuita en español para crear planes de lectura de la Biblia. Eliges el tiempo, los libros y los días, marcas tu avance (se guarda en el navegador) y descargas el plan en PDF o como archivo de calendario .ics. Sin cuenta. No incluye el texto bíblico, solo las referencias.
 
 ## Blog
 ${blogLines.join("\n")}

@@ -4,7 +4,6 @@ import "@/styles/global.css";
 import FirebaseAnalytics from "@/components/FirebaseAnalytics.astro";
 import { LanguagePicker } from "@/components/LanguagePicker.tsx";
 import ThemeToggle from "@/components/ThemeToggle.tsx";
-import { getCollection } from "astro:content";
 import {
 	getLocaleFromPath,
 	getLocalePath,
@@ -12,6 +11,7 @@ import {
 	useTranslations,
 	type Locale,
 } from "@/i18n/utils";
+import { getCollection } from "astro:content";
 
 /* eslint-disable astro/no-set-html-directive -- only the WebSite JSON-LD <script> uses set:html; its data is ours and "<" is escaped */
 
@@ -79,10 +79,13 @@ const footerLocales = (["en", "es", "pt"] as const).filter(
 );
 // Mobile menu: every locale this page exists in, current one included.
 const menuLocales = (["en", "es", "pt"] as const).filter((l) => availableLocales.includes(l));
-const langLabel = { en: "Language", es: "Idioma", pt: "Idioma" }[currentLocale as Locale] ?? "Language";
+const langLabel =
+	{ en: "Language", es: "Idioma", pt: "Idioma" }[currentLocale as Locale] ?? "Language";
 // Live app count for the mobile menu line, so it never goes stale.
 const liveAppCount = new Set(
-	(await getCollection("apps", (a) => !a.data.beta)).map((a) => a.slug.replace(/^(en|es|pt)\//, "")),
+	(await getCollection("apps", (a) => !a.data.beta)).map((a) =>
+		a.slug.replace(/^(en|es|pt)\//, ""),
+	),
 ).size;
 const mobileStats = t("footer.mobileStats").replace(/\d+ apps/, `${liveAppCount} apps`);
 // IMPORTANT: Use Astro.url.pathname (not Astro.url) — pathname strips query params.
@@ -244,9 +247,15 @@ const resolvedOgImage =
 		<!-- ── Header: the previous site's bar (pill links, toggles, Browse Apps) ── -->
 		<header class="header site-head sticky top-0 z-40 w-full" id="site-header">
 			<div class="px-4 py-3 sm:px-5">
-				<div class="header__pill mx-auto flex max-w-7xl items-center justify-between gap-3" id="header-pill">
+				<div
+					class="header__pill mx-auto flex max-w-7xl items-center justify-between gap-3"
+					id="header-pill"
+				>
 					<!-- Logo -->
-					<a class="header__logo group flex min-w-0 flex-shrink-0 items-center gap-2.5" href={navHome}>
+					<a
+						class="header__logo group flex min-w-0 flex-shrink-0 items-center gap-2.5"
+						href={navHome}
+					>
 						<img
 							alt="FusionCore Apps"
 							class="h-9 w-9 flex-shrink-0 rounded-xl object-contain transition-transform duration-300 group-hover:scale-105"
@@ -264,37 +273,49 @@ const resolvedOgImage =
 					<!-- Desktop links -->
 					<nav aria-label="Main navigation" class="hidden min-[900px]:block">
 						<div class="nav-track" data-nav-track>
-						<span aria-hidden="true" class="nav-track__ink"></span>
-						<ul class="flex items-center gap-0.5" role="menubar">
-						<li role="none">
-							<a
-								class:list={["nav-pill-link", { "nav-pill-link--active": basePath.startsWith("/apps") }]}
-								href={navApps}
-								role="menuitem">{t("nav.apps")}</a
-							>
-						</li>
-						<li role="none">
-							<a
-								class:list={["nav-pill-link", { "nav-pill-link--active": basePath.startsWith("/blog") }]}
-								href={navBlog}
-								role="menuitem">{t("nav.blog")}</a
-							>
-						</li>
-						<li role="none">
-							<a
-								class:list={["nav-pill-link", { "nav-pill-link--active": basePath === "/privacy" }]}
-								href={navPrivacy}
-								role="menuitem">{t("nav.privacy")}</a
-							>
-						</li>
-						<li role="none">
-							<a
-								class:list={["nav-pill-link", { "nav-pill-link--active": basePath === "/contact" }]}
-								href={navContact}
-								role="menuitem">{t("nav.contact")}</a
-							>
-						</li>
-						</ul>
+							<span aria-hidden="true" class="nav-track__ink"></span>
+							<ul class="flex items-center gap-0.5" role="menubar">
+								<li role="none">
+									<a
+										class:list={[
+											"nav-pill-link",
+											{ "nav-pill-link--active": basePath.startsWith("/apps") },
+										]}
+										href={navApps}
+										role="menuitem">{t("nav.apps")}</a
+									>
+								</li>
+								<li role="none">
+									<a
+										class:list={[
+											"nav-pill-link",
+											{ "nav-pill-link--active": basePath.startsWith("/blog") },
+										]}
+										href={navBlog}
+										role="menuitem">{t("nav.blog")}</a
+									>
+								</li>
+								<li role="none">
+									<a
+										class:list={[
+											"nav-pill-link",
+											{ "nav-pill-link--active": basePath === "/privacy" },
+										]}
+										href={navPrivacy}
+										role="menuitem">{t("nav.privacy")}</a
+									>
+								</li>
+								<li role="none">
+									<a
+										class:list={[
+											"nav-pill-link",
+											{ "nav-pill-link--active": basePath === "/contact" },
+										]}
+										href={navContact}
+										role="menuitem">{t("nav.contact")}</a
+									>
+								</li>
+							</ul>
 						</div>
 					</nav>
 
@@ -325,7 +346,7 @@ const resolvedOgImage =
 							aria-controls="mobile-overlay"
 							aria-expanded="false"
 							aria-label={t("nav.openMenu")}
-							class="menu-btn flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-gray-600 transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 min-[900px]:hidden dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100"
+							class="menu-btn focus-visible:ring-brand-500 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg text-gray-600 transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 min-[900px]:hidden dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100"
 							id="menu-btn"
 							type="button"
 						>
@@ -567,7 +588,18 @@ const resolvedOgImage =
 							<p class="shell-cta__body">{t("footer.ctaBody")}</p>
 							<a class="shell-cta__btn" href={navApps}>
 								{t("footer.browseAllApps")}
-								<svg aria-hidden="true" class="h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+								<svg
+									aria-hidden="true"
+									class="h-4 w-4 flex-shrink-0"
+									fill="none"
+									stroke="currentColor"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									stroke-width="2.2"
+									viewBox="0 0 24 24"
+								>
+									<path d="M5 12h14M13 6l6 6-6 6" />
+								</svg>
 							</a>
 						</div>
 					</div>
@@ -592,11 +624,14 @@ const resolvedOgImage =
 								target="_blank"
 							>
 								<svg aria-hidden="true" class="h-[18px] w-[18px] flex-shrink-0" viewBox="0 0 24 24">
-										<path d="M3.6 2.2 13.7 12 3.6 21.8c-.4-.2-.6-.7-.6-1.3V3.5c0-.6.2-1.1.6-1.3Z" fill="#2ECFFF"></path>
-										<path d="m16.8 8.9-2.3 2.3L6 2.7z" fill="#00C46B"></path>
-										<path d="m16.8 15.1-10.8 6.2 8.5-8.5z" fill="#FF3D4E"></path>
-										<path d="M20.2 10.8c.6.4.6 2 0 2.4l-2.3 1.3-2.5-2.5 2.5-2.5z" fill="#FFC107"></path>
-									</svg>
+									<path
+										d="M3.6 2.2 13.7 12 3.6 21.8c-.4-.2-.6-.7-.6-1.3V3.5c0-.6.2-1.1.6-1.3Z"
+										fill="#2ECFFF"></path>
+									<path d="m16.8 8.9-2.3 2.3L6 2.7z" fill="#00C46B"></path>
+									<path d="m16.8 15.1-10.8 6.2 8.5-8.5z" fill="#FF3D4E"></path>
+									<path d="M20.2 10.8c.6.4.6 2 0 2.4l-2.3 1.3-2.5-2.5 2.5-2.5z" fill="#FFC107"
+									></path>
+								</svg>
 								<span>{t("footer.availableOn")}</span>
 							</a>
 						</div>
@@ -609,7 +644,8 @@ const resolvedOgImage =
 									<a href={getLocalePath("/apps/bible-tpt", currentLocale as Locale)}>Bible TPT</a>
 								</li>
 								<li>
-									<a href={getLocalePath("/apps/biblia-tla", currentLocale as Locale)}>Biblia TLA</a>
+									<a href={getLocalePath("/apps/biblia-tla", currentLocale as Locale)}>Biblia TLA</a
+									>
 								</li>
 								<li>
 									<a href={getLocalePath("/cartwise", currentLocale as Locale)}>CartWise</a>
@@ -625,6 +661,11 @@ const resolvedOgImage =
 								<li>
 									<a href={getLocalePath("/apps/buena-tierra", currentLocale as Locale)}
 										>Buena Tierra</a
+									>
+								</li>
+								<li>
+									<a href="https://tuplanbiblico.com/" hreflang="es" rel="noopener" target="_blank"
+										>Tu Plan Bíblico</a
 									>
 								</li>
 								<li>

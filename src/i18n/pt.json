@@ -93,7 +93,11 @@
     "chipAll": "Todos",
     "chipFaith": "Fé",
     "chipEveryday": "Ferramentas do dia a dia",
-    "chipsAria": "Filtrar apps por categoria"
+    "chipsAria": "Filtrar apps por categoria",
+    "webToolOverline": "Também na web",
+    "webToolTitle": "Tu Plan Bíblico",
+    "webToolBody": "Um gerador gratuito de planos de leitura da Bíblia, em espanhol. Escolha o tempo, os livros e os dias, marque seu progresso e imprima em PDF. Sem conta e sem instalar nada.",
+    "webToolCta": "Abrir Tu Plan Bíblico"
   },
   "apps": {
     "overline": "Google Play · Desenvolvedor Verificado",

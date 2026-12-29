@@ -33,6 +33,10 @@ export type HomeCopy = {
 	chipFaith: string;
 	chipEveryday: string;
 	chipsAria: string;
+	webToolOverline: string;
+	webToolTitle: string;
+	webToolBody: string;
+	webToolCta: string;
 	spotlightBadge: string;
 	spotlightTitle: string;
 	spotlightDeck: string;
@@ -68,5 +72,7 @@ export function shortAppName(title: string): string {
 
 /** The two chip groups from the canvas: faith apps and everyday tools. */
 export function appGroup(category: string): "faith" | "everyday" {
-	return /book|reference|libro|referencia|livro|refer[eê]ncia/i.test(category) ? "faith" : "everyday";
+	return /book|reference|libro|referencia|livro|refer[eê]ncia/i.test(category)
+		? "faith"
+		: "everyday";
 }

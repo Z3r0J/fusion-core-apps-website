@@ -3,6 +3,7 @@ title: "Cómo empezar a leer la Biblia: guía y plan de 14 días"
 description: "¿Nunca has leído la Biblia? Por dónde empezar, qué versión elegir para entenderla y un plan de 14 días, unos minutos al día, para crear el hábito."
 translationKey: "how-to-start-reading-the-bible"
 publishedAt: "2026-10-16"
+updatedAt: "2026-12-28"
 author: "FusionCore Apps"
 tags: ["biblia", "leer la biblia", "plan de lectura", "biblia tla", "español"]
 image: "/images/blog/es/como-empezar-a-leer-la-biblia/cover.webp"
@@ -65,13 +66,13 @@ La mejor Biblia para empezar es la que **entiendes al leerla**. Compara el mismo
 
 Las dos dicen lo mismo. La segunda usa palabras de todos los días: no tienes que saber qué significa «unigénito».
 
-| Versión | Estilo | Para qué sirve más |
-| --- | --- | --- |
-| **TLA** (Traducción en Lenguaje Actual) | Español muy sencillo, frases cortas | Empezar, leer en voz alta, niños y jóvenes |
-| **NTV** (Nueva Traducción Viviente) | Fluida, pensamiento por pensamiento | Lectura diaria y continua |
-| **DHH** (Dios Habla Hoy) | Lenguaje popular | Lectura general |
-| **RVR1960** (Reina-Valera 1960) | Tradicional y formal | Estudio, memorización, muchas iglesias evangélicas |
-| **NBLA** (Nueva Biblia de las Américas) | Literal y moderna | Estudio detallado |
+| Versión                                 | Estilo                              | Para qué sirve más                                 |
+| --------------------------------------- | ----------------------------------- | -------------------------------------------------- |
+| **TLA** (Traducción en Lenguaje Actual) | Español muy sencillo, frases cortas | Empezar, leer en voz alta, niños y jóvenes         |
+| **NTV** (Nueva Traducción Viviente)     | Fluida, pensamiento por pensamiento | Lectura diaria y continua                          |
+| **DHH** (Dios Habla Hoy)                | Lenguaje popular                    | Lectura general                                    |
+| **RVR1960** (Reina-Valera 1960)         | Tradicional y formal                | Estudio, memorización, muchas iglesias evangélicas |
+| **NBLA** (Nueva Biblia de las Américas) | Literal y moderna                   | Estudio detallado                                  |
 
 La TLA la publicaron las Sociedades Bíblicas Unidas. Empezó como una Biblia para niños, pensó también en adultos que leen poco y está escrita para entenderse al leerse en voz alta: frases cortas y sin palabras rebuscadas. Por eso funciona tan bien para empezar. Si te interesa compararla a fondo, lee nuestra [guía de la Biblia TLA](/es/blog/biblia-tla-espanol-facil-guia).
 
@@ -79,24 +80,26 @@ La TLA la publicaron las Sociedades Bíblicas Unidas. Empezó como una Biblia pa
 
 Uno o dos capítulos al día, unos 10 a 15 minutos. La primera semana y media recorres la vida de Jesús; los últimos días conoces otros tipos de libro.
 
-| Día | Lectura | De qué trata |
-| --- | --- | --- |
-| 1 | Marcos 1 | Jesús empieza su misión |
-| 2 | Marcos 2–3 | Sana, enseña y elige a sus discípulos |
-| 3 | Marcos 4–5 | Parábolas y milagros |
-| 4 | Marcos 6–7 | Alimenta a miles y habla de lo que hay en el corazón |
-| 5 | Marcos 8–9 | Pedro reconoce quién es Jesús |
-| 6 | Marcos 10–11 | El camino hacia Jerusalén |
-| 7 | Marcos 12–13 | El mandamiento más importante |
-| 8 | Marcos 14 | La última cena |
-| 9 | Marcos 15–16 | La cruz y la resurrección |
-| 10 | Génesis 1–3 | El principio de todo |
-| 11 | Salmos 23 y 139 | Oraciones honestas |
-| 12 | Proverbios 3 | Sabiduría para el día a día |
-| 13 | Hechos 1–2 | Nace la iglesia |
-| 14 | 1 Juan 4 | «Dios es amor» |
+| Día | Lectura         | De qué trata                                         |
+| --- | --------------- | ---------------------------------------------------- |
+| 1   | Marcos 1        | Jesús empieza su misión                              |
+| 2   | Marcos 2–3      | Sana, enseña y elige a sus discípulos                |
+| 3   | Marcos 4–5      | Parábolas y milagros                                 |
+| 4   | Marcos 6–7      | Alimenta a miles y habla de lo que hay en el corazón |
+| 5   | Marcos 8–9      | Pedro reconoce quién es Jesús                        |
+| 6   | Marcos 10–11    | El camino hacia Jerusalén                            |
+| 7   | Marcos 12–13    | El mandamiento más importante                        |
+| 8   | Marcos 14       | La última cena                                       |
+| 9   | Marcos 15–16    | La cruz y la resurrección                            |
+| 10  | Génesis 1–3     | El principio de todo                                 |
+| 11  | Salmos 23 y 139 | Oraciones honestas                                   |
+| 12  | Proverbios 3    | Sabiduría para el día a día                          |
+| 13  | Hechos 1–2      | Nace la iglesia                                      |
+| 14  | 1 Juan 4        | «Dios es amor»                                       |
 
 Si un día no puedes, no pasa nada: retoma donde te quedaste. El objetivo no es cumplir fechas, es crear el hábito.
+
+¿Quieres seguir después de los 14 días? En [Tu Plan Bíblico](https://tuplanbiblico.com/), nuestra web gratuita, puedes armar un plan con tu ritmo o usar uno ya hecho para [leer la Biblia en un año](https://tuplanbiblico.com/biblia-en-un-ano/), con fechas y PDF para imprimir.
 
 ### Cómo leer cada día
 
@@ -122,7 +125,7 @@ Si prefieres leer en el teléfono, creamos [Biblia TLA en Español Fácil](/es/a
 
 ![Pantallas de la app Biblia TLA: lista de planes de lectura de 14 días, con Aliento de Profetas y Evangelios descargado, y el detalle del plan día por día](/images/blog/es/como-empezar-a-leer-la-biblia/planes-de-lectura.webp)
 
-- **Planes de lectura de 14 días** para seguir después de este, como *Aliento de Profetas y Evangelios* o *Almas y Versículos*. Descargas el plan una vez (en la versión gratis se desbloquea viendo un anuncio corto) y lo lees día por día.
+- **Planes de lectura de 14 días** para seguir después de este, como _Aliento de Profetas y Evangelios_ o _Almas y Versículos_. Descargas el plan una vez (en la versión gratis se desbloquea viendo un anuncio corto) y lo lees día por día.
 - **Audio Biblia** con control de velocidad, para escuchar cuando vas en el bus o haces otra cosa.
 - **Sin internet:** el texto vive en tu teléfono.
 - **Letra ajustable, modo oscuro, búsqueda y favoritos** para guardar los versículos de cada día.

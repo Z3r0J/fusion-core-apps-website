@@ -93,7 +93,11 @@
     "chipAll": "Todas",
     "chipFaith": "Fe",
     "chipEveryday": "Herramientas del día a día",
-    "chipsAria": "Filtrar apps por categoría"
+    "chipsAria": "Filtrar apps por categoría",
+    "webToolOverline": "También en la web",
+    "webToolTitle": "Tu Plan Bíblico",
+    "webToolBody": "Arma gratis tu plan de lectura de la Biblia. Eliges el tiempo, los libros y los días, marcas tu avance y lo imprimes en PDF. Sin cuenta y sin instalar nada.",
+    "webToolCta": "Crear mi plan de lectura"
   },
   "apps": {
     "overline": "Google Play · Desarrollador Verificado",
